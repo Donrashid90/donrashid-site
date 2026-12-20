@@ -1990,3 +1990,13 @@ button {
   }
 }
 
+
+.project-grid .studio-card{grid-column:1/-1;background:radial-gradient(ellipse at top right,#302042,transparent 64%),linear-gradient(125deg,#12191c,#0c0c10)}
+.studio-card>svg,.studio-card .eyebrow{color:#83efdc}
+.project-grid .studio-card:hover{border-color:#83efdc}
+@media(min-width:701px){
+ .project-grid .studio-card{display:grid;grid-template-columns:1fr auto;column-gap:28px;align-items:center}
+ .studio-card>svg{grid-column:2;grid-row:1/4;width:clamp(110px,17vw,215px);height:auto;margin:0;filter:drop-shadow(0 0 14px #59ffdb44)}
+ .studio-card>p{max-width:560px;margin-bottom:22px}
+ .studio-card .project-action{grid-column:1}
+}
