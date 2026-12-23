@@ -1,86 +1,239 @@
-.dr-essentials {
-  padding-bottom: clamp(44px, 6vw, 88px);
-  border-bottom: 1px solid var(--line);
-  margin-bottom: clamp(40px, 5vw, 76px);
+/* Don Rashid store. Each collection and product is reachable without scripts. */
+.dr-home .merch-section {
+  padding-top: clamp(32px, 5vw, 78px);
+  border-top: 1px solid var(--line);
 }
-.dr-essentials header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 24px;
-  margin-bottom: clamp(18px, 2.6vw, 34px);
-}
-.dr-essentials .eyebrow {
+.dr-collection-nav,
+.dr-collection-nav div,
+.dr-collection-nav a,
+.dr-collection-nav p {
   display: flex;
   align-items: center;
-  gap: 14px;
-  letter-spacing: .17em;
 }
-.dr-essentials .eyebrow::before {
+.dr-collection-nav {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 26px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.dr-collection-nav p { gap: 16px; }
+.dr-collection-nav p::before {
   content: "";
   width: 5px;
-  height: 12px;
-  margin: 0 6px 0 2px;
-  transform: skewX(-20deg);
-  background: #ffedce;
-  box-shadow: 7px 0 #ecb523;
+  height: 13px;
+  margin-left: 2px;
+  transform: skewX(-19deg);
+  background: var(--text);
+  box-shadow: 7px 0 var(--gold);
 }
-.dr-essentials h2 {
-  margin: 14px 0 0;
-  font: 700 clamp(40px, 7vw, 104px)/1 var(--dr-display);
-  letter-spacing: -.066em;
-  color: var(--text);
+.dr-collection-nav div { flex-wrap: wrap; gap: 0 clamp(14px, 3vw, 46px); }
+.dr-collection-nav a {
+  gap: 7px;
+  min-height: 44px;
+  font: 700 clamp(.875rem, 1.3vw, 1.125rem)/1.25 var(--dr-display);
 }
-.dr-essentials h2 span { color: var(--gold-light); font-style: italic; }
-.dr-essentials .dr-button { min-width: 195px; flex: none; }
-.dr-essentials ul {
+.dr-collection-nav .dr-icon { width: 15px; color: var(--gold-light); }
+.dr-collection-nav a[href="#pink"] .dr-icon { color: #ffafca; }
+.dr-collection-nav a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-decoration-color: var(--gold-light);
+  text-underline-offset: .35em;
+}
+.dr-collection-nav a[href="#pink"]:is(:hover, :focus-visible) { text-decoration-color: #ffafca; }
+
+.dr-collection {
+  --accent: var(--gold-light);
+  --paper: #dfddda;
+  --gap: clamp(12px, 1.3vw, 20px);
+  --space: clamp(34px, 4.6vw, 68px);
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(8px, 1.2vw, 20px);
-  list-style: none;
-  margin: 0;
-  padding: 0;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 22px;
+  padding-block: var(--space);
+  border-bottom: 1px solid var(--line);
 }
-.dr-essentials li a { display: block; }
-.dr-essentials .dr-shot {
+.dr-collection.dr-pink { --accent: #ffafca; --paper: #f2e2e5; }
+.dr-collection.dr-essentials { margin-bottom: var(--space); }
+.dr-collection-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+}
+.dr-collection-intro .eyebrow { color: var(--muted); letter-spacing: .18em; }
+.dr-collection-intro h2 {
+  margin-top: 12px;
+  font: 700 clamp(2.375rem, 7.25vw, 6.625rem)/.98 var(--dr-display);
+  letter-spacing: -.065em;
+  text-wrap: balance;
+}
+.dr-collection-intro h2 span {
+  display: inline-block;
+  color: var(--accent);
+  font-style: italic;
+  padding-right: .07em;
+}
+.dr-collection .dr-button {
+  min-width: min(100%, 12rem);
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #17130e;
+}
+.dr-collection .dr-button:is(:hover, :focus-visible) {
+  background: var(--text);
+  border-color: var(--text);
+  color: #17130e;
+}
+.dr-collection :focus-visible { outline-color: var(--accent); }
+.dr-collection-intro > div,
+.dr-collection-intro h2 span,
+.dr-collection .dr-button { max-width: 100%; overflow-wrap: anywhere; }
+
+.dr-lookbook img {
   display: block;
-  overflow: hidden;
-  background: #dcdad7;
-  aspect-ratio: 3/4;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5/4;
+  background: var(--dr-panel);
 }
-.dr-essentials img {
+.dr-lookbook figcaption {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: .8125rem;
+  line-height: 1.5;
+}
+.dr-lookbook b {
+  margin-right: 8px;
+  color: var(--accent);
+  font-size: .6875rem;
+  text-transform: uppercase;
+  letter-spacing: .15em;
+}
+.dr-pieces {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  list-style: none;
+}
+.dr-pieces-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.dr-pieces a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 14px 6px;
+  height: 100%;
+  align-content: start;
+}
+.dr-garment {
+  grid-column: 1/-1;
+  width: 100%;
+  min-width: 0;
+  display: block;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  background: var(--paper);
+}
+.dr-garment img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center;
+  object-fit: contain;
+  color: #221f1b;
+  font-size: .8125rem;
 }
-.dr-essentials .dr-piece {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px;
-  margin-top: 14px;
-  font: 700 clamp(16px, 1.75vw, 26px)/1.15 var(--dr-display);
+.dr-caption {
+  display: grid;
+  gap: 5px;
+  overflow-wrap: anywhere;
+}
+.dr-caption strong {
+  font: 700 clamp(1rem, 1.6vw, 1.5rem)/1.13 var(--dr-display);
   letter-spacing: -.035em;
 }
-.dr-essentials li .dr-icon { color: var(--gold-light); }
-.dr-essentials small { display: block; margin-top: 6px; font-size: 13px; color: var(--muted); }
-.dr-essentials li a:is(:hover,:focus-visible) .dr-piece { color: var(--gold-light); }
-@media (prefers-reduced-motion: no-preference) {
-  .dr-essentials img { transition: transform .35s ease; }
-  .dr-essentials li a:is(:hover,:focus-visible) img { transform: scale(1.035); }
+.dr-brief-name { display: none; }
+.dr-caption small {
+  color: var(--muted);
+  font-size: clamp(.8125rem, .95vw, .875rem);
+  line-height: 1.45;
 }
-@media (max-width: 800px) {
-  .dr-essentials { display: flex; flex-direction: column; }
-  .dr-essentials header { display: contents; }
-  .dr-essentials h2 { font-size: clamp(34px, 8.25vw, 66px); margin: 12px 0 20px; }
-  .dr-essentials .dr-button { order: 1; margin-top: 22px; }
-  .dr-essentials .dr-piece { margin-top: 10px; }
+.dr-pieces .dr-icon {
+  margin-top: 2px;
+  color: var(--accent);
+  width: clamp(14px, 1.3vw, 19px);
+  height: auto;
+  aspect-ratio: 1;
+}
+.dr-pieces a:is(:hover, :focus-visible) strong { color: var(--accent); }
+
+/* On wide layouts the lookbook spans the same height as the two product images. */
+@media (min-width: 860px) {
+  .dr-has-lookbook {
+    grid-template-columns: calc((100% - 2 * var(--gap)) * 5 / 11) minmax(0, 1fr);
+    gap: clamp(25px, 3vw, 42px) var(--gap);
+  }
+  .dr-has-lookbook .dr-collection-intro { grid-column: 1/-1; }
+  .dr-collection:not(.dr-has-lookbook) {
+    grid-template-columns: minmax(0, 30%) minmax(0, 1fr);
+    gap: clamp(18px, 3vw, 46px);
+    align-items: center;
+  }
+  .dr-collection:not(.dr-has-lookbook) .dr-collection-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: 28px;
+    padding-bottom: 30px;
+  }
+  .dr-collection:not(.dr-has-lookbook) h2 {
+    font-size: clamp(2rem, 4.5vw, 4.25rem);
+    line-height: 1;
+  }
+  .dr-collection:not(.dr-has-lookbook) h2 span { display: block; }
+  .dr-collection.dr-pink h2 { font-size: clamp(3rem, 7.5vw, 7.125rem); }
+  .dr-collection.dr-pink h2 span { display: inline; }
+}
+@media (max-width: 859px) {
+  .dr-collection { --space: clamp(32px, 6vw, 46px); }
+  .dr-collection-intro h2 { font-size: clamp(2rem, 6vw, 3.125rem); }
+  .dr-collection.dr-essentials h2 { font-size: clamp(2rem, 5.1vw, 2.75rem); }
+  .dr-collection .dr-button { min-width: min(100%, 10.5rem); }
 }
 @media (max-width: 620px) {
-  .dr-essentials ul { gap: 6px; }
-  .dr-essentials .dr-piece { font-size: clamp(13px, 3.6vw, 18px); }
-  .dr-essentials small, .dr-essentials .long-label { display: none; }
-  .dr-essentials li .dr-icon { width: 13px; height: 13px; }
+  .dr-collection-nav { gap: 8px; padding-bottom: 4px; }
+  .dr-collection-nav div { flex: 1 0 100%; justify-content: space-between; gap: 0 6px; }
+  .dr-collection-nav a { gap: 4px; }
+  .dr-collection { --gap: 10px; gap: 16px; }
+  .dr-collection-intro { gap: 14px; }
+  .dr-collection .dr-button { width: 100%; min-height: 46px; }
+  .dr-collection-intro h2,
+  .dr-collection.dr-essentials h2 { font-size: clamp(2rem, 11.6vw, 3.875rem); }
+  .dr-collection.dr-essentials h2 span { display: block; }
+  .dr-lookbook figcaption { margin-block: 8px 2px; font-size: .75rem; }
+  .dr-pieces a { row-gap: 11px; }
+  .dr-pieces-3 { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .dr-pieces-3 a {
+    grid-template-columns: clamp(88px, 25vw, 124px) minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: clamp(12px, 4vw, 20px);
+  }
+  .dr-pieces-3 li + li { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; }
+  .dr-pieces-3 .dr-garment { grid-column: 1; }
+  .dr-pieces-3 .dr-caption strong { font-size: clamp(1rem, 4.6vw, 1.375rem); }
+  .dr-pieces-3 .dr-icon { width: 18px; }
+}
+@media (max-width: 420px) {
+  .dr-pieces-2 .dr-brief-name { display: inline; }
+  .dr-pieces-2 .dr-full-name { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dr-garment img { transition: transform .32s ease-out; }
+  .dr-collection .dr-icon, .dr-collection-nav .dr-icon { transition: transform .2s ease-out; }
+  .dr-collection-nav a:is(:hover, :focus-visible) .dr-icon { transform: translateY(2px); }
+  .dr-collection a:is(:hover, :focus-visible) .dr-icon { transform: translate(2px, -2px); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .dr-pieces a:hover .dr-garment img { transform: scale(1.025); }
 }

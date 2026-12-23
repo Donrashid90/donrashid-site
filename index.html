@@ -62,7 +62,7 @@
 <script src="/artist.js?v=2"></script>
 <link rel="stylesheet" href="/artist.css?v=1">
 <link rel="stylesheet" href="/home-feature.css?v=2">
-<link rel="stylesheet" href="/essentials.css?v=1">
+<link rel="stylesheet" href="/essentials.css?v=2">
 <style>
   .dr-home .profile-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
   .dr-home .profile-badges .dr-button { min-height: 44px; padding: 9px 13px; gap: 9px; }
@@ -183,39 +183,157 @@
 
     <section id="merch" class="section merch-section">
       <div class="section-shell">
-        <article class="dr-essentials" id="essentials" aria-labelledby="essentials-title">
-          <header>
+        <nav class="dr-collection-nav" aria-label="Shop by collection">
+          <p class="eyebrow">Official store</p>
+          <div>
+            <a href="#signature">Signature <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v12m-5-5 5 5 5-5"/></svg></a>
+            <a href="#pink">Pink <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v12m-5-5 5 5 5-5"/></svg></a>
+            <a href="#essentials">Essentials <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v12m-5-5 5 5 5-5"/></svg></a>
+          </div>
+        </nav>
+
+        <article class="dr-collection dr-signature dr-has-lookbook" id="signature" aria-labelledby="signature-title" tabindex="-1">
+          <header class="dr-collection-intro">
+            <div>
+              <p class="eyebrow">Black &amp; gold</p>
+              <h2 id="signature-title">DR <span>Signature</span></h2>
+            </div>
+            <a class="dr-button dr-button-primary" href="https://shop.donrashid.com/collections/dr-signature">Shop Signature <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14 14 4M5 4h9v9"/></svg></a>
+          </header>
+          <figure class="dr-lookbook">
+            <img src="/assets/dr-signature.jpg" width="1290" height="1032" loading="lazy" decoding="async"
+              alt="Gold DR monograms on a black hoodie and joggers in a lowrider at night">
+            <figcaption><b>Lookbook</b> See product photos for print placement.</figcaption>
+          </figure>
+          <ul class="dr-pieces dr-pieces-2" role="list" aria-label="DR Signature products">
+              <li>
+                <a href="https://shop.donrashid.com/products/dr-signature-black-hoodie" aria-label="Shop Black Hoodie from DR Signature">
+                  <span class="dr-garment">
+                    <img width="1536" height="2048" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                      src="https://cdn.fourthwall.com/customizations/sh_25100280-ff40-4b09-a256-4cf15ab24ae3/487696af-8a5d-430e-a5c9-d9a46fee1d0f.webp" alt="Black relaxed hoodie with a gold DR printed over the heart">
+                  </span>
+                  <span class="dr-caption">
+                    <strong><span class="dr-full-name">Black Hoodie</span><span class="dr-brief-name">Hoodie</span></strong>
+                    <small>Relaxed fit · Heavyweight fleece</small>
+                  </span>
+                  <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14 14 4M5 4h9v9"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="https://shop.donrashid.com/products/dr-signature-black-joggers" aria-label="Shop Black Joggers from DR Signature">
+                  <span class="dr-garment">
+                    <img width="1536" height="2048" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                      src="https://cdn.fourthwall.com/customizations/sh_25100280-ff40-4b09-a256-4cf15ab24ae3/6e802efe-5495-40e1-921c-ddf9e248a248.webp" alt="Black joggers with a gold DR on the outside of the left thigh">
+                  </span>
+                  <span class="dr-caption">
+                    <strong><span class="dr-full-name">Black Joggers</span><span class="dr-brief-name">Joggers</span></strong>
+                    <small>Tapered fit · Ribbed cuffs</small>
+                  </span>
+                  <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14 14 4M5 4h9v9"/></svg>
+                </a>
+              </li>
+          </ul>
+        </article>
+
+        <article class="dr-collection dr-pink" id="pink" aria-labelledby="pink-title" tabindex="-1">
+          <header class="dr-collection-intro">
+            <div>
+              <p class="eyebrow">Women’s collection</p>
+              <h2 id="pink-title">DR <span>Pink</span></h2>
+            </div>
+            <a class="dr-button dr-button-primary" href="https://shop.donrashid.com/collections/dr-pink">Shop Pink <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14 14 4M5 4h9v9"/></svg></a>
+          </header>
+          <ul class="dr-pieces dr-pieces-3" role="list" aria-label="DR Pink products">
+              <li>
+                <a href="https://shop.donrashid.com/products/dr-pink-womens-hoodie" aria-label="Shop Relaxed Hoodie from DR Pink">
+                  <span class="dr-garment">
+                    <img width="1536" height="2048" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                      src="https://cdn.fourthwall.com/customizations/sh_25100280-ff40-4b09-a256-4cf15ab24ae3/e65f0a49-e692-43ef-8fb3-44b73c2ca022.webp" alt="Bright pink women’s hoodie with a gold DR on the left chest">
+                  </span>
+                  <span class="dr-caption">
+                    <strong><span class="dr-full-name">Relaxed Hoodie</span><span class="dr-brief-name">Hoodie</span></strong>
+                    <small>Dropped shoulders · Heavyweight fleece</small>
+                  </span>
+                  <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14 14 4M5 4h9v9"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="https://shop.donrashid.com/products/dr-pink-womens-tee" aria-label="Shop Relaxed Tee from DR Pink">
+                  <span class="dr-garment">
+                    <img width="1536" height="2048" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                      src="https://cdn.fourthwall.com/customizations/sh_25100280-ff40-4b09-a256-4cf15ab24ae3/9f5d1954-72d4-44ba-a57c-92f92ff4045f.webp" alt="Pale pink women’s crew neck with the gold DR monogram">
+                  </span>
+                  <span class="dr-caption">
+                    <strong><span class="dr-full-name">Relaxed Tee</span><span class="dr-brief-name">Tee</span></strong>
+                    <small>Pale pink · Lightweight jersey</small>
+                  </span>
+                  <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14 14 4M5 4h9v9"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="https://shop.donrashid.com/products/dr-pink-racerback-tank" aria-label="Shop Racerback Tank from DR Pink">
+                  <span class="dr-garment">
+                    <img width="1536" height="2048" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                      src="https://cdn.fourthwall.com/customizations/sh_25100280-ff40-4b09-a256-4cf15ab24ae3/c7d07545-976c-4e1d-a713-13cef984e1f6.webp" alt="Hot pink women’s racerback tank with a gold DR print">
+                  </span>
+                  <span class="dr-caption">
+                    <strong><span class="dr-full-name">Racerback Tank</span><span class="dr-brief-name">Tank</span></strong>
+                    <small>Hot pink · Fitted cut</small>
+                  </span>
+                  <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14 14 4M5 4h9v9"/></svg>
+                </a>
+              </li>
+          </ul>
+        </article>
+
+        <article class="dr-collection dr-essentials" id="essentials" aria-labelledby="essentials-title" tabindex="-1">
+          <header class="dr-collection-intro">
             <div>
               <p class="eyebrow">Permanent collection</p>
               <h2 id="essentials-title">Don Rashid <span>Essentials</span></h2>
             </div>
-            <a class="dr-button dr-button-primary" href="https://shop.donrashid.com/collections/don-rashid-essentials">Shop Essentials <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13 13 5M6 5h7v7"/></svg></a>
+            <a class="dr-button dr-button-primary" href="https://shop.donrashid.com/collections/don-rashid-essentials">Shop Essentials <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14 14 4M5 4h9v9"/></svg></a>
           </header>
-          <ul>
-            <li>
-              <a href="https://shop.donrashid.com/products/dr-essentials-heavyweight-tee" aria-label="Shop Heavyweight Tee">
-                <span class="dr-shot"><img width="1536" height="2048" loading="lazy" decoding="async" referrerpolicy="no-referrer"
-                  src="https://cdn.fourthwall.com/customizations/sh_25100280-ff40-4b09-a256-4cf15ab24ae3/fad7da89-2ad7-478d-9e1c-9996d41c5bce.webp" alt="Black garment-dyed T-shirt with an ivory and gold DR on the left chest" /></span>
-                <span class="dr-piece"><span><span class="long-label">Heavyweight </span>Tee</span><svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13 13 5M6 5h7v7"/></svg></span>
-                <small>Relaxed fit · 100% cotton</small>
-              </a>
-            </li>
-            <li>
-              <a href="https://shop.donrashid.com/products/dr-essentials-snapback" aria-label="Shop Snapback">
-                <span class="dr-shot"><img width="1536" height="2048" loading="lazy" decoding="async" referrerpolicy="no-referrer"
-                  src="https://cdn.fourthwall.com/customizations/sh_25100280-ff40-4b09-a256-4cf15ab24ae3/200c55c0-2227-4d0b-aeb2-90ecb9db8812.webp" alt="Black five-panel snapback with the DR monogram printed on the front" /></span>
-                <span class="dr-piece"><span>Snapback</span><svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13 13 5M6 5h7v7"/></svg></span>
-                <small>Curved visor · Adjustable</small>
-              </a>
-            </li>
-            <li>
-              <a href="https://shop.donrashid.com/products/dr-essentials-fleece-joggers" aria-label="Shop Fleece Joggers">
-                <span class="dr-shot"><img width="1536" height="2048" loading="lazy" decoding="async" referrerpolicy="no-referrer"
-                  src="https://cdn.fourthwall.com/customizations/sh_25100280-ff40-4b09-a256-4cf15ab24ae3/13aec5e5-6308-4796-98b1-0b83529514aa.webp" alt="Black cuffed joggers with the DR monogram on the outer left thigh" /></span>
-                <span class="dr-piece"><span><span class="long-label">Fleece </span>Joggers</span><svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13 13 5M6 5h7v7"/></svg></span>
-                <small>Tapered leg · Ribbed cuffs</small>
-              </a>
-            </li>
+          <ul class="dr-pieces dr-pieces-3" role="list" aria-label="Don Rashid Essentials products">
+              <li>
+                <a href="https://shop.donrashid.com/products/dr-essentials-heavyweight-tee" aria-label="Shop Heavyweight Tee from Don Rashid Essentials">
+                  <span class="dr-garment">
+                    <img width="1536" height="2048" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                      src="https://cdn.fourthwall.com/customizations/sh_25100280-ff40-4b09-a256-4cf15ab24ae3/fad7da89-2ad7-478d-9e1c-9996d41c5bce.webp" alt="Black garment-dyed T-shirt with an ivory and gold DR on the left chest">
+                  </span>
+                  <span class="dr-caption">
+                    <strong><span class="dr-full-name">Heavyweight Tee</span><span class="dr-brief-name">Tee</span></strong>
+                    <small>Relaxed fit · 100% cotton</small>
+                  </span>
+                  <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14 14 4M5 4h9v9"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="https://shop.donrashid.com/products/dr-essentials-snapback" aria-label="Shop Snapback from Don Rashid Essentials">
+                  <span class="dr-garment">
+                    <img width="1536" height="2048" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                      src="https://cdn.fourthwall.com/customizations/sh_25100280-ff40-4b09-a256-4cf15ab24ae3/200c55c0-2227-4d0b-aeb2-90ecb9db8812.webp" alt="Black five-panel snapback with the DR monogram printed on the front">
+                  </span>
+                  <span class="dr-caption">
+                    <strong>Snapback</strong>
+                    <small>Curved visor · Adjustable</small>
+                  </span>
+                  <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14 14 4M5 4h9v9"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="https://shop.donrashid.com/products/dr-essentials-fleece-joggers" aria-label="Shop Fleece Joggers from Don Rashid Essentials">
+                  <span class="dr-garment">
+                    <img width="1536" height="2048" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                      src="https://cdn.fourthwall.com/customizations/sh_25100280-ff40-4b09-a256-4cf15ab24ae3/13aec5e5-6308-4796-98b1-0b83529514aa.webp" alt="Black cuffed joggers with the DR monogram on the outer left thigh">
+                  </span>
+                  <span class="dr-caption">
+                    <strong><span class="dr-full-name">Fleece Joggers</span><span class="dr-brief-name">Joggers</span></strong>
+                    <small>Tapered leg · Ribbed cuffs</small>
+                  </span>
+                  <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14 14 4M5 4h9v9"/></svg>
+                </a>
+              </li>
           </ul>
         </article>
 
