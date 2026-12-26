@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {buildIndex} from '../scripts/update-track-index.mjs';
-import {findTracks, featured} from '../albums/search.js';
+import {findTracks, featured, releaseLabel} from '../albums/search.js';
 
 const read = path => readFile(new URL('..' + path, import.meta.url), 'utf8');
 const catalog = await read('/albums/index.html');
@@ -56,4 +56,15 @@ test('lookups for featured singles and videos land on their own pages first', as
     if (id) assert.ok(page.includes('id="' + id + '"'));
     assert.ok((await readFile(new URL('../assets/editorial/' + cover + '.webp', import.meta.url))).length > 0);
   }
+});
+
+test('the track subtitle avoids duplicating the title but identifies other records', () => {
+  for (const entry of index) {
+    for (const [name] of entry.tracks) {
+      const label = releaseLabel(name, entry.album);
+      assert.notEqual(label, name);
+      if (name === entry.album) assert.equal(label, 'Title track');
+    }
+  }
+  assert.equal(releaseLabel('Malindi Nights', 'African Analog'), 'African Analog');
 });

@@ -10,6 +10,10 @@ export const featured = [
   ['Chrome After Dark', '/videos/chrome-after-dark/', '8FZW1jduibA', 'Video']
 ];
 
+export function releaseLabel(title, album) {
+  return key(title) === key(album) ? 'Title track' : album;
+}
+
 export function findTracks(index, query, extras = []) {
   const words = query.trim().split(/\s+/).map(key).filter(Boolean);
   if (!words.length) return [];
@@ -46,8 +50,10 @@ function enableSearch() {
   const albums = document.querySelector('.album-grid');
   const total = index.reduce((sum, entry) => sum + entry.tracks.length, 0);
 
+  let previousQuery;
   function render() {
-    const query = input.value.trim();
+    previousQuery = input.value;
+    const query = previousQuery.trim();
     const matches = findTracks(index, query, featured);
     clear.hidden = !input.value;
     count.textContent = !query ? total + ' tracks across ' + index.length + ' releases, plus selected singles and videos'
@@ -59,7 +65,7 @@ function enableSearch() {
       if (href) item.querySelector('.album-track-service').textContent = action + ' →';
       item.querySelector('img').src = art;
       item.querySelector('.album-track-name').textContent = title;
-      item.querySelector('.track-album').textContent = album;
+      item.querySelector('.track-album').textContent = releaseLabel(title, album);
       return item;
     }));
     results.hidden = !matches.length;
@@ -86,7 +92,10 @@ function enableSearch() {
     results.querySelector('a')?.focus();
   });
   clear.addEventListener('click', reset);
-  window.addEventListener('pageshow', event => { if (event.persisted) render(); });
+  // History traversal can restore the input after the initial render.
+  window.addEventListener('pageshow', () => {
+    if (input.value !== previousQuery) render();
+  });
   render();
   form.hidden = count.hidden = false;
 }
