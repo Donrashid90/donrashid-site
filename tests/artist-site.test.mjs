@@ -194,3 +194,27 @@ test("Spotify links expose the visible track numbers, song names and service to 
   }
   assert.ok(songs > 0);
 });
+
+test("responsive artwork candidates exist and match their advertised widths", async () => {
+  const images = new Map();
+  for (const page of pages.values()) {
+    for (const [, variants] of page.matchAll(/\ssrcset="([^"]+)"/g)) {
+      for (const item of variants.split(',')) {
+        const [src, width] = item.trim().split(/\s+/);
+        if (!src.startsWith('/assets/previews/')) continue;
+        if (!images.has(src)) images.set(src, await readFile(new URL('..' + src, import.meta.url)));
+        const bytes = images.get(src);
+        assert.equal(bytes.toString('ascii', 8, 12), 'WEBP');
+        const type = bytes.toString('ascii', 12, 16);
+        const actual = type === 'VP8X' ? 1 + bytes.readUIntLE(24, 3) : bytes.readUInt16LE(26) & 0x3fff;
+        assert.equal(width, actual + 'w', src);
+      }
+    }
+  }
+  const covers = [...home.matchAll(/class="feature-album-link"[^>]+>\s*<img src="([^"]+)" srcset="([^ ]+) 264w/g)];
+  assert.equal(covers.length, 4);
+  for (const [,original,thumb] of covers) {
+    const full = await readFile(new URL('..' + original, import.meta.url));
+    assert.ok(images.get(thumb).length < full.length, thumb);
+  }
+});
