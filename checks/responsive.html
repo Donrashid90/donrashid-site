@@ -99,7 +99,15 @@
       status.value = 'Checking…';
       frame.contentDocument?.fonts.ready.then(() => { status.value = check(); });
     });
-    page.onchange = () => { frame.src = page.value; };
+    // Request the new HTML as well as its versioned styles during a release check.
+    const revision = new URLSearchParams(location.search).get('rev');
+    function showPage() {
+      const target = new URL(page.value, location.origin);
+      if (revision && /^[a-f0-9]{7,40}$/.test(revision)) target.searchParams.set('rev', revision);
+      frame.src = target.href;
+    }
+    page.onchange = showPage;
+    if (revision) showPage();
   </script>
 </body>
 </html>
