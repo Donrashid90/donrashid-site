@@ -53,8 +53,8 @@ class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         web.callAsyncJavaScript("""
         await document.fonts.ready;
         const el=document.documentElement;
-        const r={path:location.pathname,width:el.clientWidth,bounds:el.scrollWidth};
-        r.ok=!!document.title && r.width===expected && r.bounds<=r.width+1 && r.path===path;
+        const r={path:location.pathname,windowWidth:window.innerWidth,width:el.clientWidth,bounds:el.scrollWidth};
+        r.ok=!!document.title && r.windowWidth===expected && r.width>0 && r.width<=r.windowWidth && r.bounds<=r.width+1 && r.path===path;
         const button=document.querySelector('.dr-menu');
         const nav=document.getElementById('dr-nav');
         if(button && nav && expected<=390) {
