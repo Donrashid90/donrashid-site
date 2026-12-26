@@ -164,3 +164,61 @@
   .dr-site .album-feature .album-action { font-size: 12px; padding-inline: 7px; gap: 4px; }
   .release-catalog .album-card h3 { font-size: 18px; }
 }
+
+/* Keep the original cover grid available until search has a match. */
+#find-track {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(310px, 38%);
+  align-items: center;
+  gap: 8px 20px;
+  margin-bottom: 24px;
+}
+#find-track h2 { margin: 0; }
+.track-search:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-inline: 15px 4px;
+  background: var(--dr-panel);
+  border: 1px solid #837867;
+  border-radius: 3px;
+}
+.track-search:focus-within { border-color: var(--gold-light); box-shadow: 0 0 0 1px var(--gold-light); }
+.track-search svg { color: var(--gold); }
+.track-search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  color: var(--text);
+  background: transparent;
+  font: inherit;
+  font-size: 16px;
+  appearance: none;
+}
+.track-search input:focus-visible { outline: none; }
+.track-search input::-webkit-search-cancel-button { display: none; }
+.track-search input::placeholder { color: var(--muted); opacity: 1; }
+.track-search button {
+  min-height: 44px;
+  padding: 0 10px;
+  background: transparent;
+  border: 0;
+  color: var(--gold-light);
+  font: 700 14px var(--dr-display);
+  cursor: pointer;
+}
+.track-search button:hover { text-decoration: underline; }
+.track-search button:focus-visible { outline-offset: -3px; }
+.track-count { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 14px; }
+.album-grid[hidden] { display: none; }
+#track-results a { grid-template-columns: 44px minmax(0, 1fr) auto; padding: 10px 4px; }
+#track-results a:focus-visible { background: #ffffff09; }
+#track-results .album-track-service { color: var(--gold-light); font-size: 13px; }
+#track-results img { object-fit: cover; }
+.track-album { display: block; color: var(--muted); font-size: 13px; }
+@media (max-width: 720px) {
+  #find-track { grid-template-columns: minmax(0, 1fr); }
+  #find-track h2 { margin-bottom: 8px; }
+}

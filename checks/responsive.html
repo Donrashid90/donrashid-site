@@ -24,7 +24,13 @@
       <option value="/music/">Music</option>
       <option value="/albums/">Albums</option>
       <option value="/albums/african-analog/">Album detail</option>
+      <option value="/albums/#find-track">Track search</option>
+      <option value="/albums/christmas-on-the-westside/">Featured EP</option>
       <option value="/videos/">Videos</option>
+      <option value="/videos/westbound/">Video detail</option>
+      <option value="/west-coast-g-funk/">G-Funk</option>
+      <option value="/games/">Games</option>
+      <option value="/trade/">DR Phoenix</option>
       <option value="/tracks/lowrider/">Track</option>
       <option value="/about/">About</option>
       <option value="/press/">Press</option>
@@ -33,32 +39,59 @@
   </label>
   <button>320</button><button>375</button><button>390</button><button>430</button>
   <button>768</button><button>960</button><button>1024</button><button>1440</button>
+  <button id="sweep">Check all widths</button>
   <output aria-live="polite">Choose a viewport to check for layout overflow.</output>
   <iframe width="390" height="844" title="Viewport under test" src="/"></iframe>
   <script>
     const page = document.querySelector('select');
     const frame = document.querySelector('iframe');
     const status = document.querySelector('output');
+    const widths = [...document.querySelectorAll('button:not(#sweep)')];
+    const sweep = document.getElementById('sweep');
     function check() {
       const doc = frame.contentDocument;
-      if (!doc) return;
+      if (!doc) return 'Open a local page to run layout checks.';
       const width = doc.documentElement.clientWidth;
       const issues = new Set();
-      for (const node of doc.querySelectorAll('h1,h2,h3,button,summary,nav,a,table,header,section,footer')) {
+      if (doc.documentElement.scrollWidth > width + 1) issues.add('Page');
+      if (doc.querySelector('.dr-site') && !doc.defaultView.getComputedStyle(doc.body).fontFamily.includes('Manrope')) issues.add('Base font');
+
+      for (const node of doc.querySelectorAll('h1,h2,h3,button,summary,nav,a,table,header,section,footer,input,article,figcaption')) {
         const box = node.getBoundingClientRect();
-        if (!box.width || node.matches('.skip-link,.skip')) continue;
+        if (!box.width || node.matches('.skip-link,.skip') || !node.clientWidth) continue;
         if (box.left < -1 || box.right > width + 1 || node.scrollWidth > node.clientWidth + 2)
           issues.add(node.tagName + ' ' + (node.id || node.className || node.textContent.trim().slice(0,20)));
       }
-      status.value = width + 'px · ' + (issues.size ? 'Check ' + [...issues].join(', ') : 'No horizontal overflow found');
+      return width + 'px · ' + (issues.size ? 'Check ' + [...issues].join(', ') : 'OK');
     }
-    for (const button of document.querySelectorAll('button')) {
-      button.onclick = () => {
-        frame.width = button.textContent;
-        requestAnimationFrame(() => requestAnimationFrame(check));
-      };
+    const nextPaint = () => new Promise(resolve => requestAnimationFrame(resolve));
+    async function resize(width) {
+      frame.width = width;
+      await nextPaint();
+      await frame.contentDocument?.fonts.ready;
+      await nextPaint();
+      return check();
     }
-    frame.addEventListener('load', () => frame.contentDocument?.fonts.ready.then(check));
+    for (const button of widths) {
+      button.onclick = async () => { status.value = await resize(button.textContent); };
+    }
+    sweep.onclick = async () => {
+      const original = frame.width;
+      const results = [];
+      const controls = [sweep, page, ...widths];
+      controls.forEach(control => control.disabled = true);
+      try {
+        for (const button of widths) results.push(await resize(button.textContent));
+        await resize(original);
+        status.value = results.join(' / ');
+      } finally {
+        controls.forEach(control => control.disabled = false);
+      }
+    };
+    frame.addEventListener('load', () => {
+      status.value = 'Checking…';
+      frame.contentDocument?.fonts.ready.then(() => { status.value = check(); });
+    });
     page.onchange = () => { frame.src = page.value; };
   </script>
 </body>

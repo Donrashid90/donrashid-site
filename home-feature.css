@@ -136,6 +136,8 @@
 }
 
 .feature-artist .eyebrow { margin-bottom: 14px; }
+.feature-artist-story p a { text-decoration: underline; text-underline-offset: .2em; text-decoration-color: var(--gold); color: var(--text); }
+.feature-artist-story p a:hover { color: var(--gold-light); }
 .feature-artist-story .feature-link { margin-top: 10px; }
 
 .feature-player {
@@ -335,7 +337,7 @@
   padding-block: 32px max(28px, env(safe-area-inset-bottom));
 }
 .dr-home .footer-brand { width: fit-content; min-height: 46px; }
-.dr-home .site-footer > p { max-width: 38ch; font-size: 11px; line-height: 1.55; }
+.dr-home .site-footer > p { max-width: 38ch; font-size: 13px; line-height: 1.55; }
 .dr-home .site-footer .footer-socials { grid-area: 1 / 2 / 3 / 3; gap: 8px; }
 .dr-home .site-footer .footer-projects {
   grid-area: 3 / 1 / 4 / -1;
@@ -345,7 +347,7 @@
   border-top: 1px solid var(--line);
   padding-top: 9px;
 }
-.dr-home .site-footer small { grid-row: auto; font-size: 10px; }
+.dr-home .site-footer small { grid-row: auto; font-size: 12px; }
 .dr-home .footer-navlinks a, .dr-home .footer-projects a {
   display: inline-flex;
   align-items: center;
@@ -390,7 +392,7 @@
     gap: 0 12px;
   }
   .dr-home .footer-projects a:last-child { grid-column: 1 / -1; }
-  .dr-home .footer-navlinks a { font-size: 11px; line-height: 1.45; }
+  .dr-home .footer-navlinks a { font-size: 12px; line-height: 1.45; }
   .dr-home .footer-socials { justify-self: stretch; }
   .dr-home .footer-navlinks { width: 100%; }
 }
@@ -469,7 +471,7 @@ html:has(.feature-player[open]) { overflow: hidden; }
   .feature-player { padding-block: 6px; }
   .feature-player-bar { margin-bottom: 4px; }
   .feature-player > a { margin-top: 0; }
-  .feature-player-frame { max-height: calc(100dvh - 130px); margin-inline: auto; }
+  .feature-player-frame { width: min(100%, (100dvh - 130px) * 16 / 9); margin-inline: auto; }
 }
 .contact-actions {
   display: flex;
@@ -478,17 +480,6 @@ html:has(.feature-player[open]) { overflow: hidden; }
   gap: 4px 24px;
   margin-top: 10px;
 }
-.copy-email {
-  min-height: 44px;
-  color: var(--gold-light);
-  font-size: 13px;
-  font-weight: 700;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-}
-.copy-email:hover { text-decoration: underline; text-underline-offset: 4px; }
-.copy-status { font-size: 13px; color: var(--muted); }
 .dr-home .contact-link { color: var(--text); }
 .dr-home .contact-link:hover { color: var(--gold-light); }
 .dr-home .site-footer .footer-icon-links { gap: 10px; }

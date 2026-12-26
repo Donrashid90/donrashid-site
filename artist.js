@@ -15,11 +15,12 @@ if (menu && nav) {
   menu.addEventListener('click', () => {
     menu.setAttribute('aria-expanded', String(!expanded()));
   });
-  nav.addEventListener('click', (event) => {
+  header.addEventListener('click', (event) => {
     const link = event.target.closest('a');
     if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const target = link.pathname === location.pathname && document.getElementById(link.hash.slice(1));
-    closeNavigation(!target);
+    const target = link.origin === location.origin && link.pathname === location.pathname &&
+      link.hash && document.getElementById(link.hash.slice(1));
+    closeNavigation(!target && nav.contains(link));
     if (target) target.focus({ preventScroll: true });
   });
   document.addEventListener('keydown', (event) => {
@@ -31,6 +32,7 @@ if (menu && nav) {
   document.addEventListener('focusin', (event) => {
     if (!header.contains(event.target)) closeNavigation();
   });
+  window.addEventListener('hashchange', () => closeNavigation());
   window.addEventListener('pagehide', () => closeNavigation());
   narrow.addEventListener?.('change', () => closeNavigation());
 
@@ -67,14 +69,42 @@ if (menu && nav) {
     window.addEventListener('scroll', scheduleHighlight, { passive: true });
     window.addEventListener('resize', scheduleHighlight);
     window.addEventListener('pageshow', scheduleHighlight);
+    // Filtering the playlists or opening a size guide can move sections without scrolling.
+    if ('ResizeObserver' in window) new ResizeObserver(scheduleHighlight).observe(document.body);
     scheduleHighlight();
   }
+}
+
+// Keep the source visible and selectable when clipboard access is unavailable.
+for (const button of document.querySelectorAll('button[data-copy]')) {
+  const source = document.getElementById(button.dataset.copy);
+  const status = button.nextElementSibling;
+  if (!source || !status || !navigator.clipboard?.writeText) continue;
+  let timer;
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    clearTimeout(timer);
+    try {
+      await navigator.clipboard.writeText(source.textContent.trim());
+      status.textContent = button.dataset.success;
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(source);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = 'Text selected. Use Copy to save it.';
+    }
+    timer = setTimeout(() => { status.textContent = ''; }, 4000);
+  });
 }
 
 // Shared visitor-statistics loader for official Don Rashid artist pages.
 // Analytics stays disabled until the public Cloudflare site token is set
 // in /analytics.js. This does not load analytics on separate game sites.
-if (location.hostname === 'donrashid.com' || location.hostname === 'www.donrashid.com') {
+const layoutCheck = window.self !== window.top &&
+  document.referrer.startsWith(location.origin + '/checks/responsive.html');
+if (!layoutCheck && (location.hostname === 'donrashid.com' || location.hostname === 'www.donrashid.com')) {
   const analyticsLoader = document.createElement('script');
   analyticsLoader.src = '/analytics.js';
   analyticsLoader.defer = true;

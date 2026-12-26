@@ -84,27 +84,4 @@ if (document.body.classList.contains('dr-home')) {
     for (const filter of filters) filter.addEventListener('click', () => selectMood(filter));
     tools.hidden = false;
   }
-
-  const copy = document.querySelector('.copy-email');
-  const contact = document.querySelector('.contact-link');
-  if (copy && contact && navigator.clipboard?.writeText) {
-    const status = document.querySelector('.copy-status');
-    let timer;
-    copy.hidden = false;
-    copy.addEventListener('click', async () => {
-      clearTimeout(timer);
-      try {
-        await navigator.clipboard.writeText(contact.textContent.trim());
-        status.textContent = 'Email copied';
-      } catch {
-        const range = document.createRange();
-        range.selectNodeContents(contact);
-        const selection = window.getSelection();
-        selection.removeAllRanges();
-        selection.addRange(range);
-        status.textContent = 'Address selected. Use Copy to save it.';
-      }
-      timer = setTimeout(() => { status.textContent = ''; }, 4000);
-    });
-  }
 }

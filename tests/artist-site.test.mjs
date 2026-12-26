@@ -110,3 +110,59 @@ test("the Christmas EP is discoverable with the same cover and five Spotify trac
   assert.equal(new Set(visible.map(m => m[1])).size, 5);
   assert.deepEqual(visible.map((m, i) => [i + 1, m[1], m[2]]), tracks.map(t => [t.position, t.item.url, t.item.name]));
 });
+
+test("release and video cards match the structured lists in visible order", () => {
+  for (const [path, selector, size] of [
+    ["/music/", "tile", 5], ["/videos/", "video-link", 8], ["/west-coast-g-funk/", "video-link", 4]
+  ]) {
+    const page = pages.get(path);
+    const data = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1]);
+    const list = (data["@graph"]?.find(item => item.mainEntity) || data).mainEntity.itemListElement;
+    const cards = [...page.matchAll(new RegExp('<a class="' + selector + '(?: [^"]+)?" href="([^"]+)"[^>]*>([\\s\\S]*?)</a>', 'g'))];
+    assert.equal(cards.length, size, path);
+    assert.deepEqual(cards.map(([_, href], i) => [i + 1, new URL(href, origin).href]),
+      list.map(({position, url}) => [position, url]), path);
+    for (const card of cards) assert.match(card[2], /<h3>/);
+  }
+});
+
+test("album covers play the right record and all albums appear in related links", () => {
+  const records = paths.filter(path => /^\/albums\/.+\/$/.test(path));
+  const recommendations = new Set();
+  for (const path of records) {
+    const page = pages.get(path);
+    const url = page.match(/album-action-primary" href="([^"]+)"/)[1];
+    assert.match(url, /^https:\/\/open\.spotify\.com\/album\//);
+    assert.equal(page.match(/class="album-feature-cover-link" href="([^"]+)"/)[1], url);
+    const related = [...page.matchAll(/class="album-card" href="([^"]+)"/g)].map(m => m[1]);
+    assert.equal(new Set(related).size, 3);
+    assert.ok(!related.includes(path));
+    related.forEach(url => recommendations.add(url));
+  }
+  assert.deepEqual(recommendations, new Set(records));
+});
+
+test("press downloads and copy buttons use the displayed sources", () => {
+  const press = pages.get("/press/");
+  const covers = [...press.matchAll(/<a href="(\/assets\/albums\/[^"]+)" download="[^"]+"[^>]*>\s*<img src="([^"]+)"/g)];
+  assert.equal(covers.length, 7);
+  for (const [, href, src] of covers) assert.equal(href, src);
+  for (const page of [press, home]) {
+    for (const [, id] of page.matchAll(/data-copy="([^"]+)"/g)) assert.ok(ids(page).includes(id));
+  }
+});
+
+test("product links include fit or size information and preview guidance comes first", () => {
+  const descriptions = [...home.matchAll(/<a href="https:\/\/shop.donrashid.com\/products\/[^"]+" aria-describedby="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+  assert.equal(descriptions.length, 12);
+  for (const [, ids, body] of descriptions) {
+    for (const id of ids.split(' ')) assert.ok(body.includes('<small id="' + id + '">'));
+  }
+  assert.ok(home.indexOf('id="kids-preview"') < home.indexOf('aria-label="DR Kids products"'));
+});
+
+test("the playlist footer offers two actual links with a return to the board", () => {
+  const footer = home.match(/<div class="mood-end">([\s\S]*?)<\/div>/)[1];
+  assert.match(footer, /<a href="#playlists">/);
+  assert.match(footer, /<a href="https:\/\/www.youtube.com\/@donrashidofficial\/playlists"/);
+});

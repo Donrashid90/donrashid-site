@@ -18,6 +18,8 @@
   border-bottom: 1px solid var(--line);
 }
 .dr-collection-nav p { gap: 16px; }
+.dr-collection-nav p a { font: inherit; color: inherit; }
+.dr-collection-nav p span { font-size: 15px; }
 .dr-collection-nav p::before {
   content: "";
   width: 5px;
@@ -329,9 +331,13 @@
 .kids-sizes caption { font:700 1.125rem/1.35 var(--dr-display); margin-bottom:6px; }
 .kids-sizes thead th { color:var(--muted); font-weight:500; }
 
-.kids-preview { display: none; }
+.kids-preview-options { display: none; }
 @supports selector(:has(*)) {
-  .dr-kids .kids-preview { display: block; color: var(--muted); font-size: .875rem; line-height: 1.6; }
+  .dr-kids .kids-preview-options { display: grid; justify-items: start; gap: 8px; }
+  .dr-kids .kids-preview { color: var(--muted); font-size: .8125rem; line-height: 1.5; }
+  @media (max-width: 620px) {
+    .dr-kids .kids-preview-options { width: 100%; }
+  }
 }
 .dr-site .kids-sizes summary:focus-visible { border-radius: 2px; }
 .dr-site .kids-sizes summary::marker { color: var(--accent); }
@@ -342,3 +348,11 @@
   .dr-collection-nav div a { justify-content: space-between; border-bottom: 1px solid var(--line); padding: 0 4px; }
   .dr-kids .dr-colors label { padding-inline: 6px; font-size: .8125rem; }
 }
+
+
+/* Keep the retired edition distinct from the shop actions. */
+.dr-home .merch-edition :is(strong, span) { font-size: 11px; letter-spacing: .12em; }
+.dr-home .merch-edition span { color: var(--muted); }
+.dr-home .merch-copy li { font-size: 11px; letter-spacing: .1em; }
+.dr-home .merch-copy li::after { content: none; }
+.dr-home .merch-copy > p:not(.eyebrow), .dr-home .drop-next-copy > p:not(.eyebrow) { color: var(--muted); }

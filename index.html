@@ -32,7 +32,8 @@
   <meta name="twitter:image:alt" content="A black lowrider under the palms at dusk, from Don Rashid’s LOWRIDER" />
 
   <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=13" />
+  <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=14" />
 
   <script type="application/ld+json">
   {
@@ -64,11 +65,11 @@
     "publisher": {"@id": "https://donrashid.com/#artist"}
   }
   </script>
-<script defer src="/artist.js?v=3"></script>
-<link rel="stylesheet" href="/artist.css?v=3">
-<link rel="stylesheet" href="/home-feature.css?v=5">
-<link rel="stylesheet" href="/essentials.css?v=4">
-<link rel="stylesheet" href="/assets/pick-your-mood/board.css?v=2">
+<script defer src="/artist.js?v=4"></script>
+<link rel="stylesheet" href="/artist.css?v=4">
+<link rel="stylesheet" href="/home-feature.css?v=6">
+<link rel="stylesheet" href="/essentials.css?v=5">
+<link rel="stylesheet" href="/assets/pick-your-mood/board.css?v=3">
 </head>
 <body id="top" class="dr-site dr-home">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -87,7 +88,7 @@
         <p class="feature-lead">From Bern with Kenyan roots. Heavy bass, lowrider grooves and late-night G-Funk.</p>
         <div class="feature-actions">
           <a class="dr-button dr-button-primary" id="lowrider-launch" data-video="LOWRIDER" href="https://www.youtube.com/watch?v=lYDPsgbOppM">Watch LOWRIDER <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="currentColor"><path d="M6 3.5 14.5 9 6 14.5z"/></svg></a>
-          <a class="feature-link" href="#music">Explore albums <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12m-5-5 5 5-5 5"/></svg></a>
+          <a class="feature-link" href="#music">Explore albums <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v12m-5-5 5 5 5-5"/></svg></a>
         </div>
       </div>
       <a class="feature-art" data-video="LOWRIDER" href="https://www.youtube.com/watch?v=lYDPsgbOppM" aria-label="Play LOWRIDER by Don Rashid">
@@ -126,7 +127,7 @@
     <section id="music" tabindex="-1" class="feature-section" aria-labelledby="featured-albums">
       <div class="feature-section-head">
         <h2 id="featured-albums">Albums &amp; EPs</h2>
-        <a class="feature-link" href="/albums/">Full discography <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12m-5-5 5 5-5 5"/></svg></a>
+        <a class="feature-link" href="/albums/#find-track">All albums &amp; tracks <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12m-5-5 5 5-5 5"/></svg></a>
       </div>
       <div class="feature-albums">
           <article class="feature-album">
@@ -232,7 +233,10 @@
           <img src="/assets/pick-your-mood/12.webp" width="960" height="540" loading="lazy" decoding="async" alt="Chrome &amp; Hydraulics — Lowrider Anthems">
         </a>
       </div>
-      <div class="mood-end" aria-hidden="true">West Coast G-Funk <span>YouTube ↗</span></div>
+      <div class="mood-end">
+        <a href="#playlists">Back to moods <span aria-hidden="true">↑</span></a>
+        <a href="https://www.youtube.com/@donrashidofficial/playlists" target="_blank" rel="noopener noreferrer" aria-label="More playlists on YouTube">YouTube <span aria-hidden="true">↗</span></a>
+      </div>
     </section>
 
     <section id="subscribe" tabindex="-1" class="feature-section feature-youtube" aria-labelledby="subscribe-title">
@@ -262,7 +266,7 @@
         <h2 id="artist-title">Bern.<br>Malindi.</h2>
       </div>
       <div class="feature-artist-story">
-        <p>Don Rashid is an independent Swiss–Kenyan rapper from Bern. On African Analog, he follows his family roots to Malindi on Kenya’s Indian Ocean coast. Start with Malindi Nights, then take the slow ride back to his West Coast sound on LOWRIDER.</p>
+        <p>Don Rashid is an independent Swiss–Kenyan rapper from Bern. On <a href="/albums/african-analog/">African Analog</a>, he follows his family roots to Malindi on Kenya’s Indian Ocean coast. Start with <a href="https://open.spotify.com/track/4YKM6rongpt5Og1URHMhuv">Malindi Nights</a>, then take the slow ride back to his West Coast sound on <a href="/tracks/lowrider/">LOWRIDER</a>.</p>
         <a class="feature-link" href="/about/">About Don Rashid <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12m-5-5 5 5-5 5"/></svg></a>
       </div>
     </section>
@@ -270,7 +274,7 @@
     <section id="merch" tabindex="-1" class="section merch-section">
       <div class="section-shell">
         <nav class="dr-collection-nav" aria-label="Shop by collection">
-          <p class="eyebrow">Official store</p>
+          <p class="eyebrow"><a href="https://shop.donrashid.com/">Official store <span aria-hidden="true">↗</span></a></p>
           <div>
             <a href="#signature">Signature <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v12m-5-5 5 5 5-5"/></svg></a>
             <a href="#pink">Pink <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v12m-5-5 5 5 5-5"/></svg></a>
@@ -294,27 +298,27 @@
           </figure>
           <ul class="dr-pieces dr-pieces-2" role="list" aria-label="DR Signature products">
               <li>
-                <a href="https://shop.donrashid.com/products/dr-signature-black-hoodie" aria-label="Shop Black Hoodie from DR Signature">
+                <a href="https://shop.donrashid.com/products/dr-signature-black-hoodie" aria-describedby="signature-black-hoodie-1" aria-label="Shop Black Hoodie from DR Signature">
                   <span class="dr-garment">
                     <img width="1536" height="2048" loading="lazy" decoding="async" referrerpolicy="no-referrer"
                       src="https://cdn.fourthwall.com/customizations/sh_25100280-ff40-4b09-a256-4cf15ab24ae3/487696af-8a5d-430e-a5c9-d9a46fee1d0f.webp" alt="Black relaxed hoodie with a gold DR printed over the heart">
                   </span>
                   <span class="dr-caption">
                     <strong><span class="dr-full-name">Black Hoodie</span><span class="dr-brief-name">Hoodie</span></strong>
-                    <small>Relaxed fit · Heavyweight fleece</small>
+                    <small id="signature-black-hoodie-1">Relaxed fit · Heavyweight fleece</small>
                   </span>
                   <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14 14 4M5 4h9v9"/></svg>
                 </a>
               </li>
               <li>
-                <a href="https://shop.donrashid.com/products/dr-signature-black-joggers" aria-label="Shop Black Joggers from DR Signature">
+                <a href="https://shop.donrashid.com/products/dr-signature-black-joggers" aria-describedby="signature-black-joggers-1" aria-label="Shop Black Joggers from DR Signature">
                   <span class="dr-garment">
                     <img width="1536" height="2048" loading="lazy" decoding="async" referrerpolicy="no-referrer"
                       src="https://cdn.fourthwall.com/customizations/sh_25100280-ff40-4b09-a256-4cf15ab24ae3/6e802efe-5495-40e1-921c-ddf9e248a248.webp" alt="Black joggers with a gold DR on the outside of the left thigh">
                   </span>
                   <span class="dr-caption">
                     <strong><span class="dr-full-name">Black Joggers</span><span class="dr-brief-name">Joggers</span></strong>
-                    <small>Tapered fit · Ribbed cuffs</small>
+                    <small id="signature-black-joggers-1">Tapered fit · Ribbed cuffs</small>
                   </span>
                   <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14 14 4M5 4h9v9"/></svg>
                 </a>
@@ -332,40 +336,40 @@
           </header>
           <ul class="dr-pieces dr-pieces-3" role="list" aria-label="DR Pink products">
               <li>
-                <a href="https://shop.donrashid.com/products/dr-pink-womens-hoodie" aria-label="Shop Relaxed Hoodie from DR Pink">
+                <a href="https://shop.donrashid.com/products/dr-pink-womens-hoodie" aria-describedby="pink-womens-hoodie-1" aria-label="Shop Relaxed Hoodie from DR Pink">
                   <span class="dr-garment">
                     <img width="1536" height="2048" loading="lazy" decoding="async" referrerpolicy="no-referrer"
                       src="https://cdn.fourthwall.com/customizations/sh_25100280-ff40-4b09-a256-4cf15ab24ae3/e65f0a49-e692-43ef-8fb3-44b73c2ca022.webp" alt="Bright pink women’s hoodie with a gold DR on the left chest">
                   </span>
                   <span class="dr-caption">
                     <strong><span class="dr-full-name">Relaxed Hoodie</span><span class="dr-brief-name">Hoodie</span></strong>
-                    <small>Dropped shoulders · Heavyweight fleece</small>
+                    <small id="pink-womens-hoodie-1">Dropped shoulders · Heavyweight fleece</small>
                   </span>
                   <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14 14 4M5 4h9v9"/></svg>
                 </a>
               </li>
               <li>
-                <a href="https://shop.donrashid.com/products/dr-pink-womens-tee" aria-label="Shop Relaxed Tee from DR Pink">
+                <a href="https://shop.donrashid.com/products/dr-pink-womens-tee" aria-describedby="pink-womens-tee-1" aria-label="Shop Relaxed Tee from DR Pink">
                   <span class="dr-garment">
                     <img width="1536" height="2048" loading="lazy" decoding="async" referrerpolicy="no-referrer"
                       src="https://cdn.fourthwall.com/customizations/sh_25100280-ff40-4b09-a256-4cf15ab24ae3/9f5d1954-72d4-44ba-a57c-92f92ff4045f.webp" alt="Pale pink women’s crew neck with the gold DR monogram">
                   </span>
                   <span class="dr-caption">
                     <strong><span class="dr-full-name">Relaxed Tee</span><span class="dr-brief-name">Tee</span></strong>
-                    <small>Pale pink · Lightweight jersey</small>
+                    <small id="pink-womens-tee-1">Pale pink · Lightweight jersey</small>
                   </span>
                   <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14 14 4M5 4h9v9"/></svg>
                 </a>
               </li>
               <li>
-                <a href="https://shop.donrashid.com/products/dr-pink-racerback-tank" aria-label="Shop Racerback Tank from DR Pink">
+                <a href="https://shop.donrashid.com/products/dr-pink-racerback-tank" aria-describedby="pink-racerback-tank-1" aria-label="Shop Racerback Tank from DR Pink">
                   <span class="dr-garment">
                     <img width="1536" height="2048" loading="lazy" decoding="async" referrerpolicy="no-referrer"
                       src="https://cdn.fourthwall.com/customizations/sh_25100280-ff40-4b09-a256-4cf15ab24ae3/c7d07545-976c-4e1d-a713-13cef984e1f6.webp" alt="Hot pink women’s racerback tank with a gold DR print">
                   </span>
                   <span class="dr-caption">
                     <strong><span class="dr-full-name">Racerback Tank</span><span class="dr-brief-name">Tank</span></strong>
-                    <small>Hot pink · Fitted cut</small>
+                    <small id="pink-racerback-tank-1">Hot pink · Fitted cut</small>
                   </span>
                   <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14 14 4M5 4h9v9"/></svg>
                 </a>
@@ -379,16 +383,19 @@
               <p class="eyebrow">Family collection</p>
               <h2 id="kids-title">DR <span>Kids</span></h2>
             </div>
-            <div class="dr-colors" role="radiogroup" aria-label="Colour preview" aria-describedby="kids-preview">
+            <div class="kids-preview-options">
+              <div class="dr-colors" role="radiogroup" aria-label="Colour preview" aria-describedby="kids-preview">
                 <label><input type="radio" name="kids-color" value="black" checked>Black</label>
                 <label><input type="radio" name="kids-color" value="pink">Pink</label>
                 <label><input type="radio" name="kids-color" value="blue">Blue</label>
               </div>
+              <p class="kids-preview" id="kids-preview">Preview only. Pick your colour and size in the shop.</p>
+            </div>
             <a class="dr-button dr-button-primary" href="https://shop.donrashid.com/collections/dr-kids">Shop Kids <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14 14 4M5 4h9v9"/></svg></a>
           </header>
           <ul class="dr-pieces dr-pieces-4" role="list" aria-label="DR Kids products">
               <li>
-                <a href="https://shop.donrashid.com/products/dr-kids-youth-hoodie" aria-label="Shop Youth Hoodie from DR Kids">
+                <a href="https://shop.donrashid.com/products/dr-kids-youth-hoodie" aria-describedby="kids-youth-hoodie-1 kids-youth-hoodie-2" aria-label="Shop Youth Hoodie from DR Kids">
                   <span class="dr-garment">
                     <img width="1536" height="2048" loading="lazy" decoding="async" referrerpolicy="no-referrer"
                       src="https://cdn.fourthwall.com/customizations/sh_25100280-ff40-4b09-a256-4cf15ab24ae3/7dd70bda-1234-4b8e-a78d-10afe2b90b1b.webp" alt="Black youth hoodie with a gold DR monogram">
@@ -399,14 +406,14 @@
                   </span>
                   <span class="dr-caption">
                     <strong>Youth Hoodie</strong>
-                    <small>Youth XS–XL</small>
-                    <small>Black · Light Pink · Navy</small>
+                    <small id="kids-youth-hoodie-1">Youth XS–XL</small>
+                    <small id="kids-youth-hoodie-2">Black · Light Pink · Navy</small>
                   </span>
                   <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14 14 4M5 4h9v9"/></svg>
                 </a>
               </li>
               <li>
-                <a href="https://shop.donrashid.com/products/dr-kids-youth-tee" aria-label="Shop Youth Tee from DR Kids">
+                <a href="https://shop.donrashid.com/products/dr-kids-youth-tee" aria-describedby="kids-youth-tee-1 kids-youth-tee-2" aria-label="Shop Youth Tee from DR Kids">
                   <span class="dr-garment">
                     <img width="1536" height="2048" loading="lazy" decoding="async" referrerpolicy="no-referrer"
                       src="https://cdn.fourthwall.com/customizations/sh_25100280-ff40-4b09-a256-4cf15ab24ae3/0df0c510-1302-4950-b226-3d2104bef675.webp" alt="Black youth tee with a gold DR monogram">
@@ -417,14 +424,14 @@
                   </span>
                   <span class="dr-caption">
                     <strong>Youth Tee</strong>
-                    <small>Youth XS–XL</small>
-                    <small>Black · Light Pink · Navy</small>
+                    <small id="kids-youth-tee-1">Youth XS–XL</small>
+                    <small id="kids-youth-tee-2">Black · Light Pink · Navy</small>
                   </span>
                   <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14 14 4M5 4h9v9"/></svg>
                 </a>
               </li>
               <li>
-                <a href="https://shop.donrashid.com/products/dr-kids-toddler-tee" aria-label="Shop Toddler Tee from DR Kids">
+                <a href="https://shop.donrashid.com/products/dr-kids-toddler-tee" aria-describedby="kids-toddler-tee-1 kids-toddler-tee-2" aria-label="Shop Toddler Tee from DR Kids">
                   <span class="dr-garment">
                     <img width="1536" height="2048" loading="lazy" decoding="async" referrerpolicy="no-referrer"
                       src="https://cdn.fourthwall.com/customizations/sh_25100280-ff40-4b09-a256-4cf15ab24ae3/e6e22dcc-ba01-464f-8739-3bbdf7d22514.webp" alt="Black toddler tee with a gold DR monogram">
@@ -435,14 +442,14 @@
                   </span>
                   <span class="dr-caption">
                     <strong>Toddler Tee</strong>
-                    <small>2, 3, 4, 5/6</small>
-                    <small>Black · Hot Pink · Navy</small>
+                    <small id="kids-toddler-tee-1">2, 3, 4, 5/6</small>
+                    <small id="kids-toddler-tee-2">Black · Hot Pink · Navy</small>
                   </span>
                   <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14 14 4M5 4h9v9"/></svg>
                 </a>
               </li>
               <li>
-                <a href="https://shop.donrashid.com/products/dr-kids-baby-tee" aria-label="Shop Baby Tee from DR Kids">
+                <a href="https://shop.donrashid.com/products/dr-kids-baby-tee" aria-describedby="kids-baby-tee-1 kids-baby-tee-2" aria-label="Shop Baby Tee from DR Kids">
                   <span class="dr-garment">
                     <img width="1536" height="2048" loading="lazy" decoding="async" referrerpolicy="no-referrer"
                       src="https://cdn.fourthwall.com/customizations/sh_25100280-ff40-4b09-a256-4cf15ab24ae3/0301cc74-4cdd-460e-808a-d761c1ccdcd4.webp" alt="Black baby tee with a gold DR monogram">
@@ -453,14 +460,13 @@
                   </span>
                   <span class="dr-caption">
                     <strong>Baby Tee</strong>
-                    <small>6M–24M</small>
-                    <small>Black · Pink · Royal</small>
+                    <small id="kids-baby-tee-1">6M–24M</small>
+                    <small id="kids-baby-tee-2">Black · Pink · Royal</small>
                   </span>
                   <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14 14 4M5 4h9v9"/></svg>
                 </a>
               </li>
           </ul>
-          <p class="kids-preview" id="kids-preview">Preview colours here. Choose your colour and size in the shop.</p>
           <details class="kids-sizes">
             <summary>Kids’ size guide <span>cm</span></summary>
             <p>Lay a favourite tee or hoodie flat. Measure from the top of the shoulder to the hem, then across the chest just below the sleeves. Compare with the garment measurements below.</p>
@@ -494,40 +500,40 @@
           </header>
           <ul class="dr-pieces dr-pieces-3" role="list" aria-label="Don Rashid Essentials products">
               <li>
-                <a href="https://shop.donrashid.com/products/dr-essentials-heavyweight-tee" aria-label="Shop Heavyweight Tee from Don Rashid Essentials">
+                <a href="https://shop.donrashid.com/products/dr-essentials-heavyweight-tee" aria-describedby="essentials-heavyweight-tee-1" aria-label="Shop Heavyweight Tee from Don Rashid Essentials">
                   <span class="dr-garment">
                     <img width="1536" height="2048" loading="lazy" decoding="async" referrerpolicy="no-referrer"
                       src="https://cdn.fourthwall.com/customizations/sh_25100280-ff40-4b09-a256-4cf15ab24ae3/fad7da89-2ad7-478d-9e1c-9996d41c5bce.webp" alt="Black garment-dyed T-shirt with an ivory and gold DR on the left chest">
                   </span>
                   <span class="dr-caption">
                     <strong><span class="dr-full-name">Heavyweight Tee</span><span class="dr-brief-name">Tee</span></strong>
-                    <small>Relaxed fit · 100% cotton</small>
+                    <small id="essentials-heavyweight-tee-1">Relaxed fit · 100% cotton</small>
                   </span>
                   <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14 14 4M5 4h9v9"/></svg>
                 </a>
               </li>
               <li>
-                <a href="https://shop.donrashid.com/products/dr-essentials-snapback" aria-label="Shop Snapback from Don Rashid Essentials">
+                <a href="https://shop.donrashid.com/products/dr-essentials-snapback" aria-describedby="essentials-snapback-1" aria-label="Shop Snapback from Don Rashid Essentials">
                   <span class="dr-garment">
                     <img width="1536" height="2048" loading="lazy" decoding="async" referrerpolicy="no-referrer"
                       src="https://cdn.fourthwall.com/customizations/sh_25100280-ff40-4b09-a256-4cf15ab24ae3/200c55c0-2227-4d0b-aeb2-90ecb9db8812.webp" alt="Black five-panel snapback with the DR monogram printed on the front">
                   </span>
                   <span class="dr-caption">
                     <strong>Snapback</strong>
-                    <small>Curved visor · Adjustable</small>
+                    <small id="essentials-snapback-1">Curved visor · Adjustable</small>
                   </span>
                   <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14 14 4M5 4h9v9"/></svg>
                 </a>
               </li>
               <li>
-                <a href="https://shop.donrashid.com/products/dr-essentials-fleece-joggers" aria-label="Shop Fleece Joggers from Don Rashid Essentials">
+                <a href="https://shop.donrashid.com/products/dr-essentials-fleece-joggers" aria-describedby="essentials-fleece-joggers-1" aria-label="Shop Fleece Joggers from Don Rashid Essentials">
                   <span class="dr-garment">
                     <img width="1536" height="2048" loading="lazy" decoding="async" referrerpolicy="no-referrer"
                       src="https://cdn.fourthwall.com/customizations/sh_25100280-ff40-4b09-a256-4cf15ab24ae3/13aec5e5-6308-4796-98b1-0b83529514aa.webp" alt="Black cuffed joggers with the DR monogram on the outer left thigh">
                   </span>
                   <span class="dr-caption">
                     <strong><span class="dr-full-name">Fleece Joggers</span><span class="dr-brief-name">Joggers</span></strong>
-                    <small>Tapered leg · Ribbed cuffs</small>
+                    <small id="essentials-fleece-joggers-1">Tapered leg · Ribbed cuffs</small>
                   </span>
                   <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14 14 4M5 4h9v9"/></svg>
                 </a>
@@ -544,7 +550,7 @@
           <div class="drop-visual">
             <div class="drop-visual-top" aria-hidden="true">
               <span>Analog Boulevard</span>
-              <span>Sold out / 001</span>
+              <span>Edition 001</span>
             </div>
             <div class="drop-art-stage">
               <span class="drop-halo" aria-hidden="true"></span>
@@ -564,15 +570,15 @@
           </div>
 
           <div class="merch-copy">
-            <p class="eyebrow">Drop 001 / Sold out</p>
+            <p class="eyebrow">Analog Boulevard</p>
             <h2>Gone for<br /><em>good.</em></h2>
-            <p>Analog Boulevard marked the first Don Rashid artist edition. The complete drop is now sold out and permanently retired.</p>
+            <p>A cassette, a lowrider and a skyline after dark. The first Don Rashid tee put the whole scene on the back and the DR monogram on the chest.</p>
 
             <div class="merch-edition">
               <img src="assets/dr-monogram-gold.webp" width="600" height="522" loading="lazy" alt="" aria-hidden="true" />
               <div>
-                <strong>Limited artist edition</strong>
-                <span>Sold out worldwide / No restock. No reprint.</span>
+                <strong>Edition 001 · Retired</strong>
+                <span>No restock. No reprint.</span>
               </div>
             </div>
 
@@ -583,10 +589,8 @@
             </ul>
 
             <div class="merch-actions">
-              <span class="action merch-soldout">Sold out <span aria-hidden="true">×</span></span>
               <a class="merch-alert" href="#drop-002">Drop 002 preview <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v12m-5-5 5 5 5-5"/></svg></a>
             </div>
-            <p class="merch-quality-note">Drop 001 is permanently retired.</p>
           </div>
 
           <span class="drop-number" aria-hidden="true">001</span>
@@ -606,7 +610,7 @@
           <div class="drop-next-copy">
             <p class="eyebrow">Drop 002 / Preview</p>
             <h3 id="drop-002-title">The next<br />night drive.</h3>
-            <p>A first look at the next Don Rashid edition. The release date is still open.</p>
+            <p>Rain on the asphalt, neon at the pumps. A first look at the artwork for Drop 002. Release date to come.</p>
             <a class="merch-alert" href="mailto:contact@donrashid.com?subject=Don%20Rashid%20Drop%20002">Ask about Drop 002 <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13 13 5M6 5h7v7"/></svg></a>
           </div>
         </aside>
@@ -628,10 +632,10 @@
       <div class="contact-shell" data-reveal>
         <p class="eyebrow">Music / visuals / collaborations</p>
         <h2 id="contact-title">LET'S BUILD<br />SOMETHING <em>REAL.</em></h2>
-        <a class="contact-link" href="mailto:contact@donrashid.com">contact@donrashid.com <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13 13 5M6 5h7v7"/></svg></a>
+        <a id="contact-email" class="contact-link" href="mailto:contact@donrashid.com">contact@donrashid.com <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13 13 5M6 5h7v7"/></svg></a>
         <div class="contact-actions">
           <a class="feature-link" href="/press/">Press &amp; radio <span aria-hidden="true">→</span></a>
-          <button type="button" class="copy-email" hidden>Copy email</button>
+          <button type="button" class="copy-text" data-copy="contact-email" data-success="Email copied" hidden>Copy email</button>
           <span class="copy-status" role="status"></span>
         </div>
       </div>
@@ -654,6 +658,8 @@
         <a href="/press/">Press</a>
         <a href="/videos/">Music videos &amp; Shorts</a>
         <a href="/about/">Artist bio</a>
+        <a href="#merch">Merch</a>
+        <a href="https://shop.donrashid.com/">Shop <span aria-hidden="true">↗</span></a>
         <a href="#contact">Contact</a>
       </nav>
       <div class="footer-icon-links" aria-label="Follow Don Rashid">
@@ -677,6 +683,6 @@
     <small>© <span id="year">2026</span> Don Rashid</small>
   </footer>
 
-  <script defer src="/script.js?v=5"></script>
+  <script defer src="/script.js?v=6"></script>
 </body>
 </html>

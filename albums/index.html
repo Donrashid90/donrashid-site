@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Don Rashid Albums &amp; EPs | Official Discography</title>
-<meta name="description" content="Explore Don Rashid’s albums and EPs, including CHRISTMAS ON THE WESTSIDE, Hood Circuit and African Analog. Find the original covers, tracklists and Spotify links.">
+<meta name="description" content="Search Don Rashid’s albums and EPs, from CHRISTMAS ON THE WESTSIDE to African Analog. Browse the cover art and play individual tracks on Spotify.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#070708">
 <link rel="canonical" href="https://donrashid.com/albums/">
@@ -12,12 +12,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Don Rashid">
 <meta property="og:title" content="Don Rashid Albums &amp; EPs | Official Discography">
-<meta property="og:description" content="Explore Don Rashid’s albums and EPs, including CHRISTMAS ON THE WESTSIDE, Hood Circuit and African Analog. Find the original covers, tracklists and Spotify links.">
+<meta property="og:description" content="Search Don Rashid’s albums and EPs, from CHRISTMAS ON THE WESTSIDE to African Analog. Browse the cover art and play individual tracks on Spotify.">
 <meta property="og:url" content="https://donrashid.com/albums/">
 <meta property="og:image" content="https://donrashid.com/assets/albums/christmas-on-the-westside.jpg">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Don Rashid Albums &amp; EPs | Official Discography">
-<meta name="twitter:description" content="Explore Don Rashid’s albums and EPs, including CHRISTMAS ON THE WESTSIDE, Hood Circuit and African Analog. Find the original covers, tracklists and Spotify links.">
+<meta name="twitter:description" content="Search Don Rashid’s albums and EPs, from CHRISTMAS ON THE WESTSIDE to African Analog. Browse the cover art and play individual tracks on Spotify.">
 <meta name="twitter:image" content="https://donrashid.com/assets/albums/christmas-on-the-westside.jpg">
 <meta property="og:image:alt" content="CHRISTMAS ON THE WESTSIDE EP cover by Don Rashid">
 <meta name="twitter:image:alt" content="CHRISTMAS ON THE WESTSIDE EP cover by Don Rashid">
@@ -25,8 +25,8 @@
 
 
 <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/seo-pages.css?v=2">
-<link rel="stylesheet" href="/albums.css?v=2">
+  <link rel="stylesheet" href="/seo-pages.css?v=4">
+<link rel="stylesheet" href="/albums.css?v=3">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -91,8 +91,9 @@
   }
 }
 </script>
-<script defer src="/artist.js?v=3"></script>
-<link rel="stylesheet" href="/artist.css?v=3">
+<script defer src="/artist.js?v=4"></script>
+<script type="module" src="/albums/search.js"></script>
+<link rel="stylesheet" href="/artist.css?v=4">
 </head>
 <body id="top" class="dr-site dr-inner">
 <a class="skip" href="#content">Skip to content</a>
@@ -108,13 +109,45 @@
       <h1 id="catalog-title">Albums</h1>
       <p class="ep-kicker">Featured EP · 19 December 2026</p>
       <p class="lead"><a class="ep-title-link" href="/albums/christmas-on-the-westside/">CHRISTMAS ON THE WESTSIDE</a></p>
-      <div class="album-actions"><a class="album-action album-action-primary" href="/albums/christmas-on-the-westside/">Explore all 5 tracks <span aria-hidden="true">→</span></a><a class="album-action" href="#album-catalog">Discography <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v12m-5-5 5 5 5-5"/></svg></a></div>
+      <div class="album-actions"><a class="album-action album-action-primary" href="/albums/christmas-on-the-westside/">Explore all 5 tracks <span aria-hidden="true">→</span></a><a class="album-action" href="#find-track">Find a track <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v12m-5-5 5 5 5-5"/></svg></a></div>
     </div>
     <a class="album-feature-cover-link" href="/albums/christmas-on-the-westside/" aria-label="Explore CHRISTMAS ON THE WESTSIDE"><img class="album-feature-cover" src="/assets/albums/christmas-on-the-westside.jpg" width="640" height="640" alt="CHRISTMAS ON THE WESTSIDE cover artwork" fetchpriority="high"></a>
   </div>
 </section>
 <section class="album-shell album-section" aria-labelledby="album-catalog">
-  <h2 id="album-catalog">Discography</h2>
+  <div id="find-track">
+    <h2 id="album-catalog">Discography</h2>
+    <form role="search" class="track-search" hidden>
+      <svg class="dr-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <circle cx="8" cy="8" r="5.5"/><path d="m12 12 5.5 5.5"/>
+      </svg>
+      <input type="search" aria-label="Search tracks or albums" placeholder="Search tracks or albums"
+             aria-controls="track-results" autocomplete="off" spellcheck="false" enterkeyhint="search">
+      <button type="button" aria-label="Clear search" hidden>Clear</button>
+    </form>
+    <p class="track-count" role="status" aria-atomic="true" hidden></p>
+  </div>
+  <ul id="track-results" class="album-tracklist" role="list" aria-label="Matching tracks and videos" hidden></ul>
+  <template id="track-row">
+    <li class="album-track">
+      <a>
+        <img width="44" height="44" alt="">
+        <span><span class="album-track-name"></span><span class="track-album"></span></span>
+        <span class="album-track-service">Spotify <span aria-hidden="true">↗</span></span>
+      </a>
+    </li>
+  </template>
+  <script type="application/json" id="track-index">
+  [
+    {"album":"CHRISTMAS ON THE WESTSIDE","art":"/assets/albums/christmas-on-the-westside.jpg","tracks":[["CHRISTMAS ON THE WESTSIDE","7HBiFsTQ7BTwGpavnTVtU0"],["SANTA RIDES LOW","1TTjXJPDJjxBwpjA1iPJkT"],["SILENT NIGHT, LOUD BASS","4tHgeD5aE0sS3AY42b1IRz"],["CALIFORNIA CHRISTMAS","2M8cV2Xo0iCpgtbPimFnpS"],["THE GIFT OF ANOTHER YEAR","3NmvNB8DOCfOMCSpHRgNtT"]]},
+    {"album":"Hood Circuit","art":"/assets/albums/hood-circuit.webp","tracks":[["Welcome to the Circuit","2nMHNKW6fZrwvBmCaGmn4y"],["Hood Ringmaster","0HNfVBiBiUtj3P6MjrAHuD"],["No Safety Net","2j874zr1QWfMZJHnuIBLTb"],["Freak Show","4bJNHQ9ih7ymgUI8R8LVVY"],["Blood On The Sawdust","0sbMUYSCKsb6GMpgOjwKNS"],["Lion Cage","4lts2D8tW8140bfgQZIUY8"],["Last Man In The Tent","74D1wMKBuXY9zSII6S2Y7o"],["The Final Act","6jnWuQE3XVw2ci76bFuxw5"],["After The Applause","2TOxhphpq27fFCEQ4sO3W6"]]},
+    {"album":"African Analog","art":"/assets/albums/african-analog.webp","tracks":[["Malindi Nights","4YKM6rongpt5Og1URHMhuv"],["Indian Ocean","1g0YKBiPlthBT6O4DrcuZL"],["Coastal Wind","1kcFN40PKD8QOmbz1rSaWM"],["Baobab Dreams","2WQ4TKFYKnFwkAcbACI1wR"],["Lion Spirit","5ednFZZZJsOnfRPMzxVLj7"],["Golden Savannah","6BgiCsgJdoPRrihSCluc4x"],["Safari Code","4qzZZhPtX4SC0W3upPeXpk"],["Red Earth","5ahvUPOKUnKf9llj6CRJge"],["Nairobi Nights","2OObiEnvOyg3AjnNOI89Qe"],["Concrete Safari","6ALWHNvs8HTaFmOCwLolXl"],["Midnight Market","0r9yCphiFuImCMOZO8ILMz"],["Afro Frequency","6P8gvPNdy2ncuuWzBfGfut"],["Tribal Echo","2nZ0wJOCEug6eBeX7ZEbwZ"],["Kingdom of Gold","3zAFKKuyQ52LoUiE6LJwCp"],["Ubuntu","4DDbUBiPU8YpCPEKTEfrN2"],["Ancestors","1huVgHFLRZLLOGxlOwaj4b"],["Sunset Kingdom","1C3U32Oz7OMTtvmudJ0mZK"],["African Analog","5b4s0FpsUEuagwZLYCC4V5"]]},
+    {"album":"Joystick Dreams","art":"/assets/albums/joystick-dreams.webp","tracks":[["Press Start","5PZhw1Y9w9yXZwWUBI8nAG"],["Joystick Dreams","2twlkFcbwj5wmfm5hlgv70"],["8-Bit Boulevard","0Ctew6IQ9yD0iNvduvuAoE"],["Pixel Paradise","2gGs0SwKVlMlRNuX2UGxmU"],["Insert Coin","0uwfDLTjmCED1DtlnEabaI"],["Sunset ROM","7pZeRaHYweMzXgZLQrODSI"],["Arcade After Dark","1E78ZcNHoHeKcMd1BK9tRf"],["Neon Hydraulics","27jC87eTRSvWHDAIHQFcT0"],["Continue?","12H2ojAyWSv7RaNzPBdwh1"],["High Score","0cQqakNGUonDJkzxPD0ttj"],["Bonus Level","3JCYRd3SDDYtTTGzXRuAZv"],["Game Save","6JhjDY0yKjGmfeDpg4iTSm"],["Cruise Mode","6hKOoTkbNjGGiee4wJaSPZ"],["Player One","4y0Hwqm4DK3zapfRLxUnsD"],["Cheat Code","6GJfoZym4yxbKPJGX3Xtfc"],["Game Over (See You Tomorrow)","6SHELW5EoIMwxurnRY4Ts0"],["Chocolate Dreams (8-Bit Remix)","5XejhdR5AN7Vq3Txtk2zy7"],["Lowrider 198X","0wrDX4P7wfW3cjr6Xx5cSQ"]]},
+    {"album":"Swiss Cheeze","art":"/assets/albums/swiss-cheeze.webp","tracks":[["Swiss Cheeze","4OvYhYQBUJmxw2d7vImaHm"],["Alpine Nights","1swA0U1zu8cfDFLvlQXOGx"],["Vault","0ZkLh7idRpUkCKvUk8G85D"],["Glacier Flow","066IKjcG1a8Sv8YEfiRIHJ"],["Chrome & Snow","23k7RrDKEtZl58CfER9BrI"],["Chocolate Dreams","7nF3QJub3Jil7nuKO3xIDn"],["Cold Precision","0GSrEkz7yVNT49MeSQEW8P"],["Zurich After Dark","2FG7abbObvIwpUKLLG2aKM"],["Golden Hour","5Z25en4g40M6H4hN2IngM3"],["Made in Switzerland","4NVXqy5dnzKXjcPhewdTnp"],["Berner Boyz","3pgwqb8CAQA2Lnjs4hMi2W"]]},
+    {"album":"Lowrider Nights","art":"/assets/albums/lowrider-nights.webp","tracks":[["Lowrider Nights","24hwd3aslM21SpUte6Kkxn"],["Chrome Cruise","7b7OpaNpRCgsl0mgjAqq75"],["Neon Skyline","5BDipTg0fDUQORoHJS0vZE"],["Moonlight Hydraulics","57t5qSbIRVUeZIqDeiMZFb"],["Nightfall Lowrider","60Er2r25JpFsPJKy14M8eM"],["Midnight Impala","1PUPsEywa2TqmmY7wndzdK"],["Neon Impala Nights","15RiDUVaYHu0ULxxOScfoX"],["Boulevard Phantom","0b0Hbqsi3dM1Kh5eEWuBzH"],["Westcoast Night Riders","0O7bJldVXQiD3tIjHaq9G0"],["Candy Paint Dreams","2i2ZUBtfMo8Bz8QVHJunU1"],["Sunrise Over The Boulevard","2ii0RdHYRRCeFwUtMn4jwk"],["Chrome City Phantoms","0FUXdThplAoY2E4TKSWmPL"],["Chrome After Midnight","1995NUVN6YrEP7vcKWKyvv"],["Midnight Lowrider Kings","5i2IMJv5v79u91gbgv5Zex"],["Neon Boulevard Cruise","6xu0IUoRpReJ2no2Q9b8Je"]]},
+    {"album":"China Town","art":"/assets/albums/china-town.webp","tracks":[["China Town","686UYrdqRbZSq5wpZDnrT4"],["Red Lantern","28N2lyM3SiyFwX9utvvxX0"],["Neon Dragons","7pMAy81midU7WCybcp5qMR"],["Silent Deals","0NNmAoMGaYIS0T2qnxSs2F"],["Bamboo Money","01hkLpzK2b5eTEEVhcJ32T"],["Tiger Code","2SfaosgDWLKKwwOHr3zCDW"],["Gold Pogoda","1jQspplfaEknEcRXue7jTX"],["No Witness","7Hiqv8N9Xk0mPsjUjMj0vg"],["East Side Dynasty","30U0AFNVD3gNWVLTV0x5oW"],["Smoke over Sunset","6w7iYWQVgqRc7VQgbHRJ71"],["Paper Lanterns","1aTL6QyuyplNPIOT0OZn7C"],["Dragon Tattoo","0XTlza6ry1iAwTqMx1Rxnx"],["Backroom Confessions","2BcVCogyTHGlDdjcQdG1Rv"],["Chinatown Nights","39xkK5WBY5DcJgBPmDfkTc"],["Emperor","2THPRk0AdUCjTxb4EBDGrR"]]}
+  ]
+  </script>
   <div class="album-grid release-catalog">
     <a class="album-card" href="/albums/christmas-on-the-westside/">
       <img src="/assets/albums/christmas-on-the-westside.jpg" width="640" height="640" alt="" loading="lazy" decoding="async">

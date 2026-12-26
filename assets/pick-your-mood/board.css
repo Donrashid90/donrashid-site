@@ -21,7 +21,7 @@
   --board-paper: #fff8eb;
   width: min(100%, 1600px);
   margin-inline: auto;
-  padding: 0 min(3.06vw, 49px);
+  padding: 0 max(var(--dr-gutter), env(safe-area-inset-right)) 0 max(var(--dr-gutter), env(safe-area-inset-left));
   color: var(--board-paper);
   background: radial-gradient(circle at top left, #402b19, #1a1614 min(21vw, 336px), transparent min(50vw, 800px)), #0d0e12;
 }
@@ -94,7 +94,9 @@
   letter-spacing: .1875em;
 }
 .mood-end::before { content: ""; height: 1px; flex: 1; background: #fdf6e738; order: 1; }
-.mood-end span { order: 2; color: var(--board-gold); font: 400 1.08em/1.25 "Mood Mono", monospace; letter-spacing: .075em; }
+.mood-end a { display: inline-flex; align-items: center; min-height: 44px; gap: .5em; }
+.mood-end a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.mood-end a:last-child { order: 2; color: var(--board-gold); font: 400 1.08em/1.25 "Mood Mono", monospace; letter-spacing: .075em; }
 @media (max-width: 899px) {
   .mood-heading { min-height: 88px; }
   .mood-heading h2 { font-size: 6vw; }
@@ -102,7 +104,6 @@
   .mood-end { min-height: 56px; }
 }
 @media (max-width: 599px) {
-  .mood-board { padding: 0 max(var(--dr-gutter), env(safe-area-inset-right)) 0 max(var(--dr-gutter), env(safe-area-inset-left)); }
   .mood-heading { flex-wrap: wrap; padding: 3.5vw 0 5vw; }
   .mood-logo { width: 16%; margin-right: 4%; }
   .mood-heading h2 { font-size: 11vw; }
@@ -117,7 +118,7 @@
   }
   .mood-edition strong { margin: 0; font-size: 1.05em; letter-spacing: .15em; }
   .mood-covers { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .mood-end { letter-spacing: .12em; }
+  .mood-end { font-size: 11px; letter-spacing: .08em; }
 }
 
 /* Preserve a complete, linkable board if scripts are disabled. */
