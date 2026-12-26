@@ -89,7 +89,7 @@
 
 .feature-albums {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(16px, 2vw, 30px);
 }
 
@@ -494,3 +494,11 @@ html:has(.feature-player[open]) { overflow: hidden; }
 .dr-home .site-footer .footer-icon-links { gap: 10px; }
 .dr-home .site-footer .footer-icon-links a { padding: 0; }
 .dr-home .site-footer :is(.footer-navlinks, .footer-projects) { row-gap: 0; }
+
+.feature-album h3 { text-wrap: balance; }
+@media (min-width: 581px) and (max-width: 980px) {
+  .feature-albums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 981px) {
+  .feature-album h3 { font-size: clamp(21px, 2.05vw, 32px); }
+}

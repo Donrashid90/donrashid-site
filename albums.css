@@ -120,3 +120,47 @@
   .album-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .album-track a { grid-template-columns: 1.6rem minmax(0, 1fr) auto; gap: 8px; }
 }
+
+/* The EP is featured in the same album catalog as full-length releases. */
+.album-feature .ep-kicker {
+  margin: 28px 0 9px;
+  color: var(--gold-light);
+  font: 700 12px/1.4 var(--dr-display);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.album-feature .ep-title-link {
+  display: inline-block;
+  max-width: 21ch;
+  color: var(--text);
+  font: 700 clamp(24px, 2.6vw, 37px)/1.07 var(--dr-display);
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+.album-feature .ep-title-link:hover { color: var(--gold-light); }
+.album-feature-cover-link:is(:hover, :focus-visible) img { border-color: var(--gold); }
+.release-catalog .album-card h3 { text-wrap: balance; }
+.dr-site .ep-page .album-feature h1 { font-size: clamp(36px, 7.2vw, 101px); line-height: .96; letter-spacing: -.052em; }
+.ep-page .album-feature h1 span { display: block; color: var(--gold-light); }
+.ep-page .album-feature .meta { gap: 5px 15px; }
+.ep-page .album-track-name { font-size: clamp(14px, 1.4vw, 18px); }
+.ep-page .album-track a:focus-visible { outline-offset: -2px; }
+@media (min-width: 1024px) {
+  .release-catalog { grid-template-columns: repeat(4, minmax(0,1fr)); }
+  .release-catalog .album-card h3 { font-size: clamp(22px, 2vw, 29px); }
+}
+@media (max-width: 720px) {
+  .dr-site .ep-page .album-feature h1 { font-size: clamp(36px, 12vw, 68px); }
+  .ep-page .breadcrumb { font-size: 12px; }
+  .album-feature .ep-kicker { margin-top: 20px; }
+  .album-feature .album-actions { gap: 9px; margin-top: 20px; }
+}
+@media (max-width: 420px) {
+  .dr-site .album-feature .album-action { gap: 7px; padding-inline: 10px; }
+  .ep-page .album-track a { padding-inline: 2px; grid-template-columns: 1.35rem minmax(0,1fr) auto; }
+  .ep-page .album-track-service { font-size: 11px; }
+}
+@media (max-width: 365px) {
+  .dr-site .album-feature .album-action { font-size: 12px; padding-inline: 7px; gap: 4px; }
+  .release-catalog .album-card h3 { font-size: 18px; }
+}

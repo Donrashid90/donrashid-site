@@ -83,3 +83,30 @@ test("the not-found page links back to the site even from nested URLs", async ()
   assert.match(page, /content="noindex/);
   for (const m of page.matchAll(/(?:href|src)="([^"]+)"/g)) assert.ok(m[1].startsWith("/"), m[1]);
 });
+
+test("the Christmas EP is discoverable with the same cover and five Spotify tracks across the catalog", async () => {
+  const path = "/albums/christmas-on-the-westside/";
+  const release = pages.get(path);
+  const parse = html => JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1]);
+  const schema = parse(release);
+  const catalog = parse(pages.get("/albums/")).mainEntity.itemListElement;
+  assert.equal(schema.name, "CHRISTMAS ON THE WESTSIDE");
+  assert.equal(schema.albumReleaseType, "https://schema.org/EPRelease");
+  assert.equal(schema.numTracks, 5);
+  const entry = catalog.find(item => item.url === origin + path);
+  assert.equal(entry?.name, schema.name);
+  assert.ok(catalog.every((item, i) => item.position === i + 1 && pages.has(new URL(item.url).pathname)));
+  for (const page of [home, pages.get("/music/"), pages.get("/albums/")]) {
+    assert.ok(page.includes('href="' + path + '"'));
+  }
+  const imagePath = new URL(schema.image).pathname;
+  for (const page of [home, pages.get("/albums/"), release]) {
+    assert.ok(page.includes('src="' + imagePath + '"'));
+  }
+  assert.ok((await readFile(new URL(".." + imagePath, import.meta.url))).length > 0);
+  const visible = [...release.matchAll(/class="album-track"><a href="([^"]+)"[^>]*>.*?class="album-track-name">([^<]+)</g)];
+  const tracks = schema.track.itemListElement;
+  assert.equal(visible.length, 5);
+  assert.equal(new Set(visible.map(m => m[1])).size, 5);
+  assert.deepEqual(visible.map((m, i) => [i + 1, m[1], m[2]]), tracks.map(t => [t.position, t.item.url, t.item.name]));
+});
