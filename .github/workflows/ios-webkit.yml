@@ -1,0 +1,16 @@
+name: iOS WebKit layout and 3D checks
+on:
+  push:
+    branches: [qa/ios-rendering]
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: macos-15
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test the checked out site in an iPhone simulator
+        run: bash tests/ios/test.sh
