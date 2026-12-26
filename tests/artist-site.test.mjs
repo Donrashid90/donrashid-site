@@ -153,10 +153,13 @@ test("press downloads and copy buttons use the displayed sources", () => {
 });
 
 test("product links include fit or size information and preview guidance comes first", () => {
-  const descriptions = [...home.matchAll(/<a href="https:\/\/shop.donrashid.com\/products\/[^"]+" aria-describedby="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
-  assert.equal(descriptions.length, 12);
-  for (const [, ids, body] of descriptions) {
-    for (const id of ids.split(' ')) assert.ok(body.includes('<small id="' + id + '">'));
+  const pieces = [...home.matchAll(/<a href="https:\/\/shop.donrashid.com\/products\/[^"]+" aria-labelledby="([^"]+)" aria-describedby="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+  assert.equal(pieces.length, 12);
+  for (const [, caption, collection, body] of pieces) {
+    assert.ok(body.includes('<span class="dr-caption" id="' + caption + '">'));
+    assert.ok(home.includes('<h2 id="' + collection + '">'));
+    assert.match(body, /<strong>.*<\/strong>/);
+    assert.equal((body.match(/<small id="[^"]+">[^<]+<\/small>/g) || []).length, collection === 'kids-title' ? 2 : 1);
   }
   assert.ok(home.indexOf('id="kids-preview"') < home.indexOf('aria-label="DR Kids products"'));
 });
@@ -165,4 +168,29 @@ test("the playlist footer offers two actual links with a return to the board", (
   const footer = home.match(/<div class="mood-end">([\s\S]*?)<\/div>/)[1];
   assert.match(footer, /<a href="#playlists">/);
   assert.match(footer, /<a href="https:\/\/www.youtube.com\/@donrashidofficial\/playlists"/);
+});
+
+test("the mobile header stays one row during script loading and retains its fallback", async () => {
+  const css = await read("artist.css");
+  assert.match(css, /\.dr-nav-pending \.dr-menu\[aria-expanded="false"\] \+ \.dr-nav,/);
+  const entries = [...pages.values()].filter(html => html.includes('class="dr-menu"'));
+  assert.ok(entries.length > 0);
+  for (const html of entries) {
+    const head = html.split('</head>')[0];
+    assert.match(head, /classList.add\('dr-nav-pending'\)/);
+    assert.match(head, /DOMContentLoaded.*classList.remove\('dr-nav-pending'\)/);
+    assert.match(html, /<nav class="dr-nav" id="dr-nav" aria-label="Main navigation">/);
+  }
+});
+
+test("Spotify links expose the visible track numbers, song names and service to voice control", () => {
+  let songs = 0;
+  for (const page of pages.values()) {
+    for (const [,link] of page.matchAll(/<li class="album-track"[^>]*>(<a href="https:\/\/open\.spotify\.com\/track\/.*?<\/a>)<\/li>/g)) {
+      assert.doesNotMatch(link, /aria-label=/);
+      assert.match(link, /<span class="album-track-number">\d+<\/span><span class="album-track-name">[^<]+<\/span><span class="album-track-service">Spotify /);
+      songs++;
+    }
+  }
+  assert.ok(songs > 0);
 });

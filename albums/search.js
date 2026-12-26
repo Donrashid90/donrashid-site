@@ -94,18 +94,21 @@ function enableSearch() {
     albums.hidden = !!matches.length;
   }
 
-  // Keep the query with this single history entry. No URL change or site-wide storage.
+  // A fresh fragment inherits the current query. An explicit empty string
+  // distinguishes an existing unfiltered entry when going Back or Forward.
   function rememberSearch() {
-    if ((history.state?.drTrackSearch ?? '') === input.value) return;
-    const state = {...history.state};
-    if (input.value) state.drTrackSearch = input.value;
-    else delete state.drTrackSearch;
-    try { history.replaceState(state, ''); } catch { /* Search still works in restricted frames. */ }
+    try {
+      const state = history.state;
+      if (state?.drTrackSearch !== input.value) {
+        history.replaceState({...state, drTrackSearch: input.value}, '');
+      }
+    } catch { /* Search still works in restricted frames. */ }
   }
 
   function restoreSearch() {
     const saved = history.state?.drTrackSearch;
-    if (typeof saved === 'string') input.value = saved;
+    if (typeof saved !== 'string') rememberSearch();
+    else if (input.value !== saved) input.value = saved;
     if (input.value !== previousQuery) render();
   }
 
@@ -116,7 +119,11 @@ function enableSearch() {
     input.focus();
   }
 
-  input.addEventListener('input', render);
+  input.addEventListener('input', event => {
+    render();
+    // A swipe back to another fragment can happen before change or pagehide.
+    if (!event.isComposing) rememberSearch();
+  });
   input.addEventListener('change', rememberSearch);
   results.addEventListener('click', event => {
     if (event.target.closest('a')) rememberSearch();
@@ -134,7 +141,12 @@ function enableSearch() {
     results.querySelector('a')?.focus();
   });
   clear.addEventListener('click', reset);
-  window.addEventListener('pageshow', restoreSearch);
+  window.addEventListener('pagehide', rememberSearch);
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) restoreSearch();
+  });
+  window.addEventListener('popstate', restoreSearch);
+  window.addEventListener('hashchange', restoreSearch);
   restoreSearch();
   form.hidden = count.hidden = false;
 }

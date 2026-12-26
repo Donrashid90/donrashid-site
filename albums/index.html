@@ -91,9 +91,13 @@
   }
 }
 </script>
+<script>
+  document.documentElement.classList.add('dr-nav-pending');
+  document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('dr-nav-pending'), {once:true});
+</script>
 <script defer src="/artist.js?v=4"></script>
-<script type="module" src="/albums/search.js?v=4"></script>
-<link rel="stylesheet" href="/artist.css?v=4">
+<script type="module" src="/albums/search.js?v=5"></script>
+<link rel="stylesheet" href="/artist.css?v=5">
 </head>
 <body id="top" class="dr-site dr-inner">
 <a class="skip" href="#content">Skip to content</a>

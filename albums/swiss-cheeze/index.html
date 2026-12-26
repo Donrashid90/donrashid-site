@@ -184,8 +184,12 @@
   "mainEntityOfPage": "https://donrashid.com/albums/swiss-cheeze/"
 }
 </script>
+<script>
+  document.documentElement.classList.add('dr-nav-pending');
+  document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('dr-nav-pending'), {once:true});
+</script>
 <script defer src="/artist.js?v=4"></script>
-<link rel="stylesheet" href="/artist.css?v=4">
+<link rel="stylesheet" href="/artist.css?v=5">
 </head>
 <body id="top" class="dr-site dr-inner">
 <a class="skip" href="#content">Skip to content</a>
@@ -214,17 +218,17 @@
 <section class="album-shell album-section" aria-labelledby="tracklist">
   <h2 id="tracklist">Tracklist</h2>
   <ol class="album-tracklist" role="list">
-      <li class="album-track"><a href="https://open.spotify.com/track/4OvYhYQBUJmxw2d7vImaHm" aria-label="Listen to Swiss Cheeze on Spotify"><span class="album-track-number" aria-hidden="true">01</span><span class="album-track-name">Swiss Cheeze</span><span class="album-track-service" aria-hidden="true">Spotify ↗</span></a></li>
-      <li class="album-track"><a href="https://open.spotify.com/track/1swA0U1zu8cfDFLvlQXOGx" aria-label="Listen to Alpine Nights on Spotify"><span class="album-track-number" aria-hidden="true">02</span><span class="album-track-name">Alpine Nights</span><span class="album-track-service" aria-hidden="true">Spotify ↗</span></a></li>
-      <li class="album-track"><a href="https://open.spotify.com/track/0ZkLh7idRpUkCKvUk8G85D" aria-label="Listen to Vault on Spotify"><span class="album-track-number" aria-hidden="true">03</span><span class="album-track-name">Vault</span><span class="album-track-service" aria-hidden="true">Spotify ↗</span></a></li>
-      <li class="album-track"><a href="https://open.spotify.com/track/066IKjcG1a8Sv8YEfiRIHJ" aria-label="Listen to Glacier Flow on Spotify"><span class="album-track-number" aria-hidden="true">04</span><span class="album-track-name">Glacier Flow</span><span class="album-track-service" aria-hidden="true">Spotify ↗</span></a></li>
-      <li class="album-track"><a href="https://open.spotify.com/track/23k7RrDKEtZl58CfER9BrI" aria-label="Listen to Chrome &amp; Snow on Spotify"><span class="album-track-number" aria-hidden="true">05</span><span class="album-track-name">Chrome &amp; Snow</span><span class="album-track-service" aria-hidden="true">Spotify ↗</span></a></li>
-      <li class="album-track"><a href="https://open.spotify.com/track/7nF3QJub3Jil7nuKO3xIDn" aria-label="Listen to Chocolate Dreams on Spotify"><span class="album-track-number" aria-hidden="true">06</span><span class="album-track-name">Chocolate Dreams</span><span class="album-track-service" aria-hidden="true">Spotify ↗</span></a></li>
-      <li class="album-track"><a href="https://open.spotify.com/track/0GSrEkz7yVNT49MeSQEW8P" aria-label="Listen to Cold Precision on Spotify"><span class="album-track-number" aria-hidden="true">07</span><span class="album-track-name">Cold Precision</span><span class="album-track-service" aria-hidden="true">Spotify ↗</span></a></li>
-      <li class="album-track"><a href="https://open.spotify.com/track/2FG7abbObvIwpUKLLG2aKM" aria-label="Listen to Zurich After Dark on Spotify"><span class="album-track-number" aria-hidden="true">08</span><span class="album-track-name">Zurich After Dark</span><span class="album-track-service" aria-hidden="true">Spotify ↗</span></a></li>
-      <li class="album-track"><a href="https://open.spotify.com/track/5Z25en4g40M6H4hN2IngM3" aria-label="Listen to Golden Hour on Spotify"><span class="album-track-number" aria-hidden="true">09</span><span class="album-track-name">Golden Hour</span><span class="album-track-service" aria-hidden="true">Spotify ↗</span></a></li>
-      <li class="album-track"><a href="https://open.spotify.com/track/4NVXqy5dnzKXjcPhewdTnp" aria-label="Listen to Made in Switzerland on Spotify"><span class="album-track-number" aria-hidden="true">10</span><span class="album-track-name">Made in Switzerland</span><span class="album-track-service" aria-hidden="true">Spotify ↗</span></a></li>
-      <li class="album-track"><a href="https://open.spotify.com/track/3pgwqb8CAQA2Lnjs4hMi2W" aria-label="Listen to Berner Boyz on Spotify"><span class="album-track-number" aria-hidden="true">11</span><span class="album-track-name">Berner Boyz</span><span class="album-track-service" aria-hidden="true">Spotify ↗</span></a></li>
+      <li class="album-track"><a href="https://open.spotify.com/track/4OvYhYQBUJmxw2d7vImaHm"><span class="album-track-number">01</span><span class="album-track-name">Swiss Cheeze</span><span class="album-track-service">Spotify <span aria-hidden="true">↗</span></span></a></li>
+      <li class="album-track"><a href="https://open.spotify.com/track/1swA0U1zu8cfDFLvlQXOGx"><span class="album-track-number">02</span><span class="album-track-name">Alpine Nights</span><span class="album-track-service">Spotify <span aria-hidden="true">↗</span></span></a></li>
+      <li class="album-track"><a href="https://open.spotify.com/track/0ZkLh7idRpUkCKvUk8G85D"><span class="album-track-number">03</span><span class="album-track-name">Vault</span><span class="album-track-service">Spotify <span aria-hidden="true">↗</span></span></a></li>
+      <li class="album-track"><a href="https://open.spotify.com/track/066IKjcG1a8Sv8YEfiRIHJ"><span class="album-track-number">04</span><span class="album-track-name">Glacier Flow</span><span class="album-track-service">Spotify <span aria-hidden="true">↗</span></span></a></li>
+      <li class="album-track"><a href="https://open.spotify.com/track/23k7RrDKEtZl58CfER9BrI"><span class="album-track-number">05</span><span class="album-track-name">Chrome &amp; Snow</span><span class="album-track-service">Spotify <span aria-hidden="true">↗</span></span></a></li>
+      <li class="album-track"><a href="https://open.spotify.com/track/7nF3QJub3Jil7nuKO3xIDn"><span class="album-track-number">06</span><span class="album-track-name">Chocolate Dreams</span><span class="album-track-service">Spotify <span aria-hidden="true">↗</span></span></a></li>
+      <li class="album-track"><a href="https://open.spotify.com/track/0GSrEkz7yVNT49MeSQEW8P"><span class="album-track-number">07</span><span class="album-track-name">Cold Precision</span><span class="album-track-service">Spotify <span aria-hidden="true">↗</span></span></a></li>
+      <li class="album-track"><a href="https://open.spotify.com/track/2FG7abbObvIwpUKLLG2aKM"><span class="album-track-number">08</span><span class="album-track-name">Zurich After Dark</span><span class="album-track-service">Spotify <span aria-hidden="true">↗</span></span></a></li>
+      <li class="album-track"><a href="https://open.spotify.com/track/5Z25en4g40M6H4hN2IngM3"><span class="album-track-number">09</span><span class="album-track-name">Golden Hour</span><span class="album-track-service">Spotify <span aria-hidden="true">↗</span></span></a></li>
+      <li class="album-track"><a href="https://open.spotify.com/track/4NVXqy5dnzKXjcPhewdTnp"><span class="album-track-number">10</span><span class="album-track-name">Made in Switzerland</span><span class="album-track-service">Spotify <span aria-hidden="true">↗</span></span></a></li>
+      <li class="album-track"><a href="https://open.spotify.com/track/3pgwqb8CAQA2Lnjs4hMi2W"><span class="album-track-number">11</span><span class="album-track-name">Berner Boyz</span><span class="album-track-service">Spotify <span aria-hidden="true">↗</span></span></a></li>
   </ol>
 </section>
 <section class="album-shell album-section" aria-labelledby="more-albums">

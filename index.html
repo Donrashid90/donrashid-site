@@ -65,8 +65,12 @@
     "publisher": {"@id": "https://donrashid.com/#artist"}
   }
   </script>
+<script>
+  document.documentElement.classList.add('dr-nav-pending');
+  document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('dr-nav-pending'), {once:true});
+</script>
 <script defer src="/artist.js?v=4"></script>
-<link rel="stylesheet" href="/artist.css?v=4">
+<link rel="stylesheet" href="/artist.css?v=5">
 <link rel="stylesheet" href="/home-feature.css?v=6">
 <link rel="stylesheet" href="/essentials.css?v=5">
 <link rel="stylesheet" href="/assets/pick-your-mood/board.css?v=3">
@@ -253,7 +257,7 @@
           Watch the channel trailer
         </a>
       </div>
-      <a class="feature-youtube-video" data-video="WESTCOAST" href="https://www.youtube.com/watch?v=10io40izET8" target="_blank" rel="noopener noreferrer" aria-label="Watch WESTCOAST official music video on YouTube">
+      <a class="feature-youtube-video" data-video="WESTCOAST" href="https://www.youtube.com/watch?v=10io40izET8" target="_blank" rel="noopener noreferrer" aria-label="Featured video WESTCOAST — watch on YouTube">
         <img src="/assets/editorial/10io40izET8.webp" width="640" height="360" loading="lazy" decoding="async" alt="WESTCOAST — Don Rashid official music video artwork">
         <span class="feature-youtube-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m9 5 11 7-11 7z"/></svg></span>
         <span class="feature-youtube-video-label"><span>FEATURED VIDEO</span><strong>WESTCOAST</strong></span>
@@ -298,12 +302,12 @@
           </figure>
           <ul class="dr-pieces dr-pieces-2" role="list" aria-label="DR Signature products">
               <li>
-                <a href="https://shop.donrashid.com/products/dr-signature-black-hoodie" aria-describedby="signature-black-hoodie-1" aria-label="Shop Black Hoodie from DR Signature">
+                <a href="https://shop.donrashid.com/products/dr-signature-black-hoodie" aria-labelledby="signature-black-hoodie-caption" aria-describedby="signature-title">
                   <span class="dr-garment">
                     <img width="1536" height="2048" loading="lazy" decoding="async" referrerpolicy="no-referrer"
                       src="https://cdn.fourthwall.com/customizations/sh_25100280-ff40-4b09-a256-4cf15ab24ae3/487696af-8a5d-430e-a5c9-d9a46fee1d0f.webp" alt="Black relaxed hoodie with a gold DR printed over the heart">
                   </span>
-                  <span class="dr-caption">
+                  <span class="dr-caption" id="signature-black-hoodie-caption">
                     <strong><span class="dr-full-name">Black Hoodie</span><span class="dr-brief-name">Hoodie</span></strong>
                     <small id="signature-black-hoodie-1">Relaxed fit · Heavyweight fleece</small>
                   </span>
@@ -311,12 +315,12 @@
                 </a>
               </li>
               <li>
-                <a href="https://shop.donrashid.com/products/dr-signature-black-joggers" aria-describedby="signature-black-joggers-1" aria-label="Shop Black Joggers from DR Signature">
+                <a href="https://shop.donrashid.com/products/dr-signature-black-joggers" aria-labelledby="signature-black-joggers-caption" aria-describedby="signature-title">
                   <span class="dr-garment">
                     <img width="1536" height="2048" loading="lazy" decoding="async" referrerpolicy="no-referrer"
                       src="https://cdn.fourthwall.com/customizations/sh_25100280-ff40-4b09-a256-4cf15ab24ae3/6e802efe-5495-40e1-921c-ddf9e248a248.webp" alt="Black joggers with a gold DR on the outside of the left thigh">
                   </span>
-                  <span class="dr-caption">
+                  <span class="dr-caption" id="signature-black-joggers-caption">
                     <strong><span class="dr-full-name">Black Joggers</span><span class="dr-brief-name">Joggers</span></strong>
                     <small id="signature-black-joggers-1">Tapered fit · Ribbed cuffs</small>
                   </span>
@@ -336,12 +340,12 @@
           </header>
           <ul class="dr-pieces dr-pieces-3" role="list" aria-label="DR Pink products">
               <li>
-                <a href="https://shop.donrashid.com/products/dr-pink-womens-hoodie" aria-describedby="pink-womens-hoodie-1" aria-label="Shop Relaxed Hoodie from DR Pink">
+                <a href="https://shop.donrashid.com/products/dr-pink-womens-hoodie" aria-labelledby="pink-womens-hoodie-caption" aria-describedby="pink-title">
                   <span class="dr-garment">
                     <img width="1536" height="2048" loading="lazy" decoding="async" referrerpolicy="no-referrer"
                       src="https://cdn.fourthwall.com/customizations/sh_25100280-ff40-4b09-a256-4cf15ab24ae3/e65f0a49-e692-43ef-8fb3-44b73c2ca022.webp" alt="Bright pink women’s hoodie with a gold DR on the left chest">
                   </span>
-                  <span class="dr-caption">
+                  <span class="dr-caption" id="pink-womens-hoodie-caption">
                     <strong><span class="dr-full-name">Relaxed Hoodie</span><span class="dr-brief-name">Hoodie</span></strong>
                     <small id="pink-womens-hoodie-1">Dropped shoulders · Heavyweight fleece</small>
                   </span>
@@ -349,12 +353,12 @@
                 </a>
               </li>
               <li>
-                <a href="https://shop.donrashid.com/products/dr-pink-womens-tee" aria-describedby="pink-womens-tee-1" aria-label="Shop Relaxed Tee from DR Pink">
+                <a href="https://shop.donrashid.com/products/dr-pink-womens-tee" aria-labelledby="pink-womens-tee-caption" aria-describedby="pink-title">
                   <span class="dr-garment">
                     <img width="1536" height="2048" loading="lazy" decoding="async" referrerpolicy="no-referrer"
                       src="https://cdn.fourthwall.com/customizations/sh_25100280-ff40-4b09-a256-4cf15ab24ae3/9f5d1954-72d4-44ba-a57c-92f92ff4045f.webp" alt="Pale pink women’s crew neck with the gold DR monogram">
                   </span>
-                  <span class="dr-caption">
+                  <span class="dr-caption" id="pink-womens-tee-caption">
                     <strong><span class="dr-full-name">Relaxed Tee</span><span class="dr-brief-name">Tee</span></strong>
                     <small id="pink-womens-tee-1">Pale pink · Lightweight jersey</small>
                   </span>
@@ -362,12 +366,12 @@
                 </a>
               </li>
               <li>
-                <a href="https://shop.donrashid.com/products/dr-pink-racerback-tank" aria-describedby="pink-racerback-tank-1" aria-label="Shop Racerback Tank from DR Pink">
+                <a href="https://shop.donrashid.com/products/dr-pink-racerback-tank" aria-labelledby="pink-racerback-tank-caption" aria-describedby="pink-title">
                   <span class="dr-garment">
                     <img width="1536" height="2048" loading="lazy" decoding="async" referrerpolicy="no-referrer"
                       src="https://cdn.fourthwall.com/customizations/sh_25100280-ff40-4b09-a256-4cf15ab24ae3/c7d07545-976c-4e1d-a713-13cef984e1f6.webp" alt="Hot pink women’s racerback tank with a gold DR print">
                   </span>
-                  <span class="dr-caption">
+                  <span class="dr-caption" id="pink-racerback-tank-caption">
                     <strong><span class="dr-full-name">Racerback Tank</span><span class="dr-brief-name">Tank</span></strong>
                     <small id="pink-racerback-tank-1">Hot pink · Fitted cut</small>
                   </span>
@@ -395,7 +399,7 @@
           </header>
           <ul class="dr-pieces dr-pieces-4" role="list" aria-label="DR Kids products">
               <li>
-                <a href="https://shop.donrashid.com/products/dr-kids-youth-hoodie" aria-describedby="kids-youth-hoodie-1 kids-youth-hoodie-2" aria-label="Shop Youth Hoodie from DR Kids">
+                <a href="https://shop.donrashid.com/products/dr-kids-youth-hoodie" aria-labelledby="kids-youth-hoodie-caption" aria-describedby="kids-title">
                   <span class="dr-garment">
                     <img width="1536" height="2048" loading="lazy" decoding="async" referrerpolicy="no-referrer"
                       src="https://cdn.fourthwall.com/customizations/sh_25100280-ff40-4b09-a256-4cf15ab24ae3/7dd70bda-1234-4b8e-a78d-10afe2b90b1b.webp" alt="Black youth hoodie with a gold DR monogram">
@@ -404,7 +408,7 @@
                     <img width="1536" height="2048" loading="lazy" decoding="async" referrerpolicy="no-referrer"
                       src="https://cdn.fourthwall.com/customizations/sh_25100280-ff40-4b09-a256-4cf15ab24ae3/3cc19249-2173-4e16-b35b-4a1818099c55.webp" alt="Navy youth hoodie with a gold DR monogram">
                   </span>
-                  <span class="dr-caption">
+                  <span class="dr-caption" id="kids-youth-hoodie-caption">
                     <strong>Youth Hoodie</strong>
                     <small id="kids-youth-hoodie-1">Youth XS–XL</small>
                     <small id="kids-youth-hoodie-2">Black · Light Pink · Navy</small>
@@ -413,7 +417,7 @@
                 </a>
               </li>
               <li>
-                <a href="https://shop.donrashid.com/products/dr-kids-youth-tee" aria-describedby="kids-youth-tee-1 kids-youth-tee-2" aria-label="Shop Youth Tee from DR Kids">
+                <a href="https://shop.donrashid.com/products/dr-kids-youth-tee" aria-labelledby="kids-youth-tee-caption" aria-describedby="kids-title">
                   <span class="dr-garment">
                     <img width="1536" height="2048" loading="lazy" decoding="async" referrerpolicy="no-referrer"
                       src="https://cdn.fourthwall.com/customizations/sh_25100280-ff40-4b09-a256-4cf15ab24ae3/0df0c510-1302-4950-b226-3d2104bef675.webp" alt="Black youth tee with a gold DR monogram">
@@ -422,7 +426,7 @@
                     <img width="1536" height="2048" loading="lazy" decoding="async" referrerpolicy="no-referrer"
                       src="https://cdn.fourthwall.com/customizations/sh_25100280-ff40-4b09-a256-4cf15ab24ae3/f7b6bdf4-9a70-418f-8700-05c089c44a2f.webp" alt="Navy youth tee with a gold DR monogram">
                   </span>
-                  <span class="dr-caption">
+                  <span class="dr-caption" id="kids-youth-tee-caption">
                     <strong>Youth Tee</strong>
                     <small id="kids-youth-tee-1">Youth XS–XL</small>
                     <small id="kids-youth-tee-2">Black · Light Pink · Navy</small>
@@ -431,7 +435,7 @@
                 </a>
               </li>
               <li>
-                <a href="https://shop.donrashid.com/products/dr-kids-toddler-tee" aria-describedby="kids-toddler-tee-1 kids-toddler-tee-2" aria-label="Shop Toddler Tee from DR Kids">
+                <a href="https://shop.donrashid.com/products/dr-kids-toddler-tee" aria-labelledby="kids-toddler-tee-caption" aria-describedby="kids-title">
                   <span class="dr-garment">
                     <img width="1536" height="2048" loading="lazy" decoding="async" referrerpolicy="no-referrer"
                       src="https://cdn.fourthwall.com/customizations/sh_25100280-ff40-4b09-a256-4cf15ab24ae3/e6e22dcc-ba01-464f-8739-3bbdf7d22514.webp" alt="Black toddler tee with a gold DR monogram">
@@ -440,7 +444,7 @@
                     <img width="1536" height="2048" loading="lazy" decoding="async" referrerpolicy="no-referrer"
                       src="https://cdn.fourthwall.com/customizations/sh_25100280-ff40-4b09-a256-4cf15ab24ae3/86bc4457-10f2-4bed-8c8d-c75f0568a5ec.webp" alt="Navy toddler tee with a gold DR monogram">
                   </span>
-                  <span class="dr-caption">
+                  <span class="dr-caption" id="kids-toddler-tee-caption">
                     <strong>Toddler Tee</strong>
                     <small id="kids-toddler-tee-1">2, 3, 4, 5/6</small>
                     <small id="kids-toddler-tee-2">Black · Hot Pink · Navy</small>
@@ -449,7 +453,7 @@
                 </a>
               </li>
               <li>
-                <a href="https://shop.donrashid.com/products/dr-kids-baby-tee" aria-describedby="kids-baby-tee-1 kids-baby-tee-2" aria-label="Shop Baby Tee from DR Kids">
+                <a href="https://shop.donrashid.com/products/dr-kids-baby-tee" aria-labelledby="kids-baby-tee-caption" aria-describedby="kids-title">
                   <span class="dr-garment">
                     <img width="1536" height="2048" loading="lazy" decoding="async" referrerpolicy="no-referrer"
                       src="https://cdn.fourthwall.com/customizations/sh_25100280-ff40-4b09-a256-4cf15ab24ae3/0301cc74-4cdd-460e-808a-d761c1ccdcd4.webp" alt="Black baby tee with a gold DR monogram">
@@ -458,7 +462,7 @@
                     <img width="1536" height="2048" loading="lazy" decoding="async" referrerpolicy="no-referrer"
                       src="https://cdn.fourthwall.com/customizations/sh_25100280-ff40-4b09-a256-4cf15ab24ae3/848f048b-e48d-4e7d-9d3b-a4db05e57757.webp" alt="Royal baby tee with a gold DR monogram">
                   </span>
-                  <span class="dr-caption">
+                  <span class="dr-caption" id="kids-baby-tee-caption">
                     <strong>Baby Tee</strong>
                     <small id="kids-baby-tee-1">6M–24M</small>
                     <small id="kids-baby-tee-2">Black · Pink · Royal</small>
@@ -500,12 +504,12 @@
           </header>
           <ul class="dr-pieces dr-pieces-3" role="list" aria-label="Don Rashid Essentials products">
               <li>
-                <a href="https://shop.donrashid.com/products/dr-essentials-heavyweight-tee" aria-describedby="essentials-heavyweight-tee-1" aria-label="Shop Heavyweight Tee from Don Rashid Essentials">
+                <a href="https://shop.donrashid.com/products/dr-essentials-heavyweight-tee" aria-labelledby="essentials-heavyweight-tee-caption" aria-describedby="essentials-title">
                   <span class="dr-garment">
                     <img width="1536" height="2048" loading="lazy" decoding="async" referrerpolicy="no-referrer"
                       src="https://cdn.fourthwall.com/customizations/sh_25100280-ff40-4b09-a256-4cf15ab24ae3/fad7da89-2ad7-478d-9e1c-9996d41c5bce.webp" alt="Black garment-dyed T-shirt with an ivory and gold DR on the left chest">
                   </span>
-                  <span class="dr-caption">
+                  <span class="dr-caption" id="essentials-heavyweight-tee-caption">
                     <strong><span class="dr-full-name">Heavyweight Tee</span><span class="dr-brief-name">Tee</span></strong>
                     <small id="essentials-heavyweight-tee-1">Relaxed fit · 100% cotton</small>
                   </span>
@@ -513,12 +517,12 @@
                 </a>
               </li>
               <li>
-                <a href="https://shop.donrashid.com/products/dr-essentials-snapback" aria-describedby="essentials-snapback-1" aria-label="Shop Snapback from Don Rashid Essentials">
+                <a href="https://shop.donrashid.com/products/dr-essentials-snapback" aria-labelledby="essentials-snapback-caption" aria-describedby="essentials-title">
                   <span class="dr-garment">
                     <img width="1536" height="2048" loading="lazy" decoding="async" referrerpolicy="no-referrer"
                       src="https://cdn.fourthwall.com/customizations/sh_25100280-ff40-4b09-a256-4cf15ab24ae3/200c55c0-2227-4d0b-aeb2-90ecb9db8812.webp" alt="Black five-panel snapback with the DR monogram printed on the front">
                   </span>
-                  <span class="dr-caption">
+                  <span class="dr-caption" id="essentials-snapback-caption">
                     <strong>Snapback</strong>
                     <small id="essentials-snapback-1">Curved visor · Adjustable</small>
                   </span>
@@ -526,12 +530,12 @@
                 </a>
               </li>
               <li>
-                <a href="https://shop.donrashid.com/products/dr-essentials-fleece-joggers" aria-describedby="essentials-fleece-joggers-1" aria-label="Shop Fleece Joggers from Don Rashid Essentials">
+                <a href="https://shop.donrashid.com/products/dr-essentials-fleece-joggers" aria-labelledby="essentials-fleece-joggers-caption" aria-describedby="essentials-title">
                   <span class="dr-garment">
                     <img width="1536" height="2048" loading="lazy" decoding="async" referrerpolicy="no-referrer"
                       src="https://cdn.fourthwall.com/customizations/sh_25100280-ff40-4b09-a256-4cf15ab24ae3/13aec5e5-6308-4796-98b1-0b83529514aa.webp" alt="Black cuffed joggers with the DR monogram on the outer left thigh">
                   </span>
-                  <span class="dr-caption">
+                  <span class="dr-caption" id="essentials-fleece-joggers-caption">
                     <strong><span class="dr-full-name">Fleece Joggers</span><span class="dr-brief-name">Joggers</span></strong>
                     <small id="essentials-fleece-joggers-1">Tapered leg · Ribbed cuffs</small>
                   </span>
@@ -643,7 +647,7 @@
   </main>
 
   <footer class="site-footer">
-    <a class="brand footer-brand" href="#top" aria-label="Back to top">
+    <a class="brand footer-brand" href="#top" aria-label="Don Rashid, back to top">
       <img src="/assets/pick-your-mood/dr.webp" width="46" height="46" alt="">
       <span class="brand-name">DON RASHID</span>
     </a>

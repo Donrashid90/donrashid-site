@@ -38,7 +38,9 @@ function init(){
   const ambient=new THREE.HemisphereLight('#c6d3ff','#664334',2.5);scene.add(ambient);
   const sunLight=new THREE.DirectionalLight('#ffd4a0',3.3);sunLight.position.set(-140,90,-180);scene.add(sunLight);
   const rim=new THREE.DirectionalLight('#999dff',1.1);rim.position.set(100,35,90);scene.add(rim);
-  const scenery=new THREE.Group();scene.add(scenery);
+  // Keep the source meshes off-scene until they are grouped for instancing.
+  let scenery=new THREE.Group();
+  const city=new THREE.Group();scene.add(city);
   const cube=new THREE.BoxGeometry(1,1,1), cylinder=new THREE.CylinderGeometry(1,1,1,8);
   const materials=new Map();
   const mat=(color,metalness=0,roughness=.85)=>{
@@ -161,13 +163,17 @@ function init(){
   box(25,5,10,40,2.9,58,mat('#353443'));blocks.push({x:40,z:58,w:25,d:10});
   // Instance static repeated geometry to keep mobile draw calls low.
   scenery.updateMatrixWorld(true);
-  const batches=new Map();
-  for(const obj of [...scenery.children]){
-    if(!obj.isMesh||obj.material.map)continue;
+  const batches=new Map(), keep=[];
+  for(const obj of scenery.children){
+    if(!obj.isMesh||obj.material.map){keep.push(obj);continue;}
     const key=obj.geometry.uuid+obj.material.uuid;
     if(!batches.has(key))batches.set(key,{geometry:obj.geometry,material:obj.material,matrices:[]});
-    batches.get(key).matrices.push(obj.matrixWorld.clone());scenery.remove(obj);
+    batches.get(key).matrices.push(obj.matrixWorld);
   }
+  // Move just the signs. Three's clear() removes children one by one and
+  // repeatedly shifts the array of thousands of temporary source meshes.
+  for(const obj of keep)city.add(obj);
+  scenery=city;
   for(const b of batches.values()){
     const mesh=new THREE.InstancedMesh(b.geometry,b.material,b.matrices.length);
     b.matrices.forEach((m,i)=>mesh.setMatrixAt(i,m));scenery.add(mesh);
@@ -221,6 +227,7 @@ function init(){
   }
   const s={x:0,z:27,speed:0,angle:0};
   let started=false,paused=false,inGarage=false,mission=null,missionIndex=progress.state.missions%6,pointIndex=0,timeLeft=0,hops=0;
+  let graphicsLost=false,frameId;
   let hopHeight=0,hopVelocity=0,hopCooldown=0,last=0,clock=0,crashCooldown=0,toastTime=0,camMode=0;
   const keys=new Set(),touch=new Set();
   const map=$('minimap').getContext('2d');
@@ -271,7 +278,7 @@ function init(){
     }
   }
   function pause(value){
-    if(!started||inGarage||paused===value)return;
+    if(graphicsLost||!started||inGarage||paused===value)return;
     paused=value;keys.clear();touch.clear();
     $('pauseOverlay').hidden=!paused;$('pauseButton').textContent=paused?'Resume':'Pause';
     setControlsInert(paused);
@@ -281,14 +288,16 @@ function init(){
   function garage(){inGarage=true;keys.clear();touch.clear();drawGarage();$('garage').showModal();}
   $('garage').addEventListener('close',()=>{
     inGarage=false;keys.clear();touch.clear();
-    if(started)(paused?$('resumeButton'):world).focus();
+    if(graphicsLost||paused)$('resumeButton').focus();
+    else if(started)world.focus();
   });
   $('closeGarage').onclick=()=>$('garage').close();$('garageButton').onclick=garage;
   $('startButton').onclick=()=>{
     started=true;$('startOverlay').hidden=true;setControlsInert(false);
     world.focus();toast('WASD / arrows to drive · Space for hydraulics');
   };
-  $('pauseButton').onclick=()=>pause(!paused);$('resumeButton').onclick=()=>pause(false);
+  $('pauseButton').onclick=()=>pause(!paused);
+  $('resumeButton').onclick=()=>graphicsLost?location.reload():pause(false);
   $('missionButton').onclick=startMission;$('resetButton').onclick=()=>{resetCar();world.focus();toast('Back on Palm Boulevard');};
   $('cameraButton').onclick=()=>{camMode=(camMode+1)%3;world.focus();};$('hopTouch').onpointerdown=e=>{e.preventDefault();hop();};
   $('cityCanvas').onpointerdown=()=>world.focus();
@@ -314,7 +323,30 @@ function init(){
   window.addEventListener('blur',()=>{keys.clear();touch.clear();if(started&&!inGarage)pause(true);});
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&started&&!inGarage)pause(true);});
   window.addEventListener('dr-progress',applyPaint);
-  $('cityCanvas').addEventListener('webglcontextlost',e=>{e.preventDefault();pause(true);$('pauseOverlay').querySelector('p').textContent='The graphics connection was lost. Reload this page to resume. Your saved rewards are safe.';$('resumeButton').textContent='Reload game';$('resumeButton').onclick=()=>location.reload();});
+  const pauseMessage=$('pauseOverlay').querySelector('p');
+  const normalMessage=pauseMessage.textContent,normalResume=$('resumeButton').textContent;
+  $('cityCanvas').addEventListener('webglcontextlost',e=>{
+    e.preventDefault();
+    graphicsLost=true;paused=started;keys.clear();touch.clear();
+    cancelAnimationFrame(frameId);
+    if($('garage').open)$('garage').close();
+    $('startButton').disabled=true;$('garageButton').disabled=true;setControlsInert(true);
+    $('startOverlay').hidden=true;$('pauseOverlay').hidden=false;
+    pauseMessage.textContent='Graphics interrupted. Wait for recovery or reload to restart. Reloading ends the current run.';
+    $('resumeButton').textContent='Reload game';$('resumeButton').focus();
+  });
+  $('cityCanvas').addEventListener('webglcontextrestored',()=>{
+    // Three.js restores the GL state first. Ensure a fresh frame works before
+    // clearing the fallback, then let the player resume on their own time.
+    if(!graphicsLost||renderer.getContext().isContextLost())return;
+    try { resize();renderer.render(scene,camera); }
+    catch { return; }
+    graphicsLost=false;$('startButton').disabled=false;$('garageButton').disabled=false;
+    pauseMessage.textContent=normalMessage;$('resumeButton').textContent=normalResume;
+    $('startOverlay').hidden=started;$('pauseOverlay').hidden=!started;
+    (started?$('resumeButton'):$('startButton')).focus();
+    frameId=requestAnimationFrame(frame);
+  });
   const held=(...names)=>names.some(n=>keys.has(n)||touch.has(n));
   function minimap(){
     map.fillStyle='#141e2a';map.fillRect(0,0,220,220);
@@ -361,7 +393,7 @@ function init(){
   const desired=new THREE.Vector3(),look=new THREE.Vector3();
   const sky=new THREE.Color(),sunsetSky=new THREE.Color('#d29189'),ghostSky=new THREE.Color('#797b82'),nightSky=new THREE.Color('#080b21');
   function frame(now){
-    requestAnimationFrame(frame);const dt=Math.min((now-last)/1000||0,.04);last=now;
+    frameId=requestAnimationFrame(frame);const dt=Math.min((now-last)/1000||0,.04);last=now;
     const active=started&&!paused&&!inGarage;
     if(active){
       clock+=dt;hopCooldown=Math.max(0,hopCooldown-dt);crashCooldown=Math.max(0,crashCooldown-dt);
@@ -402,5 +434,5 @@ function init(){
   renderer.render(scene,camera);
   $('garageButton').disabled=false;
   $('startButton').disabled=false;$('startButton').textContent='Enter the city';$('loadingMessage').textContent='Keyboard or touch controls · Progress saved on this device';
-  requestAnimationFrame(frame);
+  frameId=requestAnimationFrame(frame);
 }

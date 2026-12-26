@@ -96,8 +96,12 @@
   }
 }
 </script>
+<script>
+  document.documentElement.classList.add('dr-nav-pending');
+  document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('dr-nav-pending'), {once:true});
+</script>
 <script defer src="/artist.js?v=4"></script>
-<link rel="stylesheet" href="/artist.css?v=4">
+<link rel="stylesheet" href="/artist.css?v=5">
 </head>
 <body id="top" class="dr-site dr-inner">
 <a class="skip" href="#content">Skip to content</a>
@@ -119,7 +123,7 @@
 </div>
 <a class="hero-media-link" href="/tracks/westcoast/#watch" aria-label="Go to the WESTCOAST video">
   <picture class="dr-hero-image">
-  <source srcset="/assets/editorial/westcoast-640.webp 640w, /assets/editorial/westcoast-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 55vw" type="image/webp">
+  <source srcset="/assets/editorial/westcoast-640.webp 640w, /assets/editorial/westcoast-1200.webp 1200w" sizes="(max-width: 360px) calc(100vw - 36px), (max-width: 760px) 90vw, 55vw" type="image/webp">
   <img src="/assets/editorial/westcoast-1200.webp" width="1200" height="800" alt="Still from the official WESTCOAST music video" fetchpriority="high" decoding="async">
   </picture>
   <span class="dr-play" aria-hidden="true"><svg class="dr-icon" viewBox="0 0 18 18" fill="currentColor"><path d="M6 3.5 14.5 9 6 14.5z"/></svg></span>
