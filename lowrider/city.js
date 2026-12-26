@@ -14,6 +14,7 @@ try {
   renderer=new THREE.WebGLRenderer({canvas:$('cityCanvas'),antialias:true,powerPreference:'high-performance'});
 } catch(error) {
   $('loadingMessage').textContent='3D graphics are unavailable in this browser. Enable hardware acceleration or try a current Chrome or Safari. Night Run still works without WebGL.';
+  $('garageButton').hidden=true;
   $('startButton').textContent='3D unavailable';
 }
 if(renderer) {
@@ -21,6 +22,7 @@ if(renderer) {
   catch(error) {
     console.error('City initialization failed',error);
     $('loadingMessage').textContent='The city could not start. Reload the page or try Night Run using the link below.';
+    $('garageButton').hidden=true;
     $('startButton').disabled=true;$('startButton').textContent='Could not load city';
   }
 }
@@ -398,6 +400,7 @@ function init(){
     hud();minimap();renderer.render(scene,camera);
   }
   renderer.render(scene,camera);
+  $('garageButton').disabled=false;
   $('startButton').disabled=false;$('startButton').textContent='Enter the city';$('loadingMessage').textContent='Keyboard or touch controls · Progress saved on this device';
   requestAnimationFrame(frame);
 }

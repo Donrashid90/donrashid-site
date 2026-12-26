@@ -1537,6 +1537,18 @@ body[data-holder-tier="crown-access"] .holder-cosmetic-status::before {
   }
 }
 
+/* Let the balance and fullscreen control wrap on small phones or at text zoom. */
+@media (max-width: 700px) {
+  .machine-panel { grid-template-columns: minmax(0, 1fr); }
+  .machine-credit-actions { flex-wrap: wrap; row-gap: 10px; }
+  .roulette-stage { max-width: 100%; }
+}
+
+@media (max-width: 360px) {
+  .machine-copy, .machine-credit-strip { padding-inline: 16px; }
+  .machine-copy h3 { font-size: clamp(32px, 12vw, 43px); }
+}
+
 body.arcade-fullscreen-lock {
   overflow: hidden;
   overscroll-behavior: none;

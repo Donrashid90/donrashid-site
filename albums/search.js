@@ -94,13 +94,33 @@ function enableSearch() {
     albums.hidden = !!matches.length;
   }
 
+  // Keep the query with this single history entry. No URL change or site-wide storage.
+  function rememberSearch() {
+    if ((history.state?.drTrackSearch ?? '') === input.value) return;
+    const state = {...history.state};
+    if (input.value) state.drTrackSearch = input.value;
+    else delete state.drTrackSearch;
+    try { history.replaceState(state, ''); } catch { /* Search still works in restricted frames. */ }
+  }
+
+  function restoreSearch() {
+    const saved = history.state?.drTrackSearch;
+    if (typeof saved === 'string') input.value = saved;
+    if (input.value !== previousQuery) render();
+  }
+
   function reset() {
     input.value = '';
+    rememberSearch();
     render();
     input.focus();
   }
 
   input.addEventListener('input', render);
+  input.addEventListener('change', rememberSearch);
+  results.addEventListener('click', event => {
+    if (event.target.closest('a')) rememberSearch();
+  });
   function clearOnEscape(event) {
     if (event.key === 'Escape' && !event.isComposing && input.value) {
       event.preventDefault();
@@ -114,11 +134,8 @@ function enableSearch() {
     results.querySelector('a')?.focus();
   });
   clear.addEventListener('click', reset);
-  // History traversal can restore the input after the initial render.
-  window.addEventListener('pageshow', () => {
-    if (input.value !== previousQuery) render();
-  });
-  render();
+  window.addEventListener('pageshow', restoreSearch);
+  restoreSearch();
   form.hidden = count.hidden = false;
 }
 
