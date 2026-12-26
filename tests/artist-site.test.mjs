@@ -1,0 +1,85 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+
+const read = path => readFile(new URL("../" + path, import.meta.url), "utf8");
+const origin = "https://donrashid.com";
+const paths = Array.from((await read("sitemap.xml")).matchAll(/<loc>([^<]+)<\/loc>/g), m => new URL(m[1]).pathname);
+const pages = new Map(await Promise.all(paths.map(async path => [path, await read(path.slice(1) + "index.html")])));
+const home = pages.get("/");
+const ids = page => Array.from(page.matchAll(/\sid="([^"]+)"/g), m => m[1]);
+
+test("each listed page has a unique canonical URL, heading, title and description", () => {
+  const titles = new Set(), descriptions = new Set();
+  assert.equal(paths.length, pages.size);
+  for (const [path, page] of pages) {
+    assert.ok(page.includes('rel="canonical" href="' + origin + path + '"'), path);
+    assert.equal((page.match(/<h1\b/g) || []).length, 1, path);
+    const title = page.match(/<title>([^<]+)<\/title>/)?.[1];
+    const description = page.match(/name="description" content="([^"]+)"/)?.[1];
+    assert.ok(title && !titles.has(title), path);
+    assert.ok(description && !descriptions.has(description), path);
+    titles.add(title);
+    descriptions.add(description);
+    for (const m of page.matchAll(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/g))
+      assert.doesNotThrow(() => JSON.parse(m[1]), path);
+  }
+});
+
+test("in-page links and accessible references have unique, existing targets", () => {
+  for (const [path, page] of pages) {
+    const targets = ids(page);
+    assert.equal(targets.length, new Set(targets).size, path);
+    for (const ref of page.matchAll(/(?:aria-labelledby|aria-describedby|aria-controls)="([^"]+)"/g)) {
+      for (const id of ref[1].split(/\s+/)) assert.ok(targets.includes(id), path + "#" + id);
+    }
+    for (const link of page.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
+      const to = new URL(link[1], origin + path);
+      if (to.origin !== origin || !to.pathname.endsWith("/")) continue;
+      assert.ok(pages.has(to.pathname), path + " → " + to.pathname);
+      if (to.hash) assert.ok(ids(pages.get(to.pathname)).includes(to.hash.slice(1)), to.href);
+    }
+  }
+});
+
+test("all playlist covers have distinct YouTube destinations and a usable filter", () => {
+  const buttons = Array.from(home.matchAll(/<button [^>]*data-mood="([^"]+)"/g), m => m[1]);
+  const covers = [...home.matchAll(/<a data-vibe="([^"]+)" href="https:\/\/www.youtube.com\/playlist\?list=([^"]+)"/g)];
+  assert.equal(covers.length, 12);
+  assert.equal(new Set(covers.map(m => m[2])).size, covers.length);
+  assert.deepEqual(new Set(buttons), new Set(["all", ...covers.map(m => m[1])]));
+  assert.match(home, /class="mood-tools" hidden/);
+});
+
+test("video links retain a direct fallback and no embedded player loads on the home page", () => {
+  const triggers = [...home.matchAll(/<a [^>]*data-video="([^"]+)" href="https:\/\/www.youtube.com\/watch\?v=([\w-]{11})"/g)];
+  const lowrider = triggers.filter(m => m[1] === "LOWRIDER");
+  assert.equal(lowrider.length, 2);
+  assert.equal(lowrider[0][2], lowrider[1][2]);
+  assert.equal(new Set(triggers.map(m => m[2])).size, 3);
+  assert.doesNotMatch(home, /<iframe\b/);
+  assert.match(home, /<form method="dialog">/);
+});
+
+test("all four official collections lead to distinct products and the kids size guide remains available", () => {
+  const items = Array.from(home.matchAll(/href="https:\/\/shop.donrashid.com\/products\/([^"]+)"/g), m => m[1]);
+  assert.equal(items.length, new Set(items).size);
+  for (const [group, number] of Object.entries({signature: 2, pink: 3, kids: 4, essentials: 3})) {
+    assert.ok(home.includes('id="' + group + '"'));
+    assert.equal(items.filter(item => item.startsWith("dr-" + group + "-")).length, number);
+  }
+  assert.equal((home.match(/<caption>/g) || []).length, 4);
+  assert.equal((home.match(/name="kids-color"/g) || []).length, 3);
+});
+
+test("visitors reach the public project page before a restricted workspace", () => {
+  assert.match(home, /href="\/trade\/"/);
+  assert.doesNotMatch(home, /href="https:\/\/trade\.donrashid\.com\//);
+  assert.match(pages.get("/trade/"), /href="https:\/\/trade\.donrashid\.com\//);
+});
+
+test("the not-found page links back to the site even from nested URLs", async () => {
+  const page = await read("404.html");
+  assert.match(page, /content="noindex/);
+  for (const m of page.matchAll(/(?:href|src)="([^"]+)"/g)) assert.ok(m[1].startsWith("/"), m[1]);
+});

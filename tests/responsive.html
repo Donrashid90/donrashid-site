@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Don Rashid • Responsive layout tests</title>
+  <style>
+    body { margin:16px; background:#161616; color:#eee; font:14px/1.4 system-ui,sans-serif }
+    button, select { padding:8px; margin:2px; cursor:pointer }
+    output { display:block; padding:8px 0; max-width:80ch }
+    iframe { display:block; border:none; background:#090909; outline:1px solid #999 }
+  </style>
+</head>
+<body>
+  <label>Page
+    <select>
+      <option value="/">Home</option>
+      <option value="/#playlists">Playlists</option>
+      <option value="/#merch">Merch</option>
+      <option value="/#kids">Kids</option>
+      <option value="/#projects">Projects</option>
+      <option value="/#contact">Contact</option>
+      <option value="/music/">Music</option>
+      <option value="/albums/">Albums</option>
+      <option value="/albums/african-analog/">Album detail</option>
+      <option value="/videos/">Videos</option>
+      <option value="/tracks/lowrider/">Track</option>
+      <option value="/about/">About</option>
+      <option value="/press/">Press</option>
+      <option value="/404.html">404</option>
+    </select>
+  </label>
+  <button>320</button><button>375</button><button>390</button><button>430</button>
+  <button>768</button><button>960</button><button>1024</button><button>1440</button>
+  <output aria-live="polite">Choose a viewport to check for layout overflow.</output>
+  <iframe width="390" height="844" title="Viewport under test" src="/"></iframe>
+  <script>
+    const page = document.querySelector('select');
+    const frame = document.querySelector('iframe');
+    const status = document.querySelector('output');
+    function check() {
+      const doc = frame.contentDocument;
+      if (!doc) return;
+      const width = doc.documentElement.clientWidth;
+      const issues = new Set();
+      for (const node of doc.querySelectorAll('h1,h2,h3,button,summary,nav,a,table,header,section,footer')) {
+        const box = node.getBoundingClientRect();
+        if (!box.width || node.matches('.skip-link,.skip')) continue;
+        if (box.left < -1 || box.right > width + 1 || node.scrollWidth > node.clientWidth + 2)
+          issues.add(node.tagName + ' ' + (node.id || node.className || node.textContent.trim().slice(0,20)));
+      }
+      status.value = width + 'px · ' + (issues.size ? 'Check ' + [...issues].join(', ') : 'No horizontal overflow found');
+    }
+    for (const button of document.querySelectorAll('button')) {
+      button.onclick = () => {
+        frame.width = button.textContent;
+        requestAnimationFrame(() => requestAnimationFrame(check));
+      };
+    }
+    frame.addEventListener('load', () => frame.contentDocument?.fonts.ready.then(check));
+    page.onchange = () => { frame.src = page.value; };
+  </script>
+</body>
+</html>

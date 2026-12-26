@@ -328,3 +328,17 @@
 .kids-sizes tr th:first-child, .kids-sizes caption { text-align:left; }
 .kids-sizes caption { font:700 1.125rem/1.35 var(--dr-display); margin-bottom:6px; }
 .kids-sizes thead th { color:var(--muted); font-weight:500; }
+
+.kids-preview { display: none; }
+@supports selector(:has(*)) {
+  .dr-kids .kids-preview { display: block; color: var(--muted); font-size: .875rem; line-height: 1.6; }
+}
+.dr-site .kids-sizes summary:focus-visible { border-radius: 2px; }
+.dr-site .kids-sizes summary::marker { color: var(--accent); }
+.dr-site .kids-sizes > div { overflow-x: auto; }
+.dr-site .dr-collection-nav a { min-height: 44px; }
+@media (max-width: 460px) {
+  .dr-collection-nav div { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: 16px; }
+  .dr-collection-nav div a { justify-content: space-between; border-bottom: 1px solid var(--line); padding: 0 4px; }
+  .dr-kids .dr-colors label { padding-inline: 6px; font-size: .8125rem; }
+}
