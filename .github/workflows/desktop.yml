@@ -1,0 +1,17 @@
+name: Apple WebKit responsive checks
+on:
+  push:
+    branches: [qa/ios-rendering]
+    paths: [tests/ios/Desktop.swift, tests/ios/desktop.sh, .github/workflows/desktop.yml]
+permissions:
+  contents: read
+jobs:
+  desktop:
+    runs-on: macos-26-intel
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Test native Apple WebKit at 320, 390 and 1280 px
+        run: bash tests/ios/desktop.sh

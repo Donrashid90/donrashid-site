@@ -2,6 +2,7 @@ name: iOS WebKit layout and 3D checks
 on:
   push:
     branches: [qa/ios-rendering]
+    paths-ignore: [tests/ios/Desktop.swift, tests/ios/desktop.sh, .github/workflows/desktop.yml, .github/workflows/ios-webkit.yml]
 permissions:
   contents: read
 jobs:
