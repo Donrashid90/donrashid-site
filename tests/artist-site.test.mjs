@@ -201,7 +201,7 @@ test("responsive artwork candidates exist and match their advertised widths", as
     for (const [, variants] of page.matchAll(/\ssrcset="([^"]+)"/g)) {
       for (const item of variants.split(',')) {
         const [src, width] = item.trim().split(/\s+/);
-        if (!src.startsWith('/assets/previews/')) continue;
+        if (!src.startsWith('/assets/previews/') || !width) continue;
         if (!images.has(src)) images.set(src, await readFile(new URL('..' + src, import.meta.url)));
         const bytes = images.get(src);
         assert.equal(bytes.toString('ascii', 8, 12), 'WEBP');
@@ -217,4 +217,17 @@ test("responsive artwork candidates exist and match their advertised widths", as
     const full = await readFile(new URL('..' + original, import.meta.url));
     assert.ok(images.get(thumb).length < full.length, thumb);
   }
+});
+
+test('Christmas EP preloads the same compact image as its visible cover, with a JPEG fallback', async () => {
+  const src = '/assets/previews/christmas-on-the-westside-640.avif';
+  const original = '/assets/albums/christmas-on-the-westside.jpg';
+  for (const path of ['/albums/', '/albums/christmas-on-the-westside/']) {
+    const html = pages.get(path);
+    assert.ok(html.includes('<link rel="preload" href="' + src + '" as="image" type="image/avif"'));
+    assert.ok(html.includes('<picture><source srcset="' + src + '" type="image/avif"><img class="album-feature-cover" src="' + original + '"'));
+  }
+  const bytes = await readFile(new URL('..' + src, import.meta.url));
+  assert.equal(bytes.toString('ascii',4,12),'ftypavif');
+  assert.ok(bytes.length < (await readFile(new URL('..' + original, import.meta.url))).length);
 });

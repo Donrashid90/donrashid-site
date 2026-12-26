@@ -21,7 +21,7 @@ prefs.set_enable_webgl(True)
 prefs.set_hardware_acceleration_policy(WebKit2.HardwareAccelerationPolicy.ALWAYS)
 window.add(view)
 window.show_all()
-pages = iter(["/albums/", "/albums/african-analog/", "/albums/christmas-on-the-westside/", "/lowrider/"])
+pages = iter(["/", "/about/", "/albums/", "/albums/african-analog/", "/albums/christmas-on-the-westside/", "/lowrider/"])
 reports = []
 
 def advance():
@@ -52,4 +52,4 @@ print("WebKit version", WebKit2.get_major_version(), WebKit2.get_minor_version()
 advance()
 Gtk.main()
 server.shutdown()
-sys.exit(0 if len(reports)==4 and all(row.get("ok") for row in reports) else 1)
+sys.exit(0 if len(reports)==6 and all(row.get("ok") for row in reports) else 1)

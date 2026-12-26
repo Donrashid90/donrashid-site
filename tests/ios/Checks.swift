@@ -7,7 +7,7 @@ final class Checks: UIResponder, UIApplicationDelegate, WKNavigationDelegate {
     var window: UIWindow?
     let viewController = UIViewController()
     var web: WKWebView!
-    var remaining = ["/", "/albums/", "/albums/african-analog/", "/albums/christmas-on-the-westside/", "/videos/", "/lowrider/"]
+    var remaining = ["/", "/about/", "/albums/", "/albums/african-analog/", "/albums/christmas-on-the-westside/", "/videos/", "/lowrider/"]
     var log = [String]()
     var passed = true
 
@@ -79,6 +79,12 @@ final class Checks: UIResponder, UIApplicationDelegate, WKNavigationDelegate {
           r.menu = !nav.getClientRects().length && !!button.getClientRects().length;
           r.title = document.querySelector('h1').innerText.trim();
           r.ok = r.ok && r.menu && r.header < 140 && r.title.length > 0;
+          const image = document.querySelector(".album-feature-cover, .dr-portrait img, .feature-art img");
+          if (image) {
+            await image.decode();
+            r.art = image.currentSrc.split("/").pop();
+            r.ok = r.ok && image.naturalWidth > 0;
+          }
           if (r.page === '/albums/') r.ok = r.ok && !!document.querySelector('.track-search input').getClientRects().length;
         }
         return JSON.stringify(r);
