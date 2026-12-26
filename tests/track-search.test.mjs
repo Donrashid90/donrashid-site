@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {buildIndex} from '../scripts/update-track-index.mjs';
-import {findTracks, featured, releaseLabel} from '../albums/search.js';
+import {findTracks, featured, releaseLabel, searchCatalog} from '../albums/search.js';
 
 const read = path => readFile(new URL('..' + path, import.meta.url), 'utf8');
 const catalog = await read('/albums/index.html');
@@ -67,4 +67,31 @@ test('the track subtitle avoids duplicating the title but identifies other recor
     }
   }
   assert.equal(releaseLabel('Malindi Nights', 'African Analog'), 'African Analog');
+});
+
+test('every release opens its own page before its tracks, including the Christmas EP', () => {
+  const cards = [...catalog.matchAll(/<a class="album-card" href="([^"]+)"/g)];
+  for (const [i, entry] of index.entries()) {
+    const [release, ...tracks] = searchCatalog(index, entry.album);
+    assert.equal(release.href, cards[i][1]);
+    assert.equal(release.title, entry.album);
+    assert.equal(release.action, 'Open');
+    assert.ok(entry.tracks.every(([, id]) => tracks.some(track => track.id === id)));
+  }
+  assert.equal(searchCatalog(index, 'hood circuit').length, 10);
+  assert.equal(searchCatalog(index, 'christmas')[0].album, 'EP · 5 tracks');
+  assert.equal(searchCatalog(index, 'lowrider')[0].href, '/tracks/lowrider/#watch');
+});
+
+test('search recognizes common spellings and artist prefixes without rewriting titles', () => {
+  for (const [query, name] of [
+    ['Swiss Cheese', 'Swiss Cheeze'], ['Don Rashid – SWISSCHEESE', 'Swiss Cheeze'],
+    ['Chrome and Snow', 'Chrome & Snow'], ['DonRashid / Malindi Nights', 'Malindi Nights'],
+    ['Don Rashid - West Coast', 'Westcoast'], ['Mirage Code Don Rashid', 'Mirage Code']
+  ]) {
+    const first = searchCatalog(index, query)[0];
+    assert.equal(first.title, name, query);
+    assert.ok(first.href || first.id);
+  }
+  for (const query of ['', '?!', 'nonexistent']) assert.deepEqual(searchCatalog(index, query), []);
 });

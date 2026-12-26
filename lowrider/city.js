@@ -3,6 +3,12 @@ import {ROADS, MISSIONS, WORLD_LIMIT, DISTRICTS, districtAt, drive, reached} fro
 
 const $ = id => document.getElementById(id);
 const world=$('world'), progress=window.DRProgress;
+const drivingControls=world.querySelectorAll('.toolbar, .touch-controls');
+function setControlsInert(inert){
+  for(const group of drivingControls)group.inert=inert;
+}
+// The start screen also covers the driving controls when WebGL is unavailable.
+setControlsInert(true);
 let renderer;
 try {
   renderer=new THREE.WebGLRenderer({canvas:$('cityCanvas'),antialias:true,powerPreference:'high-performance'});
@@ -263,26 +269,40 @@ function init(){
     }
   }
   function pause(value){
-    if(!started||inGarage)return;paused=value;keys.clear();touch.clear();
+    if(!started||inGarage||paused===value)return;
+    paused=value;keys.clear();touch.clear();
     $('pauseOverlay').hidden=!paused;$('pauseButton').textContent=paused?'Resume':'Pause';
-    if(!paused)world.focus();
+    setControlsInert(paused);
+    if(paused)$('resumeButton').focus();
+    else world.focus();
   }
   function garage(){inGarage=true;keys.clear();touch.clear();drawGarage();$('garage').showModal();}
-  $('garage').addEventListener('close',()=>{inGarage=false;keys.clear();touch.clear();if(started)world.focus();});
+  $('garage').addEventListener('close',()=>{
+    inGarage=false;keys.clear();touch.clear();
+    if(started)(paused?$('resumeButton'):world).focus();
+  });
   $('closeGarage').onclick=()=>$('garage').close();$('garageButton').onclick=garage;
-  $('startButton').onclick=()=>{started=true;$('startOverlay').hidden=true;world.focus();toast('WASD / arrows to drive · Space for hydraulics');};
+  $('startButton').onclick=()=>{
+    started=true;$('startOverlay').hidden=true;setControlsInert(false);
+    world.focus();toast('WASD / arrows to drive · Space for hydraulics');
+  };
   $('pauseButton').onclick=()=>pause(!paused);$('resumeButton').onclick=()=>pause(false);
   $('missionButton').onclick=startMission;$('resetButton').onclick=()=>{resetCar();world.focus();toast('Back on Palm Boulevard');};
   $('cameraButton').onclick=()=>{camMode=(camMode+1)%3;world.focus();};$('hopTouch').onpointerdown=e=>{e.preventDefault();hop();};
   $('cityCanvas').onpointerdown=()=>world.focus();
   $('fullscreenButton').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await world.requestFullscreen();}catch{toast('Fullscreen is unavailable in this browser.');}};
-  document.addEventListener('keydown',e=>{
-    if(inGarage||e.target.closest('input,select,textarea'))return;
+  world.addEventListener('keydown',e=>{
+    if(!started||inGarage||e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,textarea'))return;
+    if(e.code==='KeyP'||e.code==='Escape'){
+      if(!e.repeat)pause(!paused);
+      return;
+    }
+    if(paused)return;
     if(e.target.closest('button,a')&&e.code==='Space')return;
     const actions=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyS','KeyA','KeyD','Space','ShiftLeft','ShiftRight'];
     if(actions.includes(e.code)){e.preventDefault();keys.add(e.code);}
     if(e.repeat)return;
-    if(e.code==='Space')hop();if(e.code==='KeyP'||e.code==='Escape')pause(!paused);if(e.code==='KeyC')camMode=(camMode+1)%3;
+    if(e.code==='Space')hop();if(e.code==='KeyC')camMode=(camMode+1)%3;
   });
   document.addEventListener('keyup',e=>keys.delete(e.code));
   for(const b of document.querySelectorAll('[data-key]')){
@@ -310,21 +330,27 @@ function init(){
     }
     map.save();map.translate(xy(s.x),xy(s.z));map.rotate(-s.angle);map.fillStyle='#fff7e6';map.beginPath();map.moveTo(0,-7);map.lineTo(5,5);map.lineTo(0,2);map.lineTo(-5,5);map.closePath();map.fill();map.restore();
   }
+  function setHudText(id,text){
+    const element=$(id);
+    if(element.textContent!==text)element.textContent=text;
+  }
   function hud(){
     const district=districtAt(s.x,s.z).name;
-    $('districtName').textContent=district;$('mapLabel').textContent=district;
-    $('speed').textContent=Math.round(Math.abs(s.speed)*3.6);$('gear').textContent=s.speed<-.3?'R':s.speed<.3?'N':String(Math.min(4,1+Math.floor(s.speed/9)));
-    $('missionTag').textContent=mission?`MISSION ${missionIndex+1} / 6`:'FREE ROAM';
-    $('missionName').textContent=mission?.name||'The boulevard is yours.';
-    $('timer').textContent=mission?`${Math.ceil(timeLeft)}s`:'—';
+    setHudText('districtName',district);
+    setHudText('mapLabel',district);
+    setHudText('speed',String(Math.round(Math.abs(s.speed)*3.6)));
+    setHudText('gear',s.speed<-.3?'R':s.speed<.3?'N':String(Math.min(4,1+Math.floor(s.speed/9))));
+    setHudText('missionTag',mission?`MISSION ${missionIndex+1} / 6`:'FREE ROAM');
+    setHudText('missionName',mission?.name||'The boulevard is yours.');
+    setHudText('timer',mission?`${Math.ceil(timeLeft)}s`:'—');
     if(mission){
       const show=pointIndex===mission.points.length;
       const target=mission.points[Math.min(pointIndex,mission.points.length-1)];
-      $('missionHint').textContent=show?'Stop in the gold ring. Press Space / HOP for the hydraulic show.':`Drive through the gold ring · ${Math.round(Math.hypot(s.x-target[0],s.z-target[1]))} m away`;
-      $('checkpoint').textContent=show?`${hops} / ${mission.hops} hops`:`Checkpoint ${pointIndex+1} / ${mission.points.length}`;
+      setHudText('missionHint',show?'Stop in the gold ring. Press Space / HOP for the hydraulic show.':`Drive through the gold ring · ${Math.round(Math.hypot(s.x-target[0],s.z-target[1]))} m away`);
+      setHudText('checkpoint',show?`${hops} / ${mission.hops} hops`:`Checkpoint ${pointIndex+1} / ${mission.points.length}`);
     }else{
-      $('missionHint').textContent=`Next: ${MISSIONS[missionIndex].name}. Start when you are ready.`;
-      $('checkpoint').textContent=`${progress.state.missions} / 6 complete`;
+      setHudText('missionHint',`Next: ${MISSIONS[missionIndex].name}. Start when you are ready.`);
+      setHudText('checkpoint',`${progress.state.missions} / 6 complete`);
     }
   }
   function resize(){const w=world.clientWidth,h=world.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}

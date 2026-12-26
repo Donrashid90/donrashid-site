@@ -2296,7 +2296,13 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   if (startButton) startButton.addEventListener("click", handlePrimaryAction);
-  if (hydraulicButton) hydraulicButton.addEventListener("pointerdown", handlePrimaryAction);
+  if (hydraulicButton) {
+    hydraulicButton.addEventListener("pointerdown", handlePrimaryAction);
+    // Keyboard and assistive clicks have no preceding pointerdown.
+    hydraulicButton.addEventListener("click", event => {
+      if (event.detail === 0) handlePrimaryAction(event);
+    });
+  }
   canvas.addEventListener("pointerdown", handlePrimaryAction);
   if (pauseButton) pauseButton.addEventListener("click", togglePause);
   if (gameFullscreenButton) gameFullscreenButton.addEventListener("click", () => void toggleGameFullscreen());
@@ -2305,7 +2311,9 @@ document.addEventListener("DOMContentLoaded", () => {
   if (copyPromoButton) copyPromoButton.addEventListener("click", () => void copyPromoCode());
 
   document.addEventListener("keydown", (event) => {
-    if (event.target.closest('input, textarea, select, button, a')) return;
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey ||
+        document.body.classList.contains('menu-open') ||
+        event.target.closest('input, textarea, select, button, a')) return;
     if (["Space", "ArrowUp", "KeyW"].includes(event.code)) {
       if (event.repeat) return;
       handlePrimaryAction(event);

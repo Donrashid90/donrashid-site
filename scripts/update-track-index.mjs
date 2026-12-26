@@ -17,7 +17,8 @@ export async function buildIndex(html) {
       return [item.name, match[1]];
     });
     if (!tracks.length || tracks.length !== album.numTracks) throw new Error('Track count mismatch in ' + album.name);
-    return {album: album.name, art: new URL(album.image).pathname, tracks};
+    const type = album.albumReleaseType === 'https://schema.org/EPRelease' ? 'EP' : 'Album';
+    return {album: album.name, href: path, type, art: new URL(album.image).pathname, tracks};
   }));
 }
 

@@ -19,6 +19,42 @@ if (!reducedMotion && 'IntersectionObserver' in window) {
 const year = document.getElementById('year');
 if (year) year.textContent = String(new Date().getFullYear());
 
+// Night Run and Arcade share this full-height navigation.
+const menuButton = document.querySelector('.site-header .menu-toggle');
+const siteNav = document.getElementById('site-nav');
+if (menuButton && siteNav) {
+  const mobile = window.matchMedia('(max-width: 820px)');
+  const background = document.querySelectorAll('body > main, body > footer, body > .skip-link');
+  const setMenu = (open) => {
+    siteNav.classList.toggle('open', open);
+    menuButton.classList.toggle('active', open);
+    menuButton.setAttribute('aria-expanded', String(open));
+    menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    document.body.classList.toggle('menu-open', open);
+    for (const region of background) region.inert = open;
+    siteNav.inert = mobile.matches && !open;
+    if (open) siteNav.scrollTop = 0;
+  };
+  const closeMenu = () => {
+    if (!siteNav.classList.contains('open')) return;
+    setMenu(false);
+    if (mobile.matches) menuButton.focus({preventScroll: true});
+  };
+  menuButton.addEventListener('click', () => setMenu(!siteNav.classList.contains('open')));
+  siteNav.addEventListener('click', event => {
+    if (event.target.closest('a')) closeMenu();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !event.isComposing) closeMenu();
+  });
+  mobile.addEventListener('change', () => {
+    if (mobile.matches && siteNav.contains(document.activeElement)) menuButton.focus({preventScroll: true});
+    setMenu(false);
+  });
+  window.addEventListener('pagehide', closeMenu);
+  setMenu(false);
+}
+
 if (document.body.classList.contains('dr-home')) {
   // Links remain usable without scripts, modal support or an embedded player.
   const player = document.querySelector('.feature-player');

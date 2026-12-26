@@ -30,6 +30,9 @@
       <option value="/videos/westbound/">Video detail</option>
       <option value="/west-coast-g-funk/">G-Funk</option>
       <option value="/games/">Games</option>
+      <option value="/game/">Night Run</option>
+      <option value="/arcade/">Arcade</option>
+      <option value="/lowrider/">Lowrider City</option>
       <option value="/trade/">DR Phoenix</option>
       <option value="/tracks/lowrider/">Track</option>
       <option value="/about/">About</option>
@@ -39,6 +42,7 @@
   </label>
   <button>320</button><button>375</button><button>390</button><button>430</button>
   <button>768</button><button>960</button><button>1024</button><button>1440</button>
+  <button id="landscape">812 × 375</button>
   <button id="sweep">Check all widths</button>
   <output aria-live="polite">Choose a viewport to check for layout overflow.</output>
   <iframe width="390" height="844" title="Viewport under test" src="/"></iframe>
@@ -46,7 +50,8 @@
     const page = document.querySelector('select');
     const frame = document.querySelector('iframe');
     const status = document.querySelector('output');
-    const widths = [...document.querySelectorAll('button:not(#sweep)')];
+    const widths = [...document.querySelectorAll('button:not([id])')];
+    const landscape = document.getElementById('landscape');
     const sweep = document.getElementById('sweep');
     function check() {
       const doc = frame.contentDocument;
@@ -65,7 +70,8 @@
       return width + 'px · ' + (issues.size ? 'Check ' + [...issues].join(', ') : 'OK');
     }
     const nextPaint = () => new Promise(resolve => requestAnimationFrame(resolve));
-    async function resize(width) {
+    async function resize(width, height = 844) {
+      frame.height = height;
       frame.width = width;
       await nextPaint();
       await frame.contentDocument?.fonts.ready;
@@ -75,14 +81,15 @@
     for (const button of widths) {
       button.onclick = async () => { status.value = await resize(button.textContent); };
     }
+    landscape.onclick = async () => { status.value = await resize(812, 375); };
     sweep.onclick = async () => {
-      const original = frame.width;
+      const original = [frame.width, frame.height];
       const results = [];
-      const controls = [sweep, page, ...widths];
+      const controls = [sweep, landscape, page, ...widths];
       controls.forEach(control => control.disabled = true);
       try {
         for (const button of widths) results.push(await resize(button.textContent));
-        await resize(original);
+        await resize(...original);
         status.value = results.join(' / ');
       } finally {
         controls.forEach(control => control.disabled = false);

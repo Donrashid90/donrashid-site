@@ -1,11 +1,19 @@
 // Match punctuation and spacing variants such as “8 bit”, “8-bit” and “8bit”.
 const key = value => value.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g, '');
 
-// Featured releases have their own pages outside the album and EP tracklists.
+// Keep the original spelling for display. Only the query accepts common variants.
+function searchWords(query) {
+  return query.replace(/\bdon\s*rashid\b/gi, ' ').replace(/\band\b/gi, ' ')
+    .trim().split(/\s+/).map(key).filter(Boolean)
+    .map(word => word.replace(/cheese$/, 'cheeze'));
+}
+
+// Featured releases are linked outside the album and EP tracklists.
 export const featured = [
   ['Lowrider', '/tracks/lowrider/#watch', 'lYDPsgbOppM', 'Video'],
   ['Westcoast', '/tracks/westcoast/#westcoast', '10io40izET8', 'Single'],
   ['Westcoast Part 2', '/tracks/westcoast/#westcoast-part-2', '10io40izET8', 'Single'],
+  ['Mirage Code', '/videos/#mirage-code', 'Psb3X9nQiO4', 'Video'],
   ['Westbound', '/videos/westbound/', '2sA8HdaUaro', 'Video'],
   ['Chrome After Dark', '/videos/chrome-after-dark/', '8FZW1jduibA', 'Video']
 ];
@@ -15,12 +23,25 @@ export function releaseLabel(title, album) {
 }
 
 export function findTracks(index, query, extras = []) {
-  const words = query.trim().split(/\s+/).map(key).filter(Boolean);
+  return matchesFor(index, searchWords(query), extras, false);
+}
+
+export function searchCatalog(index, query) {
+  return matchesFor(index, searchWords(query), featured, true);
+}
+
+function matchesFor(index, words, extras, includeReleases) {
   if (!words.length) return [];
   const phrase = words.join('');
   const matches = [];
-  for (const {album, art, tracks} of index) {
+  for (const {album, art, tracks, href, type} of index) {
     const albumKey = key(album);
+    if (includeReleases && href && words.every(word => albumKey.includes(word))) {
+      // Let a complete album open before a song of the same name. An exact
+      // single or video still beats a partial album match like Lowrider Nights.
+      matches.push({title: album, href, art, album: type + ' · ' + tracks.length + ' tracks',
+        action: 'Open', rank: albumKey === phrase ? -1 : 1});
+    }
     for (const [title, id] of tracks) {
       const titleKey = key(title);
       if (!words.every(word => titleKey.includes(word) || albumKey.includes(word))) continue;
@@ -33,7 +54,8 @@ export function findTracks(index, query, extras = []) {
     if (!words.every(word => titleKey.includes(word))) continue;
     matches.push({title, href, art: '/assets/editorial/' + cover + '.webp',
       album: type === 'Single' ? 'Single' : 'Official video',
-      action: type === 'Single' ? 'Listen' : 'Watch', rank: titleKey === phrase ? 0 : 2});
+      action: type === 'Single' ? 'Listen' : 'Watch',
+      rank: titleKey === phrase ? 0 : titleKey.startsWith(phrase) ? 1 : 2});
   }
   // Keep album and track order when relevance is equal.
   return matches.sort((a, b) => a.rank - b.rank);
@@ -54,7 +76,7 @@ function enableSearch() {
   function render() {
     previousQuery = input.value;
     const query = previousQuery.trim();
-    const matches = findTracks(index, query, featured);
+    const matches = searchCatalog(index, query);
     clear.hidden = !input.value;
     count.textContent = !query ? total + ' tracks across ' + index.length + ' releases, plus selected singles and videos'
       : !matches.length ? 'No results. Try another title or browse the albums below.'

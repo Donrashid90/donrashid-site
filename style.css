@@ -44,7 +44,7 @@ html {
 body {
   width: 100%;
   max-width: 100%;
-  min-width: 320px;
+  min-width: 0;
   overflow-x: hidden;
   background: var(--bg);
   color: var(--ink);
@@ -63,6 +63,7 @@ main,
   max-width: 100%;
 }
 
+html:has(> body.menu-open),
 body.menu-open {
   overflow: hidden;
 }
@@ -1034,17 +1035,19 @@ button {
     position: absolute;
     top: 72px;
     left: 0;
-    width: 100vw;
+    width: 100%;
     height: calc(100vh - 72px);
     height: calc(100dvh - 72px);
     min-height: calc(100svh - 72px);
     z-index: 1;
     display: flex;
     align-items: stretch;
-    justify-content: center;
+    justify-content: flex-start;
+    justify-content: safe center;
     flex-direction: column;
     gap: 0;
     padding: 32px 22px;
+    padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px));
     overflow-y: auto;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
@@ -1070,6 +1073,7 @@ button {
   .site-nav > a,
   .site-nav .nav-stream {
     display: flex;
+    flex-shrink: 0;
     align-items: center;
     justify-content: space-between;
     padding: 17px 0;
