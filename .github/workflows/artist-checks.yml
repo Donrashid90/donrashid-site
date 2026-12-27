@@ -16,11 +16,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          fetch-depth: 8
+          fetch-depth: 10
       - name: Prepare the previous website revision
         run: |
           mkdir "$RUNNER_TEMP/previous"
-          git archive 31e1d9677bf3d4134090b835e2e6a62f727e5b5f | tar -x -C "$RUNNER_TEMP/previous"
+          git archive 17713cf058ad7418c8f43b653560014c1daa38cf | tar -x -C "$RUNNER_TEMP/previous"
       - name: Install test runner
         run: |
           python3 -m pip install --quiet playwright==1.55.0
@@ -31,3 +31,6 @@ jobs:
       - name: Compare real layouts and test local-only interactions
         if: always()
         run: python3 -u tests/artist-browser.py "${{ matrix.engine }}" "$RUNNER_TEMP/previous"
+      - name: Verify the Signature grid in eight viewport sizes
+        if: always()
+        run: python3 -u tests/signature-browser.py "${{ matrix.engine }}"

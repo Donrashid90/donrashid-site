@@ -72,6 +72,22 @@ test("all four official collections lead to distinct products and the kids size 
   assert.equal((home.match(/name="kids-color"/g) || []).length, 3);
 });
 
+test("Signature keeps its two shop links and labels the tee and cap previews", () => {
+  const list = home.match(/<ul [^>]*aria-label="DR Signature products">([\s\S]*?)<\/ul>/)[1];
+  const pieces = [...list.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map(m => m[1]);
+  assert.equal(pieces.length, 4);
+  assert.match(pieces[0], /href="https:\/\/shop\.donrashid\.com\/products\/dr-signature-black-hoodie"/);
+  assert.match(pieces[1], /href="https:\/\/shop\.donrashid\.com\/products\/dr-signature-black-joggers"/);
+  for (const [index, name] of ["Tee", "Cap"].entries()) {
+    const preview = pieces[index + 2];
+    assert.ok(preview.includes('>Black ' + name + '<'));
+    assert.match(preview, /src="https:\/\/cdn\.fourthwall\.com\/customizations\/[^"]+\.webp"/);
+    assert.ok(preview.includes(index ? 'embroidered on the front' : 'printed over the heart'));
+    assert.match(preview, /<small>Coming soon<\/small>/);
+    assert.doesNotMatch(preview, /<(?:a|button|svg)\b|tabindex=|role="(?:button|link)"/);
+  }
+});
+
 test("visitors reach the public project page before a restricted workspace", () => {
   assert.match(home, /href="\/trade\/"/);
   assert.doesNotMatch(home, /href="https:\/\/trade\.donrashid\.com\//);
