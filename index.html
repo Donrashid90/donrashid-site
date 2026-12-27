@@ -150,12 +150,13 @@
       intro.addEventListener('click', finish, options);
       intro.addEventListener('cancel', finish, options);
       intro.addEventListener('close', finish, options);
-      for (const type of ['pagehide', 'hashchange', 'scroll', 'wheel']) {
+      for (const type of ['pagehide', 'hashchange', 'wheel']) {
         window.addEventListener(type, finish, {signal: events.signal, passive: true});
       }
-      document.addEventListener('visibilitychange', finish, options);
-      portrait.addEventListener('change', finish, options);
-      motion.addEventListener('change', finish, options);
+      window.addEventListener('scroll', () => { if (scrollY > 1) finish(); }, options);
+      document.addEventListener('visibilitychange', () => { if (document.hidden) finish(); }, options);
+      portrait.addEventListener('change', () => { if (portrait.matches !== mobile) finish(); }, options);
+      motion.addEventListener('change', () => { if (motion.matches) finish(); }, options);
       video.addEventListener('error', finish, options);
       video.addEventListener('ended', reveal, options);
       video.addEventListener('playing', () => {
@@ -168,8 +169,15 @@
             {delay: 395, duration: 460, easing: 'ease-in-out', fill: 'forwards'});
         }
       }, {once: true, signal: events.signal});
+      // A temporary waiting event can also occur while the decoder is starting.
       video.addEventListener('waiting', () => {
-        if (video.currentTime > 0) stall = setTimeout(finish, 480);
+        clearTimeout(stall);
+        if (video.currentTime > 0) {
+          const position = video.currentTime;
+          stall = setTimeout(() => {
+            if (!video.ended && video.currentTime <= position + .01) finish();
+          }, 850);
+        }
       }, options);
       video.addEventListener('playing', () => clearTimeout(stall), options);
       try {

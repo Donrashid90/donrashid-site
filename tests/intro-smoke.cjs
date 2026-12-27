@@ -90,10 +90,21 @@ async function test(browser, base, mode, mobile = false) {
     return route.continue();
   });
   await page.addInitScript(() => {
-    const state = window.introProbe = {opened: false, playing: false, progress: 0, ended: false};
+    const state = window.introProbe = {opened: false, playing: false, progress: 0, ended: false, history:[]};
+    const record = type => state.history.push(type+' '+Math.round(performance.now())+'ms');
+    for (const type of ['scroll','pagehide','wheel','hashchange','visibilitychange','cancel','close','waiting','stalled','playing','pause','ended','abort','error']) {
+      window.addEventListener(type, ev => {
+        if (ev.target.tagName === 'IMG')return;
+        record(type+' '+(ev.target.id||ev.target.tagName||'')+' scrollY='+scrollY+' '+(ev.target.currentTime||0));
+      },true);
+    }
     new MutationObserver(records => {
       if (records.some(r => r.target.id === 'dr-intro' && r.type === 'attributes') ||
-          document.querySelector('dialog#dr-intro[open]')) state.opened = true;
+          document.querySelector('dialog#dr-intro[open]')) {state.opened = true;record('dialog '+!!document.querySelector('#dr-intro[open]'));}
+      for (const r of records) if (r.target.id === 'dr-intro' && r.addedNodes[0]?.tagName === 'IMG') {
+        state.pullback = true;
+        record('cover');
+      }
     }).observe(document, {subtree: true, childList: true, attributes: true, attributeFilter: ['open']});
     for (const event of ['playing', 'timeupdate', 'ended', 'error']) {
       document.addEventListener(event, e => {
@@ -175,6 +186,9 @@ async function test(browser, base, mode, mobile = false) {
         await dialog.waitFor({state: 'hidden', timeout: 15000});
         const result = await snapshot();
         assert.ok(result.ended || result.progress >= 0.95, 'Intro interrupted early');
+        assert.ok(result.pullback, 'Did not reach live artwork');
+        assert.equal(result.width, mobile?720:1280);
+        assert.ok(requests.every(v=>v.includes(mobile?'portrait.mp4':'landscape.mp4')));
         assert.equal(await page.locator('dialog#dr-intro[open]').count(), 0);
         await link.click({trial: true});
         console.log('PLAY', result);
