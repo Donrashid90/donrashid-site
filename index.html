@@ -105,16 +105,16 @@
       const mobile = portrait.matches;
       const base = '/assets/intro/' + (mobile ? 'portrait' : 'landscape');
       let deadline = setTimeout(finish, 1500);
-      let stall;
+      let clip;
       function finish() {
         if (events.signal.aborted) return;
         events.abort();
         clearTimeout(deadline);
-        clearTimeout(stall);
         if (intro.open) intro.close();
         video.pause();
         video.removeAttribute('src');
         video.load();
+        if (clip) URL.revokeObjectURL(clip);
         intro.remove();
       }
 
@@ -169,24 +169,22 @@
             {delay: 395, duration: 460, easing: 'ease-in-out', fill: 'forwards'});
         }
       }, {once: true, signal: events.signal});
-      // A temporary waiting event can also occur while the decoder is starting.
-      video.addEventListener('waiting', () => {
-        clearTimeout(stall);
-        if (video.currentTime > 0) {
-          const position = video.currentTime;
-          stall = setTimeout(() => {
-            if (!video.ended && video.currentTime <= position + .01) finish();
-          }, 850);
-        }
-      }, options);
-      video.addEventListener('playing', () => clearTimeout(stall), options);
-      try {
+
+      // Fetch just the selected short clip once. Feeding the complete MP4 to
+      // the decoder avoids a WebKit stall on a fully buffered HTTP response.
+      async function start() {
         intro.showModal();
         video.muted = true;
         video.poster = base + '.webp';
-        video.src = base + '.mp4';
-        video.play().catch(finish);
-      } catch { finish(); }
+        const response = await fetch(base + '.mp4', options);
+        if (!response.ok) return finish();
+        const file = await response.blob();
+        if (events.signal.aborted) return;
+        clip = URL.createObjectURL(file);
+        video.src = clip;
+        await video.play();
+      }
+      start().catch(finish);
     })();
   </script>
   <a class="skip-link" href="#main-content">Skip to content</a>

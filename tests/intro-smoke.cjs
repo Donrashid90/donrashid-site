@@ -82,7 +82,7 @@ async function test(browser, base, mode, mobile = false) {
   const errors = [], requests = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('request',request=>{
-    if (request.resourceType() === 'media' || /\.(mp4|webm)(\?|$)/i.test(request.url())) {
+    if (!request.url().startsWith('blob:') && (request.resourceType() === 'media' || /\.(mp4|webm)(\?|$)/i.test(request.url()))) {
       requests.push(request.url().slice(base.length));
     }
   });
@@ -178,7 +178,7 @@ async function test(browser, base, mode, mobile = false) {
       else {
         await page.waitForFunction(() => window.introProbe.playing);
         const v = await snapshot();
-        assert.ok(v.muted && v.inline && v.src.startsWith(base + '/'), JSON.stringify(v));
+        assert.ok(v.muted && v.inline && v.src.startsWith('blob:' + base + '/'), JSON.stringify(v));
         assert.ok(v.width > 0 && v.height > 0, 'Expected decoded video frames');
       }
       if (mode === 'play') {
@@ -187,7 +187,7 @@ async function test(browser, base, mode, mobile = false) {
         assert.ok(result.ended || result.progress >= 0.95, 'Intro interrupted early');
         assert.ok(result.pullback, 'Did not reach live artwork');
         assert.equal(result.width, mobile?720:1280);
-        assert.ok(requests.every(v=>v.includes(mobile?'portrait.mp4':'landscape.mp4')));
+        assert.deepEqual(requests,[mobile?'/assets/intro/portrait.mp4':'/assets/intro/landscape.mp4']);
         assert.equal(await page.locator('dialog#dr-intro[open]').count(), 0);
         await link.click({trial: true});
         console.log('PLAY', result);
