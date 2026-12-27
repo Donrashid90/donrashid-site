@@ -169,14 +169,17 @@
   aspect-ratio: 1;
 }
 .dr-pieces a:is(:hover, :focus-visible) strong { color: var(--accent); }
+.dr-signature .dr-pieces { row-gap: clamp(20px, 2vw, 30px); }
 
-/* On wide layouts the lookbook spans the same height as the two product images. */
+/* The heading and full lookbook sit beside the two rows of Signature pieces. */
 @media (min-width: 860px) {
   .dr-has-lookbook {
-    grid-template-columns: calc((100% - 2 * var(--gap)) * 5 / 11) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
     gap: clamp(25px, 3vw, 42px) var(--gap);
   }
-  .dr-has-lookbook .dr-collection-intro { grid-column: 1/-1; }
+  .dr-has-lookbook .dr-collection-intro { align-self: end; }
+  .dr-has-lookbook h2 { font-size: clamp(2.375rem, 9vw - 2.25rem, 6.625rem); }
+  .dr-has-lookbook .dr-pieces { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
   .dr-collection:not(.dr-has-lookbook) {
     grid-template-columns: minmax(0, 30%) minmax(0, 1fr);
     gap: clamp(18px, 3vw, 46px);
@@ -227,8 +230,8 @@
   .dr-pieces-3 .dr-icon { width: 18px; }
 }
 @media (max-width: 420px) {
-  .dr-pieces-2 .dr-brief-name { display: inline; }
-  .dr-pieces-2 .dr-full-name { display: none; }
+  .dr-signature .dr-brief-name { display: inline; }
+  .dr-signature .dr-full-name { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .dr-garment img { transition: transform .32s ease-out; }
