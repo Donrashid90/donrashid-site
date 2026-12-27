@@ -94,8 +94,11 @@ if (document.body.classList.contains('dr-home')) {
           event.clientY < rect.top || event.clientY > rect.bottom) player.close();
     });
     player.addEventListener('close', () => {
+      // A queued close from the previous clip must not remove a newly opened one.
+      if (player.open) return;
       frame.replaceChildren();
       source?.focus({ preventScroll: true });
+      source = null;
     });
     window.addEventListener('pagehide', () => {
       if (player.open) player.close();
@@ -117,7 +120,23 @@ if (document.body.classList.contains('dr-home')) {
       for (const filter of filters) filter.setAttribute('aria-pressed', String(filter === choice));
       status.textContent = visible + (visible === 1 ? ' playlist' : ' playlists');
     };
-    for (const filter of filters) filter.addEventListener('click', () => selectMood(filter));
+    function restoreMood() {
+      const mood = new URL(location.href).searchParams.get('mood');
+      const choice = filters.find(button => button.dataset.mood === mood) || filters[0];
+      if (choice.getAttribute('aria-pressed') !== 'true') selectMood(choice);
+    }
+    for (const filter of filters) filter.addEventListener('click', () => {
+      selectMood(filter);
+      const url = new URL(location.href);
+      if (filter.dataset.mood === 'all') url.searchParams.delete('mood');
+      else url.searchParams.set('mood', filter.dataset.mood);
+      url.hash = 'playlists';
+      // Keep a shareable URL without scrolling the board or adding a Back step for every tap.
+      try { history.replaceState(history.state, '', url); } catch { /* Filtering works without history. */ }
+    });
+    window.addEventListener('popstate', restoreMood);
+    window.addEventListener('pageshow', restoreMood);
+    restoreMood();
     tools.hidden = false;
   }
 }

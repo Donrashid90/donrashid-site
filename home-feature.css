@@ -467,11 +467,23 @@
 html:has(.feature-player[open]) { overflow: hidden; }
 .feature-player { overscroll-behavior: contain; max-height: calc(100dvh - 24px); }
 .feature-player button:hover { border-color: var(--gold-light); color: var(--gold-light); }
-@media (max-height: 520px) {
-  .feature-player { padding-block: 6px; }
+@media (max-height: 520px), (orientation: landscape) and (max-height: 680px) {
+  .feature-player {
+    /* Keep the close control clear of side cutouts when a phone rotates. */
+    --player-side: clamp(11px, 2.3vw, 22px);
+    padding-block: 6px;
+    padding-inline: max(var(--player-side), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+    overflow: auto;
+  }
   .feature-player-bar { margin-bottom: 4px; }
-  .feature-player > a { margin-top: 0; }
-  .feature-player-frame { width: min(100%, (100dvh - 130px) * 16 / 9); margin-inline: auto; }
+  .feature-player > a { display: flex; width: fit-content; margin-top: 0; }
+  .feature-player-frame {
+    /* Reserve 24px outside, 14px padding and borders, 4px gap and two 44px controls. */
+    width: min(100%, (100vh - 130px) * 16 / 9);
+    width: min(100%, (100dvh - 130px) * 16 / 9);
+    min-width: min(160px, 100%);
+    margin-inline: auto;
+  }
 }
 .contact-actions {
   display: flex;

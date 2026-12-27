@@ -1,0 +1,29 @@
+name: Artist site browser checks
+on:
+  push:
+    branches: [qa/artist-20261227]
+permissions:
+  contents: read
+jobs:
+  rendering:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chrome, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 8
+      - name: Prepare the previous website revision
+        run: |
+          mkdir "$RUNNER_TEMP/previous"
+          git archive a7389df777fbe8e89fdfb464c8d5e3f4a398a1b0 | tar -x -C "$RUNNER_TEMP/previous"
+      - name: Install test runner
+        run: |
+          python3 -m pip install --quiet playwright==1.55.0
+          if [ "${{ matrix.engine }}" = webkit ]; then python3 -m playwright install --with-deps webkit; fi
+      - name: Compare real layouts and test local-only interactions
+        run: python3 -u tests/artist-browser.py "${{ matrix.engine }}" "$RUNNER_TEMP/previous"
