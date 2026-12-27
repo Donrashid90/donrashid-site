@@ -71,11 +71,116 @@
 </script>
 <script defer src="/artist.js?v=5"></script>
 <link rel="stylesheet" href="/artist.css?v=5">
-<link rel="stylesheet" href="/home-feature.css?v=7">
+<link rel="stylesheet" href="/home-feature.css?v=8">
 <link rel="stylesheet" href="/essentials.css?v=5">
 <link rel="stylesheet" href="/assets/pick-your-mood/board.css?v=3">
 </head>
 <body id="top" class="dr-site dr-home">
+  <dialog id="dr-intro" aria-label="Don Rashid intro">
+    <div class="intro-screen" aria-hidden="true">
+      <video muted playsinline disablepictureinpicture preload="none"></video>
+    </div>
+    <button type="button">Skip intro <svg aria-hidden="true" class="dr-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 9h13M10 4l5 5-5 5"/></svg></button>
+  </dialog>
+  <script>
+    // Decide before the first paint. The rest of the page stays independent of playback.
+    (() => {
+      const intro = document.getElementById('dr-intro');
+      const video = intro.querySelector('video');
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      const network = navigator.connection;
+      if (self !== top || location.hash || scrollY || document.hidden || motion.matches ||
+          network?.saveData || ['slow-2g', '2g', '3g'].includes(network?.effectiveType) ||
+          performance.getEntriesByType('navigation')[0]?.type === 'back_forward' ||
+          !intro.showModal || !video.canPlayType('video/mp4; codecs="avc1.640020"') ||
+          getComputedStyle(intro).position !== 'fixed') return;
+      try {
+        if (sessionStorage.getItem('dr.intro')) return;
+        sessionStorage.setItem('dr.intro', '1');
+      } catch { return; }
+
+      const events = new AbortController();
+      const options = { signal: events.signal };
+      const portrait = matchMedia('(orientation: portrait)');
+      const mobile = portrait.matches;
+      const base = '/assets/intro/' + (mobile ? 'portrait' : 'landscape');
+      let deadline = setTimeout(finish, 1500);
+      let stall;
+      function finish() {
+        if (events.signal.aborted) return;
+        events.abort();
+        clearTimeout(deadline);
+        clearTimeout(stall);
+        if (intro.open) intro.close();
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+        intro.remove();
+      }
+
+      // The last frame is the headlight flare. Land on the real artwork at its
+      // current size, so a change in screen shape or type size never shifts the page.
+      function reveal() {
+        const art = document.querySelector('.feature-art img');
+        if (!art?.naturalWidth || !art.animate) return finish();
+        const box = art.getBoundingClientRect();
+        if (!box.width || box.top >= innerHeight || box.bottom <= 0) return finish();
+        const screen = video.getBoundingClientRect();
+        const width = mobile ? screen.height * 1.07 * 16 / 9 : screen.width * 1.102;
+        const height = width * 9 / 16;
+        const dx = screen.left + screen.width / 2 - box.left - box.width / 2;
+        const dy = screen.top + screen.height / 2 + height * (mobile ? -.038 : .038) - box.top - box.height / 2;
+        const cover = new Image();
+        cover.alt = '';
+        cover.src = art.currentSrc || art.src;
+        Object.assign(cover.style, {
+          left: box.left + 'px', top: box.top + 'px', width: box.width + 'px', height: box.height + 'px'
+        });
+        intro.insertBefore(cover, intro.querySelector('button'));
+        const duration = 480;
+        video.animate([{opacity: 1}, {opacity: 0}], {duration: 95, fill: 'forwards'});
+        video.parentElement.animate([{opacity: 1}, {opacity: 0}], {delay: 40, duration: 345, fill: 'forwards'});
+        cover.animate([{opacity: 0}, {opacity: 1, offset: .15}, {opacity: 1, offset: .85}, {opacity: 0}], duration);
+        cover.animate([
+          {transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + width / box.width + ')'},
+          {transform: 'translate(0,0) scale(1)'}
+        ], {duration, easing: 'cubic-bezier(.37,0,.27,1)'}).onfinish = finish;
+      }
+
+      intro.addEventListener('click', finish, options);
+      intro.addEventListener('cancel', finish, options);
+      intro.addEventListener('close', finish, options);
+      for (const type of ['pagehide', 'hashchange', 'scroll', 'wheel']) {
+        window.addEventListener(type, finish, {signal: events.signal, passive: true});
+      }
+      document.addEventListener('visibilitychange', finish, options);
+      portrait.addEventListener('change', finish, options);
+      motion.addEventListener('change', finish, options);
+      video.addEventListener('error', finish, options);
+      video.addEventListener('ended', reveal, options);
+      video.addEventListener('playing', () => {
+        clearTimeout(deadline);
+        deadline = setTimeout(finish, 4400);
+        // Keep the full monogram on tall displays, then fill the screen during the zoom.
+        const ratio = Math.min(1.24, intro.clientHeight * 9 / (16 * intro.clientWidth));
+        if (mobile && ratio > 1 && video.animate) {
+          video.animate([{transform: 'scale(1)'}, {transform: 'scale(' + ratio + ')'}],
+            {delay: 395, duration: 460, easing: 'ease-in-out', fill: 'forwards'});
+        }
+      }, {once: true, signal: events.signal});
+      video.addEventListener('waiting', () => {
+        if (video.currentTime > 0) stall = setTimeout(finish, 480);
+      }, options);
+      video.addEventListener('playing', () => clearTimeout(stall), options);
+      try {
+        intro.showModal();
+        video.muted = true;
+        video.poster = base + '.webp';
+        video.src = base + '.mp4';
+        video.play().catch(finish);
+      } catch { finish(); }
+    })();
+  </script>
   <a class="skip-link" href="#main-content">Skip to content</a>
 
   <header class="dr-header">

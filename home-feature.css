@@ -1,3 +1,61 @@
+#dr-intro {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: pinch-zoom;
+  background: transparent;
+  cursor: pointer;
+}
+#dr-intro:not([open]) { display: none; }
+#dr-intro::backdrop { background: transparent; }
+#dr-intro .intro-screen {
+  position: absolute;
+  inset: 0;
+  background: #070608;
+  overflow: hidden;
+}
+#dr-intro video {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 100%;
+  height: 100%;
+  max-width: 210vh;
+  max-height: 80vw;
+  object-fit: cover;
+  pointer-events: none;
+}
+@media (orientation: portrait) {
+  #dr-intro video { max-height: calc(100vw * 16 / 9); max-width: 82vh; }
+}
+#dr-intro img { position: absolute; max-width: none; pointer-events: none; }
+#dr-intro button {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top) + 8px);
+  right: max(18px, env(safe-area-inset-right) + 10px);
+  min-height: 44px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text);
+  background: #09090bd9;
+  border: 1px solid #e4cba761;
+  border-radius: 3px;
+  font: 700 13px/1.3 Manrope, sans-serif;
+  cursor: pointer;
+}
+#dr-intro button .dr-icon { color: var(--gold-light); }
+#dr-intro button:hover { border-color: var(--gold-light); }
+
 .feature-hero,
 .feature-section {
   width: min(100%, 1600px);

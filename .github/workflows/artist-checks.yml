@@ -20,10 +20,14 @@ jobs:
       - name: Prepare the previous website revision
         run: |
           mkdir "$RUNNER_TEMP/previous"
-          git archive a7389df777fbe8e89fdfb464c8d5e3f4a398a1b0 | tar -x -C "$RUNNER_TEMP/previous"
+          git archive 31e1d9677bf3d4134090b835e2e6a62f727e5b5f | tar -x -C "$RUNNER_TEMP/previous"
       - name: Install test runner
         run: |
           python3 -m pip install --quiet playwright==1.55.0
           if [ "${{ matrix.engine }}" = webkit ]; then python3 -m playwright install --with-deps webkit; fi
+          npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.55.0
+      - name: Verify the intro and navigation with real media
+        run: node tests/intro-smoke.cjs "${{ matrix.engine }}"
       - name: Compare real layouts and test local-only interactions
+        if: always()
         run: python3 -u tests/artist-browser.py "${{ matrix.engine }}" "$RUNNER_TEMP/previous"
