@@ -24,7 +24,7 @@ if (menu && nav) {
     if (target) target.focus({ preventScroll: true });
   });
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeNavigation(true);
+    if (event.key === 'Escape' && !event.isComposing) closeNavigation(true);
   });
   document.addEventListener('pointerdown', (event) => {
     if (!header.contains(event.target)) closeNavigation();
@@ -34,7 +34,16 @@ if (menu && nav) {
   });
   window.addEventListener('hashchange', () => closeNavigation());
   window.addEventListener('pagehide', () => closeNavigation());
-  narrow.addEventListener?.('change', () => closeNavigation());
+  narrow.addEventListener?.('change', event => {
+    const active = document.activeElement;
+    closeNavigation();
+    if (event.matches && nav.contains(active)) {
+      menu.focus({preventScroll: true});
+    } else if (!event.matches && active === menu) {
+      const destination = nav.querySelector('a[aria-current]:not(.dr-contact)') || nav.querySelector('a');
+      destination?.focus({preventScroll: true});
+    }
+  });
 
   menu.hidden = false;
   document.documentElement.classList.add('dr-nav-ready');

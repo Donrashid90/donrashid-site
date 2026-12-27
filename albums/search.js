@@ -15,7 +15,9 @@ export const featured = [
   ['Westcoast Part 2', '/tracks/westcoast/#westcoast-part-2', '10io40izET8', 'Single'],
   ['Mirage Code', '/videos/#mirage-code', 'Psb3X9nQiO4', 'Video'],
   ['Westbound', '/videos/westbound/', '2sA8HdaUaro', 'Video'],
-  ['Chrome After Dark', '/videos/chrome-after-dark/', '8FZW1jduibA', 'Video']
+  ['Chrome After Dark', '/videos/chrome-after-dark/', '8FZW1jduibA', 'Video'],
+  ['Compton', '/videos/#compton-short', 'L_OuoeCuBG0', 'YouTube Short'],
+  ['Tyson Instinct', '/videos/#tyson-instinct', 'ynhGjeKh-BM', 'YouTube Short']
 ];
 
 export function releaseLabel(title, album) {
@@ -23,11 +25,30 @@ export function releaseLabel(title, album) {
 }
 
 export function findTracks(index, query, extras = []) {
-  return matchesFor(index, searchWords(query), extras, false);
+  return search(index, query, extras, false);
 }
 
 export function searchCatalog(index, query) {
-  return matchesFor(index, searchWords(query), featured, true);
+  return search(index, query, featured, true);
+}
+
+const descriptors = new Set([
+  'album', 'ep', 'single', 'official', 'music', 'video', 'visual', 'audio',
+  'youtube', 'short', 'shorts', 'spotify'
+]);
+
+function search(index, query, extras, includeReleases) {
+  const words = searchWords(query);
+  const hits = matchesFor(index, words, extras, includeReleases);
+  // Preserve real titles and their order before simplifying pasted video titles.
+  if (hits.length || !words.length) return hits;
+  const title = query.replace(/\b(?:by\s+)?don[\s.-]*rashid(?:official)?\b/gi, ' ');
+  let fallback = searchWords(title).filter(word => !descriptors.has(word));
+  if (/^westcoast(?:pt|part)?(?:ii|2)$/.test(fallback.join(''))) {
+    fallback = ['westcoast', 'part', '2'];
+  }
+  if (fallback.join(' ') === words.join(' ')) return hits;
+  return matchesFor(index, fallback, extras, includeReleases);
 }
 
 function matchesFor(index, words, extras, includeReleases) {
@@ -53,7 +74,7 @@ function matchesFor(index, words, extras, includeReleases) {
     const titleKey = key(title);
     if (!words.every(word => titleKey.includes(word))) continue;
     matches.push({title, href, art: '/assets/editorial/' + cover + '.webp',
-      album: type === 'Single' ? 'Single' : 'Official video',
+      album: type === 'Video' ? 'Official video' : type,
       action: type === 'Single' ? 'Listen' : 'Watch',
       rank: titleKey === phrase ? 0 : titleKey.startsWith(phrase) ? 1 : 2});
   }
@@ -70,6 +91,7 @@ function enableSearch() {
   const results = document.getElementById('track-results');
   const row = document.getElementById('track-row');
   const albums = document.querySelector('.album-grid');
+  const cover = document.querySelector('.album-feature-cover');
   const total = index.reduce((sum, entry) => sum + entry.tracks.length, 0);
 
   let previousQuery;
@@ -85,7 +107,9 @@ function enableSearch() {
       const item = row.content.cloneNode(true);
       item.querySelector('a').href = href || 'https://open.spotify.com/track/' + id;
       if (href) item.querySelector('.album-track-service').textContent = action + ' →';
-      item.querySelector('img').src = art;
+      // Reuse the hero's chosen image rather than downloading a second format.
+      item.querySelector('img').src = cover?.currentSrc && cover.getAttribute('src') === art
+        ? cover.currentSrc : art;
       item.querySelector('.album-track-name').textContent = title;
       item.querySelector('.track-album').textContent = releaseLabel(title, album);
       return item;
@@ -149,6 +173,14 @@ function enableSearch() {
   window.addEventListener('hashchange', restoreSearch);
   restoreSearch();
   form.hidden = count.hidden = false;
+  // Only a deliberate tap or keyboard activation should bring up a mobile keyboard.
+  document.querySelector('a[href="#find-track"]')?.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (location.hash !== '#find-track') location.hash = 'find-track';
+    else document.getElementById('find-track').scrollIntoView({block: 'start'});
+    input.focus({preventScroll: true});
+  });
 }
 
 if (typeof document !== 'undefined') enableSearch();

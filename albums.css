@@ -22,6 +22,12 @@
   transform: scale(1.12);
   content: '';
 }
+/* Use the same rendition as the visible cover, including the JPEG fallback. */
+@supports (background-image: image-set(url("cover.avif") type("image/avif"))) {
+  .album-feature.has-avif::before {
+    background-image: image-set(var(--album-avif) type("image/avif"), var(--album-art) type("image/jpeg"));
+  }
+}
 .album-feature-inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);

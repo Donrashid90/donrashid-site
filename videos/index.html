@@ -15,7 +15,10 @@
 <meta property="og:description" content="Watch Don Rashid’s official videos for Westcoast, Lowrider, Mirage Code, Westbound and Chrome After Dark. Browse Shorts and find the music behind them.">
 <meta property="og:url" content="https://donrashid.com/videos/">
 <meta property="og:image" content="https://donrashid.com/assets/hero.jpg">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1536">
+<meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Don Rashid Music Videos | West Coast Rap &amp; G-Funk">
 <meta name="twitter:description" content="Watch Don Rashid’s official videos for Westcoast, Lowrider, Mirage Code, Westbound and Chrome After Dark. Browse Shorts and find the music behind them.">
 <meta name="twitter:image" content="https://donrashid.com/assets/hero.jpg">
@@ -100,7 +103,7 @@
   document.documentElement.classList.add('dr-nav-pending');
   document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('dr-nav-pending'), {once:true});
 </script>
-<script defer src="/artist.js?v=4"></script>
+<script defer src="/artist.js?v=5"></script>
 <link rel="stylesheet" href="/artist.css?v=5">
 </head>
 <body id="top" class="dr-site dr-inner">
@@ -117,8 +120,8 @@
   <h1 id="page-title">Watch the<br> West Coast.</h1>
   <p class="lead">Ride through sunset in Westbound or follow the city lights in Chrome After Dark. Watch Don Rashid’s <a href="#official-videos">music videos</a> and <a href="#shorts">Shorts</a>.</p>
   <div class="dr-video-hero-actions">
-    <a class="dr-button dr-button-primary" href="https://www.youtube.com/@donrashidofficial?sub_confirmation=1" target="_blank" rel="noopener noreferrer" aria-label="Subscribe to Don Rashid on YouTube">Subscribe on YouTube <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="currentColor"><path d="m6 3.5 8.5 5.5L6 14.5z"/></svg></a>
-    <a class="dr-video-channel-link" href="https://www.youtube.com/@donrashidofficial" target="_blank" rel="noopener noreferrer">Visit the channel <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13 13 5M6 5h7v7"/></svg></a>
+    <a class="dr-button dr-button-primary" href="https://www.youtube.com/@donrashidofficial?sub_confirmation=1" target="_blank" rel="noopener noreferrer" aria-describedby="youtube-target">Subscribe on YouTube <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="currentColor"><path d="m6 3.5 8.5 5.5L6 14.5z"/></svg></a>
+    <a class="dr-video-channel-link" href="https://www.youtube.com/@donrashidofficial" target="_blank" rel="noopener noreferrer" aria-describedby="youtube-target">Visit the channel <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13 13 5M6 5h7v7"/></svg></a>
   </div>
 </div>
 <a class="hero-media-link" href="/tracks/westcoast/#watch" aria-label="Go to the WESTCOAST video">
@@ -129,13 +132,14 @@
   <span class="dr-play" aria-hidden="true"><svg class="dr-icon" viewBox="0 0 18 18" fill="currentColor"><path d="M6 3.5 14.5 9 6 14.5z"/></svg></span>
 </a>
 </section>
+<span id="youtube-target" hidden>Opens YouTube in a new tab.</span>
 <div class="content-shell">
 <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Don Rashid</a><span aria-hidden="true"> / </span>Official videos</nav>
-<h2 class="section-heading" id="official-videos">Official music videos</h2>
+<h2 class="section-heading" id="official-videos" tabindex="-1">Official music videos</h2>
 <p class="intro-text">Start with the heavy bounce of <a href="/tracks/westcoast/">Westcoast</a> or the slower groove of <a href="/tracks/lowrider/">Lowrider</a>. For listening notes on four videos, open the <a href="/west-coast-g-funk/">West Coast G-Funk guide</a>.</p>
 <div class="video-grid" role="group" aria-labelledby="official-videos">
 <article class="video-card">
-  <a class="video-link" href="https://www.youtube.com/watch?v=10io40izET8" target="_blank" rel="noopener noreferrer" aria-label="Watch WESTCOAST — G-Funk Lowrider Anthem on YouTube">
+  <a class="video-link" href="https://www.youtube.com/watch?v=10io40izET8" target="_blank" rel="noopener noreferrer" aria-describedby="youtube-target">
     <span class="video-cover"><img src="/assets/editorial/10io40izET8.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="dr-play"><svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 14.5 9 6 14.5z" fill="currentColor" stroke="none"/></svg></span></span>
     <div class="video-copy"><p class="label">Music video</p><h3>WESTCOAST — G-Funk Lowrider Anthem</h3></div>
   </a>
@@ -143,55 +147,55 @@
   <a class="secondary-link" href="/tracks/westcoast/">Explore the Westcoast singles<svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12m-5-5 5 5-5 5"/></svg></a></div>
 </article>
 <article class="video-card">
-  <a class="video-link" href="https://www.youtube.com/watch?v=lYDPsgbOppM" target="_blank" rel="noopener noreferrer" aria-label="Watch Lowrider — Official Visual on YouTube">
+  <a class="video-link" href="https://www.youtube.com/watch?v=lYDPsgbOppM" target="_blank" rel="noopener noreferrer" aria-describedby="youtube-target">
     <span class="video-cover"><img src="/assets/editorial/lYDPsgbOppM.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="dr-play"><svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 14.5 9 6 14.5z" fill="currentColor" stroke="none"/></svg></span></span>
     <div class="video-copy"><p class="label">Music video</p><h3>Lowrider — Official Visual</h3></div>
   </a>
   <div class="video-copy"><p>Warm analog textures, deep bass and an unhurried night-drive groove. An introduction to Don Rashid's lowrider sound.</p>
   <a class="secondary-link" href="/tracks/lowrider/">About the Lowrider track<svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12m-5-5 5 5-5 5"/></svg></a></div>
 </article>
-<article class="video-card" id="mirage-code">
-  <a class="video-link" href="https://www.youtube.com/watch?v=Psb3X9nQiO4" target="_blank" rel="noopener noreferrer" aria-label="Watch MIRAGE CODE — Dark G-Funk on YouTube">
+<article class="video-card" id="mirage-code" tabindex="-1" aria-labelledby="mirage-code-link">
+  <a class="video-link" href="https://www.youtube.com/watch?v=Psb3X9nQiO4" id="mirage-code-link" target="_blank" rel="noopener noreferrer" aria-describedby="youtube-target">
     <span class="video-cover"><img src="/assets/editorial/Psb3X9nQiO4.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="dr-play"><svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 14.5 9 6 14.5z" fill="currentColor" stroke="none"/></svg></span></span>
     <div class="video-copy"><p class="label">Music video</p><h3>MIRAGE CODE — Dark G-Funk</h3></div>
   </a>
   <div class="video-copy"><p>Neon streets and a heavy bassline give Mirage Code its darker edge.</p></div>
 </article>
 <article class="video-card">
-  <a class="video-link" href="/videos/westbound/" aria-label="Watch WESTBOUND">
+  <a class="video-link" href="/videos/westbound/">
     <span class="video-cover"><img src="/assets/editorial/2sA8HdaUaro.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="dr-play"><svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 14.5 9 6 14.5z" fill="currentColor" stroke="none"/></svg></span></span>
     <div class="video-copy"><p class="label">Music video</p><h3>WESTBOUND</h3></div>
   </a>
   <div class="video-copy"><p>Old-school drums drive this West Coast G-Funk track for an open-road sunset cruise.</p></div>
 </article>
 <article class="video-card">
-  <a class="video-link" href="/videos/chrome-after-dark/" aria-label="Watch CHROME AFTER DARK">
+  <a class="video-link" href="/videos/chrome-after-dark/">
     <span class="video-cover"><img src="/assets/editorial/8FZW1jduibA.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="dr-play"><svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 14.5 9 6 14.5z" fill="currentColor" stroke="none"/></svg></span></span>
     <div class="video-copy"><p class="label">Music video</p><h3>CHROME AFTER DARK</h3></div>
   </a>
   <div class="video-copy"><p>A bass-heavy West Coast G-Funk video built around chrome reflections and midnight lowrider cruising.</p></div>
 </article>
 </div>
-<h2 class="section-heading" id="shorts">YouTube Shorts</h2>
+<h2 class="section-heading" id="shorts" tabindex="-1">YouTube Shorts</h2>
 <p class="intro-text">Dance and shadowboxing clips set to tracks by Don Rashid. Find more in the <a href="/music/">music catalog</a>.</p>
 <div class="video-grid" role="group" aria-labelledby="shorts">
 <article class="video-card">
-  <a class="video-link" href="https://www.youtube.com/watch?v=XVEKHvm8iEw" target="_blank" rel="noopener noreferrer" aria-label="Watch This Baby’s C-Walk Is INSANE — WEST COAST on YouTube">
+  <a class="video-link" href="https://www.youtube.com/watch?v=XVEKHvm8iEw" target="_blank" rel="noopener noreferrer" aria-describedby="youtube-target">
     <span class="video-cover"><img src="/assets/editorial/XVEKHvm8iEw.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="dr-play"><svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 14.5 9 6 14.5z" fill="currentColor" stroke="none"/></svg></span></span>
     <div class="video-copy"><p class="label">YouTube Short</p><h3>This Baby’s C-Walk Is INSANE — WEST COAST</h3></div>
   </a>
   <div class="video-copy"><p>A short dance moment set to Don Rashid's West Coast music.</p>
   <a class="secondary-link" href="/tracks/westcoast/">Listen to Westcoast<svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12m-5-5 5 5-5 5"/></svg></a></div>
 </article>
-<article class="video-card">
-  <a class="video-link" href="https://www.youtube.com/watch?v=L_OuoeCuBG0" target="_blank" rel="noopener noreferrer" aria-label="Watch Little Bro Hit the C-Walk to COMPTON on YouTube">
+<article class="video-card" id="compton-short" tabindex="-1" aria-labelledby="compton-short-link">
+  <a class="video-link" href="https://www.youtube.com/watch?v=L_OuoeCuBG0" id="compton-short-link" target="_blank" rel="noopener noreferrer" aria-describedby="youtube-target">
     <span class="video-cover"><img src="/assets/editorial/L_OuoeCuBG0.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="dr-play"><svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 14.5 9 6 14.5z" fill="currentColor" stroke="none"/></svg></span></span>
     <div class="video-copy"><p class="label">YouTube Short</p><h3>Little Bro Hit the C-Walk to COMPTON</h3></div>
   </a>
   <div class="video-copy"><p>A playful West Coast dance clip introducing the Don Rashid track Compton.</p></div>
 </article>
-<article class="video-card">
-  <a class="video-link" href="https://www.youtube.com/watch?v=ynhGjeKh-BM" target="_blank" rel="noopener noreferrer" aria-label="Watch LITTLE MIKE TYSON?! — TYSON INSTINCT on YouTube">
+<article class="video-card" id="tyson-instinct" tabindex="-1" aria-labelledby="tyson-instinct-link">
+  <a class="video-link" href="https://www.youtube.com/watch?v=ynhGjeKh-BM" id="tyson-instinct-link" target="_blank" rel="noopener noreferrer" aria-describedby="youtube-target">
     <span class="video-cover"><img src="/assets/editorial/ynhGjeKh-BM.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="dr-play"><svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 14.5 9 6 14.5z" fill="currentColor" stroke="none"/></svg></span></span>
     <div class="video-copy"><p class="label">YouTube Short</p><h3>LITTLE MIKE TYSON?! — TYSON INSTINCT</h3></div>
   </a>
