@@ -30,6 +30,7 @@ const server = http.createServer((req, res) => {
     const stat = fs.statSync(file);
     if (!stat.isFile()) return fail(404);
     const size = stat.size;
+    if (name.endsWith('.mp4')) console.log('MEDIA',name,req.headers.range || 'full');
     let start = 0, end = size - 1;
     res.setHeader('Content-Type', mime[path.extname(file)] || 'application/octet-stream');
     res.setHeader('Accept-Ranges', 'bytes');
@@ -80,15 +81,12 @@ async function test(browser, base, mode, mobile = false) {
   page.setDefaultTimeout(6000);
   const errors = [], requests = [];
   page.on('pageerror', e => errors.push(e.message));
-  await page.route('**/*', route => {
-    const request = route.request();
-    if (!request.url().startsWith(base + '/')) return route.abort();
+  page.on('request',request=>{
     if (request.resourceType() === 'media' || /\.(mp4|webm)(\?|$)/i.test(request.url())) {
       requests.push(request.url().slice(base.length));
-      if (mode === 'unavailable') return route.fulfill({status: 404, body: ''});
     }
-    return route.continue();
   });
+  if (mode === 'unavailable') await page.route('**/*.mp4',route=>route.fulfill({status:404,body:''}));
   await page.addInitScript(() => {
     const state = window.introProbe = {opened: false, playing: false, progress: 0, ended: false, history:[]};
     const record = type => state.history.push(type+' '+Math.round(performance.now())+'ms');
@@ -110,6 +108,7 @@ async function test(browser, base, mode, mobile = false) {
       document.addEventListener(event, e => {
         const v = e.target;
         if (!v.matches?.('#dr-intro video')) return;
+        state.videoState = [v.networkState,v.readyState,v.buffered.length?v.buffered.end(0):-1,v.webkitDecodedFrameCount,v.getVideoPlaybackQuality?.().totalVideoFrames];
         if (event === 'playing') {
           Object.assign(state, {playing: true, muted: v.muted, inline: v.playsInline,
             src: v.currentSrc, width: v.videoWidth, height: v.videoHeight});
@@ -204,6 +203,33 @@ async function test(browser, base, mode, mobile = false) {
   } finally { await page.close(); }
 }
 
+async function diagnose(browser,base) {
+  const p=await browser.newPage();
+  await p.goto(base+'/#music');
+  for (const file of ['landscape.mp4','portrait.mp4']) {
+    for(const blob of [false,true]){
+      const info=await p.evaluate(async({file,blob})=>{
+        const url='/assets/intro/'+file;
+        const src=blob?URL.createObjectURL(await (await fetch(url)).blob()):url;
+        const v=document.createElement('video');
+        v.style='position:fixed;inset:0;width:100%;height:100%;z-index:100';
+        v.playsInline=true;v.muted=true;
+        document.body.append(v);
+        v.src=src;
+        const hist=[];
+        for(const name of ['playing','waiting','error','ended','stalled'])v.addEventListener(name,()=>hist.push([name,v.currentTime,v.readyState,v.buffered.length?v.buffered.end(0):-1]));
+        v.play().catch(err=>hist.push(err.message));
+        await new Promise(r=>setTimeout(r,3850));
+        hist.push(['final',v.currentTime,v.readyState,v.buffered.length?v.buffered.end(0):-1,v.getVideoPlaybackQuality?.().totalVideoFrames]);
+        v.pause();v.remove();
+        return JSON.stringify(hist);
+      },{file,blob});
+      console.log('DIAGNOSTIC',file,blob?'blob':'direct',info);
+    }
+  }
+  await p.close();
+}
+
 async function main() {
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
@@ -235,6 +261,7 @@ async function main() {
         console.error('FAIL', label, e.message);
       }
     }
+    if(process.exitCode===1) await diagnose(browser,base);
   } finally {
     await browser?.close();
     server.close();
