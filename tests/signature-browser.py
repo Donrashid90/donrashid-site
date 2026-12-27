@@ -29,7 +29,7 @@ with sync_playwright() as pw:
               header:coords(sec.querySelector('.dr-collection-intro')), look:coords(sec.querySelector('.dr-lookbook')), grid:coords(sec.querySelector('.dr-pieces'))}
         }""")
         a,b,c,d=data['positions']
-        assert data['cols']==4 and data['links'] in [2,4] and not data['overflow'] and not data['cuts'],data
+        assert data['cols']==4 and data['links']==4 and all(i==1536 for i in data['imgs']) and not data['overflow'] and not data['cuts'],data
         assert a[1]==b[1] and c[1]==d[1] and a[0]==c[0] and b[0]==d[0] and a[3]<c[1] and a[2]<b[0],data
         if w>=860: assert data['look'][2]<data['grid'][0] and data['header'][3]<data['look'][1],data
         else: assert data['look'][3]<data['grid'][1],data

@@ -64,7 +64,7 @@ test("video links retain a direct fallback and no embedded player loads on the h
 test("all four official collections lead to distinct products and the kids size guide remains available", () => {
   const items = Array.from(home.matchAll(/href="https:\/\/shop.donrashid.com\/products\/([^"]+)"/g), m => m[1]);
   assert.equal(items.length, new Set(items).size);
-  for (const [group, number] of Object.entries({signature: 2, pink: 3, kids: 4, essentials: 3})) {
+  for (const [group, number] of Object.entries({signature: 4, pink: 3, kids: 4, essentials: 3})) {
     assert.ok(home.includes('id="' + group + '"'));
     assert.equal(items.filter(item => item.startsWith("dr-" + group + "-")).length, number);
   }
@@ -72,19 +72,19 @@ test("all four official collections lead to distinct products and the kids size 
   assert.equal((home.match(/name="kids-color"/g) || []).length, 3);
 });
 
-test("Signature keeps its two shop links and labels the tee and cap previews", () => {
+test("Signature links all four black and gold pieces to their own shop pages", () => {
   const list = home.match(/<ul [^>]*aria-label="DR Signature products">([\s\S]*?)<\/ul>/)[1];
   const pieces = [...list.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map(m => m[1]);
   assert.equal(pieces.length, 4);
   assert.match(pieces[0], /href="https:\/\/shop\.donrashid\.com\/products\/dr-signature-black-hoodie"/);
   assert.match(pieces[1], /href="https:\/\/shop\.donrashid\.com\/products\/dr-signature-black-joggers"/);
   for (const [index, name] of ["Tee", "Cap"].entries()) {
-    const preview = pieces[index + 2];
-    assert.ok(preview.includes('>Black ' + name + '<'));
-    assert.match(preview, /src="https:\/\/cdn\.fourthwall\.com\/customizations\/[^"]+\.webp"/);
-    assert.ok(preview.includes(index ? 'embroidered on the front' : 'printed over the heart'));
-    assert.match(preview, /<small>Coming soon<\/small>/);
-    assert.doesNotMatch(preview, /<(?:a|button|svg)\b|tabindex=|role="(?:button|link)"/);
+    const piece = pieces[index + 2];
+    assert.ok(piece.includes('>Black ' + name + '<'));
+    assert.ok(piece.includes('href="https://shop.donrashid.com/products/dr-signature-black-' + name.toLowerCase() + '"'));
+    assert.ok(piece.includes('src="https://cdn.fourthwall.com/customizations/'));
+    assert.ok(piece.includes(index ? 'embroidered on the front' : 'printed over the heart'));
+    assert.doesNotMatch(piece, /Coming soon/i);
   }
 });
 
@@ -170,7 +170,7 @@ test("press downloads and copy buttons use the displayed sources", () => {
 
 test("product links include fit or size information and preview guidance comes first", () => {
   const pieces = [...home.matchAll(/<a href="https:\/\/shop.donrashid.com\/products\/[^"]+" aria-labelledby="([^"]+)" aria-describedby="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
-  assert.equal(pieces.length, 12);
+  assert.equal(pieces.length, 14);
   for (const [, caption, collection, body] of pieces) {
     assert.ok(body.includes('<span class="dr-caption" id="' + caption + '">'));
     assert.ok(home.includes('<h2 id="' + collection + '">'));

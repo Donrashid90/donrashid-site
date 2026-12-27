@@ -121,8 +121,7 @@
   list-style: none;
 }
 .dr-pieces-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.dr-pieces a,
-.dr-pieces .dr-preview {
+.dr-pieces a {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: start;
@@ -170,8 +169,6 @@
   aspect-ratio: 1;
 }
 .dr-pieces a:is(:hover, :focus-visible) strong { color: var(--accent); }
-.dr-preview .dr-caption { grid-column: 1/-1; }
-.dr-preview small { color: var(--accent); }
 .dr-signature .dr-pieces { row-gap: clamp(20px, 2vw, 30px); }
 
 /* The heading and full lookbook sit beside the two rows of Signature pieces. */
@@ -220,7 +217,7 @@
   .dr-collection.dr-essentials h2 { font-size: clamp(2rem, 11.6vw, 3.875rem); }
   .dr-collection.dr-essentials h2 span { display: block; }
   .dr-lookbook figcaption { margin-block: 8px 2px; font-size: .75rem; }
-  .dr-pieces a, .dr-pieces .dr-preview { row-gap: 11px; }
+  .dr-pieces a { row-gap: 11px; }
   .dr-pieces-3 { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .dr-pieces-3 a {
     grid-template-columns: clamp(88px, 25vw, 124px) minmax(0, 1fr) auto;
