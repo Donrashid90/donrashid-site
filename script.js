@@ -58,11 +58,54 @@ if (menuButton && siteNav) {
 if (document.body.classList.contains('dr-home')) {
   // Links remain usable without scripts, modal support or an embedded player.
   const player = document.querySelector('.feature-player');
-  if (player && typeof player.showModal === 'function') {
+  if (player?.querySelector('.player-next') && typeof player.showModal === 'function') {
     const frame = player.querySelector('.feature-player-frame');
     const title = player.querySelector('h2');
     const fallback = player.querySelector('[data-player-link]');
-    let source;
+    const spotify = player.querySelector('[data-player-spotify]');
+    const next = player.querySelector('.player-next');
+    const nextTitle = player.querySelector('[data-next-title]');
+    // Only cycle through music videos already embedded on the artist's site.
+    // Opening the trailer offers Lowrider next, but never interrupts a music run.
+    const clips = [
+      {id: 'lYDPsgbOppM', name: 'LOWRIDER', track: '0TvdJK7FJKqg66jjkFLezF'},
+      {id: '10io40izET8', name: 'WESTCOAST', track: '1dMnmtUsz13CzO2mCaKzcp'},
+      {id: '2sA8HdaUaro', name: 'WESTBOUND'},
+      {id: '8FZW1jduibA', name: 'CHROME AFTER DARK'}
+    ];
+    let source, upcoming;
+
+    function play(id, name) {
+      const index = clips.findIndex(clip => clip.id === id);
+      const track = clips[index]?.track;
+      upcoming = clips[(index + 1) % clips.length];
+      title.textContent = name;
+      fallback.href = 'https://www.youtube.com/watch?v=' + id;
+      fallback.setAttribute('aria-label', 'Watch on YouTube, ' + name + ' (opens in a new tab)');
+      spotify.hidden = !track;
+      if (track) {
+        spotify.href = 'https://open.spotify.com/track/' + track;
+        spotify.setAttribute('aria-label', 'Listen to ' + name + ' on Spotify in a new tab');
+      } else {
+        spotify.removeAttribute('href');
+        spotify.removeAttribute('aria-label');
+      }
+      nextTitle.textContent = ' · ' + upcoming.name;
+      next.setAttribute('aria-label', 'Next · ' + upcoming.name);
+
+      const video = document.createElement('iframe');
+      video.title = name + ' — Don Rashid';
+      video.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      video.allowFullscreen = true;
+      video.referrerPolicy = 'strict-origin-when-cross-origin';
+      video.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1';
+      if (!player.open) player.showModal();
+      frame.replaceChildren(video);
+    }
+
+    next.addEventListener('click', () => {
+      if (player.open && upcoming) play(upcoming.id, upcoming.name);
+    });
 
     for (const link of document.querySelectorAll('a[data-video]')) {
       link.setAttribute('aria-haspopup', 'dialog');
@@ -73,17 +116,8 @@ if (document.body.classList.contains('dr-home')) {
         if (!/^[\w-]{11}$/.test(id || '')) return;
 
         source = link;
-        fallback.href = source.href;
-        title.textContent = source.dataset.video;
-        const video = document.createElement('iframe');
-        video.title = title.textContent + ' — Don Rashid';
-        video.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-        video.allowFullscreen = true;
-        video.referrerPolicy = 'strict-origin-when-cross-origin';
-        video.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1';
-        player.showModal();
+        play(id, source.dataset.video);
         event.preventDefault();
-        frame.replaceChildren(video);
       });
     }
 
@@ -99,6 +133,7 @@ if (document.body.classList.contains('dr-home')) {
       frame.replaceChildren();
       source?.focus({ preventScroll: true });
       source = null;
+      upcoming = null;
     });
     window.addEventListener('pagehide', () => {
       if (player.open) player.close();

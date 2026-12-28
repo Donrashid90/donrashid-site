@@ -11,13 +11,14 @@ function searchWords(query) {
 // Featured releases are linked outside the album and EP tracklists.
 export const featured = [
   ['Lowrider', '/tracks/lowrider/#watch', 'lYDPsgbOppM', 'Video'],
-  ['Westcoast', '/tracks/westcoast/#westcoast', '10io40izET8', 'Single'],
+  ['Westcoast', '/tracks/westcoast/#westcoast', '10io40izET8', 'Single', 'WESTCOAST — G-Funk Lowrider Anthem'],
   ['Westcoast Part 2', '/tracks/westcoast/#westcoast-part-2', '10io40izET8', 'Single'],
-  ['Mirage Code', '/videos/#mirage-code', 'Psb3X9nQiO4', 'Video'],
+  ['Mirage Code', '/videos/#mirage-code', 'Psb3X9nQiO4', 'Video', 'MIRAGE CODE — Dark G-Funk'],
   ['Westbound', '/videos/westbound/', '2sA8HdaUaro', 'Video'],
   ['Chrome After Dark', '/videos/chrome-after-dark/', '8FZW1jduibA', 'Video'],
-  ['Compton', '/videos/#compton-short', 'L_OuoeCuBG0', 'YouTube Short'],
-  ['Tyson Instinct', '/videos/#tyson-instinct', 'ynhGjeKh-BM', 'YouTube Short']
+  ['Compton', '/videos/#compton-short', 'L_OuoeCuBG0', 'YouTube Short', 'Little Bro Hit the C-Walk to COMPTON'],
+  ['Tyson Instinct', '/videos/#tyson-instinct', 'ynhGjeKh-BM', 'YouTube Short', 'LITTLE MIKE TYSON?! — TYSON INSTINCT'],
+  ['This Baby’s C-Walk Is INSANE', '/videos/#westcoast-short', 'XVEKHvm8iEw', 'YouTube Short', 'This Baby’s C-Walk Is INSANE — WEST COAST']
 ];
 
 export function releaseLabel(title, album) {
@@ -44,11 +45,19 @@ function search(index, query, extras, includeReleases) {
   if (hits.length || !words.length) return hits;
   const title = query.replace(/\b(?:by\s+)?don[\s.-]*rashid(?:official)?\b/gi, ' ');
   let fallback = searchWords(title).filter(word => !descriptors.has(word));
-  if (/^westcoast(?:pt|part)?(?:ii|2)$/.test(fallback.join(''))) {
+  if (/^westcoast(?:pt|part)?(?:ii|2|two)$/.test(fallback.join(''))) {
     fallback = ['westcoast', 'part', '2'];
   }
-  if (fallback.join(' ') === words.join(' ')) return hits;
-  return matchesFor(index, fallback, extras, includeReleases);
+  if (fallback.join(' ') !== words.join(' ')) {
+    const simplified = matchesFor(index, fallback, extras, includeReleases);
+    if (simplified.length) return simplified;
+  }
+  // A pasted video caption can include a subtitle or the name of a Short.
+  // Only use it when the regular title search came up empty.
+  const caption = fallback.join('');
+  if (!caption) return [];
+  const item = extras.find(([, , , , label]) => label && key(label) === caption);
+  return item ? matchesFor([], [key(item[0])], [item], false) : [];
 }
 
 function matchesFor(index, words, extras, includeReleases) {

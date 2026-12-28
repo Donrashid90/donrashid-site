@@ -100,7 +100,7 @@
   document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('dr-nav-pending'), {once:true});
 </script>
 <script defer src="/artist.js?v=5"></script>
-<script type="module" src="/albums/search.js?v=6"></script>
+<script type="module" src="/albums/search.js?v=7"></script>
 <link rel="stylesheet" href="/artist.css?v=5">
 </head>
 <body id="top" class="dr-site dr-inner">
@@ -130,7 +130,7 @@
         <circle cx="8" cy="8" r="5.5"/><path d="m12 12 5.5 5.5"/>
       </svg>
       <input type="search" aria-label="Search tracks or albums" placeholder="Search tracks or albums"
-             aria-controls="track-results" autocomplete="off" spellcheck="false" enterkeyhint="search">
+             aria-controls="track-results" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
       <button type="button" aria-label="Clear search" hidden>Clear</button>
     </form>
     <p class="track-count" role="status" aria-atomic="true" hidden></p>

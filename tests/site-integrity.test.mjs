@@ -13,7 +13,7 @@ const files = Object.fromEntries(await Promise.all([
 ].map(async (path) => [path, await readFile(new URL(`../${path}`, import.meta.url), "utf8")])));
 
 test("keeps the artist navigation focused and preserves game routes through the project hub", () => {
-  assert.match(files["index.html"], /href="\/#projects">Projects<\/a>/);
+  assert.match(files["index.html"], /href="#projects">Projects<\/a>/);
   assert.match(files["index.html"], /class="project-card" href="\/games\/"/);
   assert.doesNotMatch(files["index.html"], /trade-shortcut/);
   assert.doesNotMatch(files["index.html"], /Game 2 · 3D/);

@@ -69,9 +69,9 @@
   document.documentElement.classList.add('dr-nav-pending');
   document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('dr-nav-pending'), {once:true});
 </script>
-<script defer src="/artist.js?v=5"></script>
+<script defer src="/artist.js?v=6"></script>
 <link rel="stylesheet" href="/artist.css?v=5">
-<link rel="stylesheet" href="/home-feature.css?v=8">
+<link rel="stylesheet" href="/home-feature.css?v=9">
 <link rel="stylesheet" href="/essentials.css?v=6">
 <link rel="stylesheet" href="/assets/pick-your-mood/board.css?v=3">
 </head>
@@ -147,6 +147,19 @@
         ], {duration, easing: 'cubic-bezier(.37,0,.27,1)'}).onfinish = finish;
       }
 
+      // Match the wheel shortcut on touchscreens without intercepting pinch zoom.
+      let startTouch;
+      const touchOptions = { signal: events.signal, passive: true };
+      intro.addEventListener('touchstart', event => {
+        startTouch = event.touches.length === 1 ? event.touches[0] : null;
+      }, touchOptions);
+      intro.addEventListener('touchmove', event => {
+        if (event.touches.length !== 1) startTouch = null;
+        if (!startTouch) return;
+        const current = event.touches[0];
+        const upward = startTouch.clientY - current.clientY;
+        if (upward >= 32 && upward > Math.abs(current.clientX - startTouch.clientX)) finish();
+      }, touchOptions);
       intro.addEventListener('click', finish, options);
       intro.addEventListener('cancel', finish, options);
       intro.addEventListener('close', finish, options);
@@ -192,7 +205,7 @@
   <header class="dr-header">
   <a class="dr-brand" href="#top" aria-label="Don Rashid home, back to top"><img src="/assets/pick-your-mood/dr.webp" srcset="/assets/previews/dr-144.webp 144w, /assets/pick-your-mood/dr.webp 360w" sizes="46px" width="46" height="46" alt=""><span>DON RASHID</span></a>
   <button class="dr-menu" type="button" aria-expanded="false" aria-controls="dr-nav" hidden>Menu<svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h14M2 12h14"/></svg></button>
-  <nav class="dr-nav" id="dr-nav" aria-label="Main navigation"><a href="/music/">Music</a><a href="/west-coast-g-funk/">G-Funk</a><a href="/albums/">Albums</a><a href="/#playlists">Playlists</a><a href="/videos/">Videos</a><a href="/#merch">Merch</a><a href="/about/">About</a><a href="/#projects">Projects</a><a class="dr-contact" href="/#contact">Contact</a><a class="dr-button" href="https://www.youtube.com/@donrashidofficial?sub_confirmation=1" target="_blank" rel="noopener noreferrer" aria-label="Subscribe to Don Rashid on YouTube">YouTube <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="currentColor"><path d="M6.2 3.7 14 9l-7.8 5.3z"/></svg></a></nav>
+  <nav class="dr-nav" id="dr-nav" aria-label="Main navigation"><a href="/music/">Music</a><a href="/west-coast-g-funk/">G-Funk</a><a href="/albums/">Albums</a><a href="#playlists">Playlists</a><a href="/videos/">Videos</a><a href="#merch">Merch</a><a href="/about/">About</a><a href="#projects">Projects</a><a class="dr-contact" href="#contact">Contact</a><a class="dr-button" href="https://www.youtube.com/@donrashidofficial?sub_confirmation=1" target="_blank" rel="noopener noreferrer" aria-label="Subscribe to Don Rashid on YouTube">YouTube <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="currentColor"><path d="M6.2 3.7 14 9l-7.8 5.3z"/></svg></a></nav>
 </header>
 
   <main id="main-content" tabindex="-1">
@@ -232,11 +245,18 @@
 
     <dialog class="feature-player" id="lowrider-player" aria-labelledby="lowrider-player-title">
       <div class="feature-player-bar">
-        <h2 id="lowrider-player-title">LOWRIDER</h2>
+        <h2 id="lowrider-player-title" aria-live="polite" aria-atomic="true">LOWRIDER</h2>
         <form method="dialog"><button type="submit" aria-label="Close video" autofocus><svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="m4 4 10 10M14 4 4 14"/></svg></button></form>
       </div>
       <div class="feature-player-frame"></div>
-      <a class="feature-link" data-player-link href="https://www.youtube.com/watch?v=lYDPsgbOppM" target="_blank" rel="noopener noreferrer">Watch on YouTube <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13 13 5M6 5h7v7"/></svg></a>
+      <div class="player-actions">
+        <a class="feature-link" data-player-link href="https://www.youtube.com/watch?v=lYDPsgbOppM" target="_blank" rel="noopener noreferrer"><span><span class="player-detail">Watch on </span>YouTube</span> <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13 13 5M6 5h7v7"/></svg></a>
+        <a class="feature-link" data-player-spotify hidden target="_blank" rel="noopener noreferrer">Spotify <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13 13 5M6 5h7v7"/></svg></a>
+        <button class="player-next" type="button">
+          <span>Next<span class="player-detail" data-next-title></span></span>
+          <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="currentColor"><path d="M3 3.5v11L12 9zM13 3.5h2v11h-2z"/></svg>
+        </button>
+      </div>
     </dialog>
 
     <section id="music" tabindex="-1" class="feature-section" aria-labelledby="featured-albums">
@@ -824,6 +844,6 @@
     <small>© <span id="year">2026</span> Don Rashid</small>
   </footer>
 
-  <script defer src="/script.js?v=8"></script>
+  <script defer src="/script.js?v=9"></script>
 </body>
 </html>

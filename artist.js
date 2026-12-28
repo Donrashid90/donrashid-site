@@ -55,7 +55,7 @@ if (menu && nav) {
   }
 
   if (document.body.classList.contains('dr-home')) {
-    const links = [...nav.querySelectorAll('a[href^="/#"]')];
+    const links = [...nav.querySelectorAll('a[href^="#"], a[href^="/#"]')];
     const sections = links.map(link => document.getElementById(link.hash.slice(1)));
     let scheduled = false;
     function highlightSection() {
