@@ -10,6 +10,18 @@ const [home, about, press] = await Promise.all(["", "about/", "press/"].map(page
 const artist = entities(home).find(item => item["@type"] === "Person");
 const website = entities(home).find(item => item["@type"] === "WebSite");
 
+test("the hero links to DR Social alongside the four established profiles without scripts", () => {
+  const badges = home.match(/<div class="profile-badges"[^>]*>([\s\S]*?)<\/div>/)[1];
+  const links = [...badges.matchAll(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+  assert.deepEqual(links.map(([,href]) => new URL(href).hostname), [
+    "open.spotify.com", "www.youtube.com", "www.tiktok.com", "www.instagram.com", "social.donrashid.com"
+  ]);
+  const [anchor, url, label] = links.at(-1);
+  assert.equal(url, "https://social.donrashid.com/");
+  assert.match(label, /DR Social[\s\S]*Connect with others/);
+  assert.match(anchor, /target="_blank" rel="noopener noreferrer"/);
+});
+
 test("biography and press identify the same artist in visible text, social previews and structured data", () => {
   const profile = entities(about).find(item => item["@type"] === "ProfilePage");
   const media = entities(press).find(item => item["@type"] === "WebPage");
