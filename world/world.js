@@ -18,7 +18,7 @@ const regions=[
  ['AS','Asia','DR Studio','Open DR Studio','https://drstudio.donrashid.com/',2715,335,2750,395],
  ['SA','South America','DR Games','Open DR Games','https://games.donrashid.com/',1240,854,1201,898],
  ['OC','Oceania','Merch','Shop the collection','https://shop.donrashid.com/',3023,995,3033,987],
- ['AN','Antarctica','DR Phoenix','Explore DR Phoenix','/trade/',1810,1393,1800,1376]
+ ['AN','Antarctica','DR Phoenix','Explore DR Phoenix','https://trade.donrashid.com/',1810,1393,1800,1376]
 ].map(([id,area,name,action,url,x,y,cx,cy])=>({id,area,name,action,url,x,y,cx,cy,box:rects[id],lift:id==='EU'?1:0}));
 const byId=Object.fromEntries(regions.map(r=>[r.id,r]));
 const cities=[['NA',649.3,466.3,'Los Angeles'],['EU',1822.34,351.2,'Bern'],['AF',2136.4,798.7,'Malindi']];
@@ -70,7 +70,7 @@ function select(r,force){
  $('region').textContent=r.area;
  $('go').firstElementChild.textContent=r.action;
  $('go').href=r.url;
- const sameTab=r.url.startsWith('/') || r.id==='SA';
+ const sameTab=r.url.startsWith('/') || r.id==='SA' || r.id==='AN';
  $('go').target=sameTab?'_top':'_blank';
  $('go').setAttribute('aria-label',r.action+(sameTab?'':' (opens in a new tab)'));
  dirty=true;run();
