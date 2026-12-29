@@ -481,7 +481,21 @@ $('skip').onclick=()=>transition(true);
 $('fit').onclick=()=>{stopTour();reset(false)};
 $('plus').onclick=()=>{stopTour();changeZoom(1.33)};
 $('minus').onclick=()=>{stopTour();changeZoom(1/1.33)};
-$('go').addEventListener('click',stopTour);
+$('go').addEventListener('click',e=>{
+ stopTour();
+ // Keep the original external URL for copying, shortcut clicks and repeat visits.
+ if(current.id!=='OC'||e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.button>0)return;
+ const net=navigator.connection;
+ if(reduce.matches||net?.saveData||['slow-2g','2g','3g'].includes(net?.effectiveType))return;
+ try{
+   if(sessionStorage.getItem('dr.merch.film.v1'))return;
+   sessionStorage.setItem('dr.merch.film.v1','1');
+ }catch{}
+ const link=e.currentTarget;
+ // A native target=_blank navigation stays tied to this user gesture, also on iOS.
+ link.href='/merch/';
+ setTimeout(()=>{if(current.id==='OC')link.href=current.url;},0);
+});
 document.addEventListener('keydown',e=>{
  if(menu.open || e.ctrlKey||e.altKey||e.metaKey)return;
  if(mode!=='map'){
