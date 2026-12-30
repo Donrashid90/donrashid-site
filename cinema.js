@@ -46,7 +46,7 @@
     '<input readonly hidden type="url" aria-label="Video link">',
     '<div class="feature-player-frame"></div>',
     '<div class="cinema-actions">',
-      '<a data-player-link target="_blank" rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span></a>',
+      '<a data-player-link target="_blank" rel="noopener noreferrer"><span class="cinema-full">Open on </span>YouTube <span aria-hidden="true">↗</span></a>',
       '<a data-player-spotify target="_blank" rel="noopener noreferrer" hidden>Spotify <span aria-hidden="true">↗</span></a>',
       '<div class="cinema-steps">',
         '<button type="button" class="player-previous"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3.5v11L12 9zM13 3.5h2v11h-2z"/></svg></button>',
@@ -99,7 +99,7 @@
     video.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     video.allowFullscreen = true;
     video.referrerPolicy = 'strict-origin-when-cross-origin';
-    video.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1';
+    video.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0';
     if (!dialog.open) dialog.showModal();
     frame.replaceChildren(video);
     previous.onclick = () => play(before);
@@ -111,6 +111,11 @@
     if (link.getAttribute('aria-describedby') === 'youtube-target') link.removeAttribute('aria-describedby');
     if (link.hasAttribute('aria-label')) link.setAttribute('aria-label', 'Play ' + link.dataset.video + ' by Don Rashid');
   }
+  // Stop the embedded sound when the visitor chooses another service.
+  for (const link of [watch, spotify]) link.addEventListener('click', event => {
+    if (!event.defaultPrevented && !event.button && !event.metaKey && !event.ctrlKey &&
+        !event.altKey && !event.shiftKey) dialog.close();
+  });
   document.addEventListener('click', event => {
     if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     const link = event.target.closest('a[data-video]');

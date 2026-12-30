@@ -90,6 +90,8 @@ function search(index, query, extras, includeReleases) {
   // Only use it when the regular title search came up empty.
   const caption = fallback.join('');
   if (!caption) return [];
+  const alternate = caption === 'wepassedmyhousethreetimes' || caption === 'wepassedmyhousethreetimesneontown';
+  if (alternate && includeReleases) return matchesFor([], ['neontown'], extras, false);
   const item = extras.find(([, , , , label]) => label && key(label) === caption);
   if (item) return matchesFor([], [key(item[0])], [item], false);
   return includeReleases ? suggest(index, extras, caption) : [];

@@ -63,14 +63,14 @@
       if (doc.querySelector('.dr-site') && !doc.defaultView.getComputedStyle(doc.body).fontFamily.includes('Manrope')) issues.add('Base font');
 
       const header = doc.querySelector('.dr-header');
-      if (header && width > 960 && header.offsetHeight > 104) issues.add('Header wraps');
+      if (header && doc.defaultView.innerWidth > 960 && header.offsetHeight > 104) issues.add('Header wraps');
       for (const node of doc.querySelectorAll('h1,h2,h3,button,summary,nav,a,table,header,section,footer,input,article,figcaption')) {
         const box = node.getBoundingClientRect();
         if (!box.width || node.matches('.skip-link,.skip,#places .pin') || !node.clientWidth) continue;
         if (box.left < -1 || box.right > width + 1 || node.scrollWidth > node.clientWidth + 2)
           issues.add(node.tagName + ' ' + (node.id || node.className || node.textContent.trim().slice(0,20)));
       }
-      return width + 'px · ' + (issues.size ? 'Check ' + [...issues].join(', ') : 'OK');
+      return doc.defaultView.innerWidth + '×' + doc.defaultView.innerHeight + ' · ' + (issues.size ? 'Check ' + [...issues].join(', ') : 'OK');
     }
     const nextPaint = () => new Promise(resolve => requestAnimationFrame(resolve));
     async function resize(width, height = 844) {
@@ -90,6 +90,7 @@
       const results = [];
       const controls = [sweep, landscape, page, ...widths];
       controls.forEach(control => control.disabled = true);
+      status.value = 'Checking all widths…';
       try {
         for (const button of widths) results.push(await resize(button.textContent));
         results.push(await resize(812, 375));
@@ -100,6 +101,7 @@
       }
     };
     frame.addEventListener('load', () => {
+      if (sweep.disabled) return;
       status.value = 'Checking…';
       frame.contentDocument?.fonts.ready.then(() => { status.value = check(); });
     });
