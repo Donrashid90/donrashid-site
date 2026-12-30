@@ -1,6 +1,7 @@
 /* Coastlines: Natural Earth. Relief: GEBCO 08 via NASA Earth Observatory.
    The illuminated cities, ocean and raised edges are an artistic treatment. */
 'use strict';
+if(document.documentElement.classList.contains('opening')){
 const embedded = parent!==window && location.hash==='#entry';
 function tellHost(message){if(embedded)parent.postMessage(message,location.origin)}
 let firstPaint=false;
@@ -28,13 +29,20 @@ let mode='loading',ready=false,pending=false,touring=false,tourLast=0,timer=0,se
 let cam={z:1,x:1800,y:754},target={...cam},reveal=0,flare=0,stars=[],hoverTask;
 let mapZoom=0,pan=null,hold=null,overview=false,flight=null;
 const points=new Map();
-function picture(url){
- const img=new Image(); img.src=url+'.webp';return img;
+function picture(url,priority='high'){
+ const img=new Image();img.fetchPriority=priority;img.src=url+'.webp';return img;
 }
-const sea=picture('sea'),loading=[sea.decode()];
+// Keep decorations off the critical path. Never synchronously decode an
+// unfinished image on a frame that is animating the camera.
+const loading=[];
+let sea=null;
+function decoration(url,assign){
+ const img=picture(url,'low');
+ img.decode().then(()=>{assign(img);dirty=true;run()},()=>{});
+}
 const symbol=s=>'<svg aria-hidden="true"><use href="#'+s+'"/></svg>';
 function build(r){
- r.plate=picture(r.id);r.glow=picture(r.id+'-light');
+ r.plate=picture(r.id);
  loading.push(r.plate.decode().then(()=>{
   const [,,width,height]=r.box;
   const tmp=document.createElement('canvas');
@@ -45,7 +53,7 @@ function build(r){
   r.hit=new Uint8Array(tmp.width*tmp.height);
   for(let i=0;i<r.hit.length;i++)r.hit[i]=pixels[4*i+3];
   tmp.width=0;
- }),r.glow.decode());
+ }));
  const insert=(id,markup)=>{
   const b=document.createElement('button');
   b.innerHTML=markup;b.title=r.name+' · '+r.area;
@@ -53,11 +61,18 @@ function build(r){
   $(id).append(b);return b;
  };
  r.pin=insert('places',symbol(r.id)+'<span>'+r.name+'</span>');r.pin.className='pin';r.pin.removeAttribute('title');r.pin.tabIndex=-1;
- r.pin.addEventListener('click',e=>{if(!e.detail)focusOn(r)});
- r.short=insert('shortcuts',symbol(r.id));r.short.onclick=()=>focusOn(r);
- r.item=insert('items',symbol(r.id)+r.name+'<small>'+r.area+'</small>');r.item.onclick=()=>{menu.close();focusOn(r)};
+ function choose(e){
+  if(menu.open)menu.close();
+  focusOn(r);
+  if(!e.detail)$('go').focus({preventScroll:true});
+ }
+ r.pin.addEventListener('click',e=>{if(!e.detail)choose(e)});
+ r.short=insert('shortcuts',symbol(r.id));r.short.onclick=choose;
+ r.item=insert('items',symbol(r.id)+r.name+'<small>'+r.area+'</small>');r.item.onclick=choose;
 }
 regions.forEach(build);
+decoration('sea',image=>{sea=image});
+for(const r of regions)decoration(r.id+'-light',image=>{r.glow=image});
 function select(r,force){
  if(r===current&&!force)return;
  current=r;
@@ -72,7 +87,7 @@ function select(r,force){
  $('go').href=r.url;
  const sameTab=r.url.startsWith('/') || r.id==='SA' || r.id==='AN';
  $('go').target=sameTab?'_top':'_blank';
- $('go').setAttribute('aria-label',r.action+(sameTab?'':' (opens in a new tab)'));
+ $('go').setAttribute('aria-label',r.action+', '+r.area+(sameTab?'':' (opens in a new tab)'));
  dirty=true;run();
 }
 function layout(){
@@ -149,7 +164,7 @@ function glow(g,x,y,rad,strength){
 }
 function ocean(s){
  ctx.fillStyle='#08090b';ctx.fillRect(0,0,w,h);
- if(sea.naturalWidth)ctx.drawImage(sea,xAt(0),yAt(0),3600*s,1520*s);
+ if(sea)ctx.drawImage(sea,xAt(0),yAt(0),3600*s,1520*s);
  ctx.lineWidth=.75;ctx.strokeStyle='rgba(181,166,137,.094)';
  ctx.beginPath();
  for(let i=-11;i<=11;i++){
@@ -206,7 +221,7 @@ function paintMap(){
   const [px,py]=proj(r,x,y),scale=s*(1+r.lift*.018);
   if(px+bw*scale<0 || px>w || py+bh*scale<0 || py>h)continue;
   ctx.save();
-  if(r.glow.naturalWidth&&r.lift>.002){
+  if(r.glow&&r.lift>.002){
    ctx.globalAlpha=Math.min(1,r.lift*.99);
    ctx.drawImage(r.glow,xAt(x-90),yAt(y-90),(bw+180)*s,(bh+180)*s);
    ctx.globalAlpha=r.lift*.57;ctx.drawImage(r.glow,px-90*scale,py-90*scale,(bw+180)*scale,(bh+180)*scale);
@@ -341,7 +356,7 @@ function frame(now){
  if(changed || now-lastGlow>32){drawLight(now);lastGlow=now}
  dirty=false;
  if(mode==='map'&&!firstPaint){
-   firstPaint=true;$('fallback').hidden=true;tellHost('dr:painted');
+   firstPaint=true;tellHost('dr:painted');
  }
  if(!reduce.matches||changed)run();
 }
@@ -439,11 +454,14 @@ function tour(){
  }
  tourLast=setTimeout(step,1750)
 }
-function finishIntro(){
- clearTimeout(timer);flight=null;mode='map';flare=0;movie.pause();intro.hidden=true;intro.style.opacity=0;
+function showMap(){
  page.inert=false;page.classList.add('ready');
  cam=home();target={...cam};updateControls();dirty=true;run();
  if(pending){pending=false;tour()}
+}
+function finishIntro(){
+ clearTimeout(timer);flight=null;mode='map';flare=0;movie.pause();intro.hidden=true;intro.style.opacity=0;
+ if(ready)showMap();
 }
 function transition(immediate=false){
  if(mode==='map')return;
@@ -497,14 +515,16 @@ $('go').addEventListener('click',e=>{
  setTimeout(()=>{if(current.id==='OC')link.href=current.url;},0);
 });
 document.addEventListener('keydown',e=>{
- if(menu.open || e.ctrlKey||e.altKey||e.metaKey)return;
+ if(menu.open || e.ctrlKey||e.altKey||e.metaKey||page.hidden||e.isComposing)return;
  if(mode!=='map'){
    if(['Escape',' '].includes(e.key)){e.preventDefault();transition(true)}return
  }
+ if(!ready)return;
  const key=e.key;
  if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].includes(key)){
   e.preventDefault();const dir=['ArrowRight','ArrowDown'].includes(key)?1:-1;
-  focusOn(regions[(regions.indexOf(current)+dir+regions.length)%regions.length])
+  focusOn(regions[(regions.indexOf(current)+dir+regions.length)%regions.length]);
+  $('go').focus({preventScroll:true});
  }else if(key==='Escape'||key==='Home'){
    e.preventDefault();
    const leave=key==='Escape'&&embedded&&!touring&&!locked&&target.z===1;
@@ -514,7 +534,8 @@ document.addEventListener('keydown',e=>{
  else if(key==='-'){stopTour();changeZoom(1/1.3)}
  else if(key==='Enter'&&!e.target.closest('a,button'))$('go').click()
 });
-window.addEventListener('resize',()=>{
+function resize(){
+ if(page.hidden)return;
  layout();
  if(mode==='map'){
   if(locked)focusOn(current,touring);
@@ -522,7 +543,8 @@ window.addEventListener('resize',()=>{
   else zoomTo(target,true)
  }
  run()
-});
+}
+window.addEventListener('resize',resize);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){dirty=true;run()}else stopTour()});
 reduce.addEventListener('change',()=>{dirty=true;run()});
 function goHome(e){
@@ -540,28 +562,37 @@ if(embedded){
  });
 }
 function unavailable(){
+ if(page.hidden)return;
+ document.documentElement.classList.remove('opening');
+ ready=false;mode='unavailable';pending=false;serial++;
+ stopTour();clearTimeout(timer);cancelAnimationFrame(handle);
+ movie.pause();intro.hidden=true;page.hidden=true;
+ if(menu.open)menu.close();
  tellHost('dr:unavailable');
  $('fallback').hidden=false;
- if(!embedded){
-  clearTimeout(timer);movie.pause();intro.hidden=true;
-  $('stage').hidden=true;page.hidden=true;
- }
 }
+document.addEventListener('dr:map-timeout',unavailable,{once:true});
+page.hidden=false;
 layout();select(current,true);
-Promise.allSettled([...loading,document.fonts.ready]).then(()=>{
- if(regions.some(r=>!r.hit || !r.plate.naturalWidth))return unavailable();
+document.fonts?.ready.then(()=>{if(ready)resize()});
+Promise.all(loading).then(()=>{
+ if(page.hidden)return;
+ if(!ctx || !fx || regions.some(r=>!r.hit || !r.plate.naturalWidth))return unavailable();
  layout();ready=true;
+ $('fallback').hidden=true;
  if(embedded){
    paintMap();drawLight(performance.now());
-   $('fallback').hidden=true;
+   document.documentElement.classList.remove('opening');
    tellHost('dr:ready');
    return;
  }
- if(mode==='map'){cam=home();target={...cam};updateControls()}
+ document.documentElement.classList.remove('opening');
+ if(mode==='map')showMap();
  if(mode==='reveal')reveal=performance.now();
  run();
 }).catch(unavailable);
 if(!embedded){
  if(location.hash==='#map')finishIntro();
  else startIntro(location.hash==='#tour');
+}
 }

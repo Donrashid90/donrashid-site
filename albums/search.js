@@ -4,12 +4,21 @@ const key = value => value.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g, 
 // Keep the original spelling for display. Only the query accepts common variants.
 function searchWords(query) {
   return query.replace(/\bdon\s*rashid\b/gi, ' ').replace(/\band\b/gi, ' ')
+    .replace(/\bfive(?=[\s-]*stars?\b)/gi, '5')
     .trim().split(/\s+/).map(key).filter(Boolean)
     .map(word => word.replace(/cheese$/, 'cheeze'));
 }
 
+const youtube = 'https://www.youtube.com/watch?v=';
+function musicVideo(title, id) {
+  return [title, youtube + id, id, 'Video', title + ' | West Coast G-Funk'];
+}
+
 // Featured releases are linked outside the album and EP tracklists.
 export const featured = [
+  musicVideo('5 STARS IN A ’64', 'Hlk8WS-kBas'),
+  musicVideo('SCARFACE', 'Y8a1xVIuwHo'),
+  musicVideo('NEON TOWN', 'w3ZsqvG6zwM'),
   ['Lowrider', '/tracks/lowrider/#watch', 'lYDPsgbOppM', 'Video'],
   ['Westcoast', '/tracks/westcoast/#westcoast', '10io40izET8', 'Single', 'WESTCOAST — G-Funk Lowrider Anthem'],
   ['Westcoast Part 2', '/tracks/westcoast/#westcoast-part-2', '10io40izET8', 'Single'],
@@ -31,6 +40,31 @@ export function findTracks(index, query, extras = []) {
 
 export function searchCatalog(index, query) {
   return search(index, query, featured, true);
+}
+
+// Restrict suggestions to one typo in a full name. A changed number could
+// identify a different part, remix or sequel, so keep all digits exact.
+function oneTypo(a, b) {
+  if (Math.abs(a.length - b.length) > 1 || a.replace(/\D/g, '') !== b.replace(/\D/g, '')) return false;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  if (a.length !== b.length) {
+    return a.length > b.length ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
+  }
+  return a.slice(i + 1) === b.slice(i + 1) ||
+    (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+}
+
+function suggest(index, extras, phrase) {
+  if (phrase.length < 5 || phrase.length > 64) return [];
+  const titles = index.flatMap(({album, tracks}) => [album, ...tracks.map(([name]) => name)]);
+  titles.push(...extras.map(([name]) => name));
+  const choices = new Set(titles.map(key).filter(name => name.length >= 5 && oneTypo(phrase, name)));
+  if (choices.size !== 1) return [];
+  const [choice] = choices;
+  return matchesFor(index, [choice], extras, true)
+    .filter(match => key(match.title) === choice)
+    .map(match => ({...match, suggestion: true}));
 }
 
 const descriptors = new Set([
@@ -57,7 +91,8 @@ function search(index, query, extras, includeReleases) {
   const caption = fallback.join('');
   if (!caption) return [];
   const item = extras.find(([, , , , label]) => label && key(label) === caption);
-  return item ? matchesFor([], [key(item[0])], [item], false) : [];
+  if (item) return matchesFor([], [key(item[0])], [item], false);
+  return includeReleases ? suggest(index, extras, caption) : [];
 }
 
 function matchesFor(index, words, extras, includeReleases) {
@@ -82,7 +117,9 @@ function matchesFor(index, words, extras, includeReleases) {
   for (const [title, href, cover, type] of extras) {
     const titleKey = key(title);
     if (!words.every(word => titleKey.includes(word))) continue;
-    matches.push({title, href, art: '/assets/editorial/' + cover + '.webp',
+    const art = href.startsWith(youtube) ? 'https://i.ytimg.com/vi/' + cover + '/hqdefault.jpg'
+      : '/assets/editorial/' + cover + '.webp';
+    matches.push({title, href, art,
       album: type === 'Video' ? 'Official video' : type,
       action: type === 'Single' ? 'Listen' : 'Watch',
       rank: titleKey === phrase ? 0 : titleKey.startsWith(phrase) ? 1 : 2});
@@ -111,13 +148,26 @@ function enableSearch() {
     clear.hidden = !input.value;
     count.textContent = !query ? total + ' tracks across ' + index.length + ' releases, plus selected singles and videos'
       : !matches.length ? 'No results. Try another title or browse the albums below.'
+      : matches[0].suggestion ? 'Did you mean “' + matches[0].title + '”?'
       : matches.length === 1 ? '1 result' : matches.length + ' results';
     results.replaceChildren(...matches.map(({title, id, album, art, href, action}) => {
       const item = row.content.cloneNode(true);
-      item.querySelector('a').href = href || 'https://open.spotify.com/track/' + id;
+      const link = item.querySelector('a');
+      link.href = href || 'https://open.spotify.com/track/' + id;
       if (href) item.querySelector('.album-track-service').textContent = action + ' →';
+      if (href?.startsWith(youtube)) {
+        link.dataset.video = title;
+        const player = document.getElementById('lowrider-player');
+        if (player && typeof player.showModal === 'function') {
+          link.setAttribute('aria-haspopup', 'dialog');
+          link.setAttribute('aria-controls', player.id);
+        }
+      }
       // Reuse the hero's chosen image rather than downloading a second format.
-      item.querySelector('img').src = cover?.currentSrc && cover.getAttribute('src') === art
+      const image = item.querySelector('img');
+      image.referrerPolicy = 'no-referrer';
+      image.addEventListener('error', () => { image.src = '/assets/previews/dr-144.webp'; }, {once: true});
+      image.src = cover?.currentSrc && cover.getAttribute('src') === art
         ? cover.currentSrc : art;
       item.querySelector('.album-track-name').textContent = title;
       item.querySelector('.track-album').textContent = releaseLabel(title, album);
@@ -180,16 +230,31 @@ function enableSearch() {
   });
   window.addEventListener('popstate', restoreSearch);
   window.addEventListener('hashchange', restoreSearch);
+  const arrivingAtSearch = location.hash === '#find-track' && history.state?.drTrackSearch === undefined;
   restoreSearch();
   form.hidden = count.hidden = false;
-  // Only a deliberate tap or keyboard activation should bring up a mobile keyboard.
-  document.querySelector('a[href="#find-track"]')?.addEventListener('click', event => {
+  // Let the browser position the fragment under the sticky header. Never steal
+  // focus from a visitor who has already started browsing or just went Back.
+  if (arrivingAtSearch) {
+    const focusFragment = () => {
+      if (location.hash === '#find-track' && document.activeElement === document.body) {
+        input.focus({preventScroll: true});
+      }
+    };
+    // Some browsers clear focus when finishing native fragment navigation.
+    requestAnimationFrame(focusFragment);
+    window.addEventListener('pageshow', () => requestAnimationFrame(focusFragment), {once: true});
+  }
+  function focusSearch(event) {
     if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     if (location.hash !== '#find-track') location.hash = 'find-track';
     else document.getElementById('find-track').scrollIntoView({block: 'start'});
     input.focus({preventScroll: true});
-  });
+  }
+  for (const link of document.querySelectorAll('a[href="#find-track"], a[href="/albums/#find-track"]')) {
+    link.addEventListener('click', focusSearch);
+  }
 }
 
 if (typeof document !== 'undefined') enableSearch();

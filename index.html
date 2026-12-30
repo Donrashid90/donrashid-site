@@ -70,11 +70,13 @@
   document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('dr-nav-pending'), {once:true});
 </script>
 <script defer src="/artist.js?v=6"></script>
-<link rel="stylesheet" href="/artist.css?v=5">
-<link rel="stylesheet" href="/home-feature.css?v=10">
+<link rel="stylesheet" href="/artist.css?v=6">
+<link rel="stylesheet" href="/home-feature.css?v=11">
 <link rel="stylesheet" href="/essentials.css?v=6">
 <link rel="stylesheet" href="/assets/intro/entrance.css?v=1">
 <link rel="stylesheet" href="/assets/pick-your-mood/board.css?v=3">
+<link rel="stylesheet" href="/cinema.css?v=1">
+<script defer src="/cinema.js?v=1"></script>
 </head>
 <body id="top" class="dr-site dr-home">
   <style>
@@ -85,18 +87,18 @@
     #dr-intro.is-world {touch-action:auto;cursor:default}
     #dr-intro.is-world .intro-screen {opacity:0;pointer-events:none}
     #dr-intro.is-world button {display:none}
-    .dr-header .dr-nav a.world-link {color:var(--gold-light);gap:6px}
-    .world-link svg {width:16px;height:16px}
-    @media (min-width:961px) and (max-width:1200px) {
-      .dr-header .dr-nav {gap:clamp(9px,1.1vw,13px)}
-      .dr-header .dr-nav .world-link svg {display:none}
-      .dr-header {column-gap:10px}
+    #dr-intro .loading-world {
+      position:absolute;inset:auto 0 max(24px,env(safe-area-inset-bottom)) 0;
+      display:none;text-align:center;color:#f2eee6;letter-spacing:.14em;
+      font:700 11px/1.5 Manrope,Arial,sans-serif;text-transform:uppercase;text-shadow:0 1px 4px #000;
     }
+    #dr-intro.waiting:not(.is-world) .loading-world {display:block}
   </style>
   <dialog id="dr-intro" aria-label="The World of Don Rashid">
     <div class="intro-screen" aria-hidden="true">
       <video muted playsinline disablepictureinpicture preload="none"></video>
     </div>
+    <span class="loading-world" role="status">Opening world map…</span>
     <button type="button" class="direct">Main site</button>
     <button type="button" class="skip-film">Skip intro <svg aria-hidden="true" class="dr-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 9h13M10 4l5 5-5 5"/></svg></button>
   </dialog>
@@ -123,18 +125,20 @@
       const outer = {signal:session.signal};
       const mobile = matchMedia('(orientation: portrait)').matches;
       const base = '/assets/intro/' + (mobile ? 'portrait' : 'landscape');
-      let frame, clip, timer, available=false, request='', active=false;
-      const deadline = ms => {clearTimeout(timer);timer=setTimeout(closeWorld,ms)};
+      let frame, timer, loadingHint, available=false, request='', active=false;
+      function deadline(ms, action = closeWorld) {
+        clearTimeout(timer);
+        timer = setTimeout(action, ms);
+      }
       function stopVideo() {
         video.pause();
         video.removeAttribute('src');
         video.load();
-        if (clip) URL.revokeObjectURL(clip);
-        clip=null;
       }
       function closeWorld() {
         if (session.signal.aborted) return;
         clearTimeout(timer);
+        clearTimeout(loadingHint);
         session.abort();
         film.abort();
         if (intro.open) intro.close();
@@ -153,6 +157,7 @@
       function handoff() {
         if (!available || !request || active || session.signal.aborted) return;
         active=true;
+        clearTimeout(loadingHint);
         deadline(3500);
         film.abort();
         video.pause();
@@ -166,7 +171,10 @@
       function goToMap(skip) {
         if (active || session.signal.aborted) return;
         prepare();
-        if (!request) deadline(skip ? 1800 : 850);
+        if (!request) {
+          deadline(2400);
+          loadingHint = setTimeout(() => intro.classList.add('waiting'), 350);
+        }
         request=skip ? 'dr:skip' : 'dr:reveal';
         video.pause();
         handoff();
@@ -196,8 +204,8 @@
       video.addEventListener('error',()=>goToMap(true),options);
       video.addEventListener('ended',()=>goToMap(false),options);
       video.addEventListener('playing',()=>{
-        if(request)return;
-        deadline(4600);
+        if(request){video.pause();return}
+        deadline(4600, () => goToMap(true));
         prepare();
         const ratio=Math.min(1.24,intro.clientHeight*9/(16*intro.clientWidth));
         if(mobile && ratio>1 && video.animate) {
@@ -206,16 +214,12 @@
         }
       },{once:true,...options});
       async function start() {
-        deadline(2000);
+        deadline(2000, () => goToMap(true));
         intro.showModal();
         video.muted=true;
         video.poster=base+'.webp';
-        const response=await fetch(base+'.mp4',options);
-        if(!response.ok)return goToMap(true);
-        const file=await response.blob();
-        if(film.signal.aborted || request)return;
-        clip=URL.createObjectURL(file);
-        video.src=clip;
+        // The fast-start MP4 can play before the transfer finishes.
+        video.src=base+'.mp4';
         await video.play();
       }
       start().catch(()=>{if(!film.signal.aborted && !request)goToMap(true)});
@@ -226,7 +230,7 @@
   <header class="dr-header">
   <a class="dr-brand" href="#top" aria-label="Don Rashid home, back to top"><img src="/assets/pick-your-mood/dr.webp" srcset="/assets/previews/dr-144.webp 144w, /assets/pick-your-mood/dr.webp 360w" sizes="46px" width="46" height="46" alt=""><span>DON RASHID</span></a>
   <button class="dr-menu" type="button" aria-expanded="false" aria-controls="dr-nav" hidden>Menu<svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h14M2 12h14"/></svg></button>
-  <nav class="dr-nav" id="dr-nav" aria-label="Main navigation"><a href="/music/">Music</a><a href="/west-coast-g-funk/">G-Funk</a><a href="/albums/">Albums</a><a href="#playlists">Playlists</a><a href="/videos/">Videos</a><a href="#merch">Merch</a><a href="/about/">About</a><a href="#projects">Projects</a><a class="world-link" href="/world/#map" aria-label="World map"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></svg>World</a><a class="dr-contact" href="#contact">Contact</a><a class="dr-button" href="https://www.youtube.com/@donrashidofficial?sub_confirmation=1" target="_blank" rel="noopener noreferrer" aria-label="Subscribe to Don Rashid on YouTube">YouTube <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="currentColor"><path d="M6.2 3.7 14 9l-7.8 5.3z"/></svg></a></nav>
+  <nav class="dr-nav" id="dr-nav" aria-label="Main navigation"><a href="/music/">Music</a><a href="/west-coast-g-funk/">G-Funk</a><a href="/albums/">Albums</a><a href="#playlists">Playlists</a><a href="/videos/">Videos</a><a href="#merch">Merch</a><a href="/about/">About</a><a href="#projects">Projects</a><a class="world-link" href="/world/#map" aria-label="World map"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></svg>World</a><a class="dr-contact" href="#contact">Contact</a><a class="dr-find" href="/albums/#find-track" title="Find a track" aria-label="Find a track"><svg class="dr-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="8" cy="8" r="5.6"/><path d="m12.2 12.2 5 5"/></svg><span>Find a track</span></a><a class="dr-button" href="https://www.youtube.com/@donrashidofficial?sub_confirmation=1" target="_blank" rel="noopener noreferrer" aria-label="Subscribe to Don Rashid on YouTube">YouTube <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="currentColor"><path d="M6.2 3.7 14 9l-7.8 5.3z"/></svg></a></nav>
 </header>
 
   <main id="main-content" tabindex="-1">
@@ -240,10 +244,16 @@
           <a class="feature-link" href="#music">Explore albums <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v12m-5-5 5 5 5-5"/></svg></a>
         </div>
       </div>
-      <a class="feature-art" data-video="LOWRIDER" href="https://www.youtube.com/watch?v=lYDPsgbOppM" aria-label="Play LOWRIDER by Don Rashid">
-        <img src="/assets/editorial/lYDPsgbOppM.webp" srcset="/assets/editorial/lYDPsgbOppM.webp 640w, /assets/previews/lowrider-864.webp 864w, /assets/editorial/lowrider-official-1280.webp 1280w" sizes="(max-width: 760px) 90vw, (max-width: 1600px) 53vw, 850px" width="1280" height="720" alt="LOWRIDER official artwork, a classic car on a city street at night" fetchpriority="high">
-        <span class="feature-youtube-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span>
-      </a>
+      <div class="feature-stage">
+        <a class="feature-art" data-video="LOWRIDER" href="https://www.youtube.com/watch?v=lYDPsgbOppM" aria-label="Play LOWRIDER by Don Rashid">
+          <img src="/assets/editorial/lYDPsgbOppM.webp" srcset="/assets/editorial/lYDPsgbOppM.webp 640w, /assets/previews/lowrider-864.webp 864w, /assets/editorial/lowrider-official-1280.webp 1280w" sizes="(max-width: 760px) 90vw, (max-width: 1600px) 53vw, 850px" width="1280" height="720" alt="LOWRIDER official artwork, a classic car on a city street at night" fetchpriority="high">
+          <span class="feature-youtube-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span>
+        </a>
+        <a class="feature-premiere" data-video="5 STARS IN A ’64" href="https://www.youtube.com/watch?v=Hlk8WS-kBas" aria-label="Play new video, 5 STARS IN A ’64">
+          <span>New video</span><strong>5 STARS IN A ’64</strong>
+          <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="currentColor"><path d="M5 3.5 14 9 5 14.5z"/></svg>
+        </a>
+      </div>
       <div class="profile-badges" role="group" aria-label="Don Rashid profiles and community">
         <a class="dr-button" href="https://open.spotify.com/artist/0HbtnpVZONVd7S09jqmRZZ" target="_blank" rel="noopener noreferrer" aria-label="Listen to Don Rashid on Spotify" title="Spotify">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M6.3 9.1c4.4-1.4 8.8-.9 12.2 1.3M7.1 12.3c3.8-1 7.4-.6 10.2 1.3M8 15.4c2.9-.7 5.6-.4 8 1"/></svg>
@@ -271,22 +281,6 @@
         </a>
       </div>
     </section>
-
-    <dialog class="feature-player" id="lowrider-player" aria-labelledby="lowrider-player-title">
-      <div class="feature-player-bar">
-        <h2 id="lowrider-player-title" aria-live="polite" aria-atomic="true">LOWRIDER</h2>
-        <form method="dialog"><button type="submit" aria-label="Close video" autofocus><svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="m4 4 10 10M14 4 4 14"/></svg></button></form>
-      </div>
-      <div class="feature-player-frame"></div>
-      <div class="player-actions">
-        <a class="feature-link" data-player-link href="https://www.youtube.com/watch?v=lYDPsgbOppM" target="_blank" rel="noopener noreferrer"><span><span class="player-detail">Watch on </span>YouTube</span> <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13 13 5M6 5h7v7"/></svg></a>
-        <a class="feature-link" data-player-spotify hidden target="_blank" rel="noopener noreferrer">Spotify <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13 13 5M6 5h7v7"/></svg></a>
-        <button class="player-next" type="button">
-          <span>Next<span class="player-detail" data-next-title></span></span>
-          <svg class="dr-icon" aria-hidden="true" viewBox="0 0 18 18" fill="currentColor"><path d="M3 3.5v11L12 9zM13 3.5h2v11h-2z"/></svg>
-        </button>
-      </div>
-    </dialog>
 
     <section id="music" tabindex="-1" class="feature-section" aria-labelledby="featured-albums">
       <div class="feature-section-head">
@@ -873,7 +867,7 @@
     <small>© <span id="year">2026</span> Don Rashid</small>
   </footer>
 
-  <script defer src="/script.js?v=9"></script>
+  <script defer src="/script.js?v=10"></script>
   <script defer data-entrance="artist" src="/assets/intro/entrance.js?v=1"></script>
 </body>
 </html>

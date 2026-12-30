@@ -21,6 +21,7 @@
       <option value="/#kids">Kids</option>
       <option value="/#projects">Projects</option>
       <option value="/#contact">Contact</option>
+      <option value="/world/#map">World map</option>
       <option value="/music/">Music</option>
       <option value="/albums/">Albums</option>
       <option value="/albums/african-analog/">Album detail</option>
@@ -40,8 +41,8 @@
       <option value="/404.html">404</option>
     </select>
   </label>
-  <button>320</button><button>375</button><button>390</button><button>430</button>
-  <button>768</button><button>960</button><button>1024</button><button>1440</button>
+  <button>320</button><button>360</button><button>375</button><button>390</button><button>430</button>
+  <button>760</button><button>761</button><button>768</button><button>960</button><button>961</button><button>1024</button><button>1111</button><button>1221</button><button>1440</button>
   <button id="landscape">812 × 375</button>
   <button id="sweep">Check all widths</button>
   <output aria-live="polite">Choose a viewport to check for layout overflow.</output>
@@ -61,9 +62,11 @@
       if (doc.documentElement.scrollWidth > width + 1) issues.add('Page');
       if (doc.querySelector('.dr-site') && !doc.defaultView.getComputedStyle(doc.body).fontFamily.includes('Manrope')) issues.add('Base font');
 
+      const header = doc.querySelector('.dr-header');
+      if (header && width > 960 && header.offsetHeight > 104) issues.add('Header wraps');
       for (const node of doc.querySelectorAll('h1,h2,h3,button,summary,nav,a,table,header,section,footer,input,article,figcaption')) {
         const box = node.getBoundingClientRect();
-        if (!box.width || node.matches('.skip-link,.skip') || !node.clientWidth) continue;
+        if (!box.width || node.matches('.skip-link,.skip,#places .pin') || !node.clientWidth) continue;
         if (box.left < -1 || box.right > width + 1 || node.scrollWidth > node.clientWidth + 2)
           issues.add(node.tagName + ' ' + (node.id || node.className || node.textContent.trim().slice(0,20)));
       }
@@ -89,6 +92,7 @@
       controls.forEach(control => control.disabled = true);
       try {
         for (const button of widths) results.push(await resize(button.textContent));
+        results.push(await resize(812, 375));
         await resize(...original);
         status.value = results.join(' / ');
       } finally {

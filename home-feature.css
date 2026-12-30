@@ -198,57 +198,12 @@
 .feature-artist-story p a:hover { color: var(--gold-light); }
 .feature-artist-story .feature-link { margin-top: 10px; }
 
-.feature-player {
-  position: fixed;
-  inset: 0;
-  width: min(940px, calc(100% - 24px));
-  max-height: calc(100% - 24px);
-  margin: auto;
-  padding: clamp(11px, 2.3vw, 22px);
-  color: var(--text);
-  background: #121214;
-  border: 1px solid #ffffff45;
-}
-
-.feature-player::backdrop { background: #000d; }
-.feature-player-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
-.feature-player h2 { font: 700 clamp(17px, 3vw, 25px)/1.15 var(--dr-display); }
-.feature-player h2 span { margin-left: 7px; color: var(--muted); font-size: .65em; font-weight: 500; }
-.feature-player button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 3px; color: var(--text); background: transparent; cursor: pointer; }
-.feature-player-frame { aspect-ratio: 16 / 9; background: #000; }
-.feature-player-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
-.player-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0 clamp(12px, 3vw, 26px);
-  margin-top: 6px;
-}
-.player-actions [hidden] { display: none; }
-.feature-player .player-next {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  width: auto;
-  min-height: 44px;
-  height: auto;
-  margin-left: auto;
-  padding: 0 12px;
-  font: 700 13px/1.4 Manrope, sans-serif;
-}
-.player-next .dr-icon { color: var(--gold-light); }
-@media (max-width: 640px) {
-  .player-actions .player-detail { display: none; }
-  .player-actions .feature-link, .feature-player .player-next { gap: 3px; }
-  .feature-player .player-next { padding-inline: 8px; }
-}
 @media (hover: none) {
   .dr-home :is(a, button, summary, .dr-colors label) { -webkit-tap-highlight-color: #e4cba733; }
   .dr-home :is(.feature-art, .feature-youtube-video):active .feature-youtube-play {
     background: var(--gold-light);
     color: var(--dr-black);
   }
-  .player-actions button:active { background: #e4cba71a; }
 }
 
 @media (max-width: 760px) {
@@ -557,7 +512,7 @@
   .community-link span { padding-left: 8px; }
 }
 @media (min-width: 761px) {
-  .feature-art { grid-column: 2; grid-row: 1 / span 2; }
+  .feature-stage { grid-column: 2; grid-row: 1 / span 2; }
   .feature-hero-copy { align-self: end; }
   .profile-badges { align-self: start; max-width: 472px; }
 }
@@ -585,27 +540,7 @@
   .dr-home .profile-badges .dr-button { font-size: 10.5px; }
   .dr-home .contact-section h2 { font-size: 11.6vw; }
 }
-html:has(.feature-player[open]) { overflow: hidden; }
-.feature-player { overscroll-behavior: contain; max-height: calc(100dvh - 24px); }
-.feature-player button:hover { border-color: var(--gold-light); color: var(--gold-light); }
-@media (max-height: 520px), (orientation: landscape) and (max-height: 680px) {
-  .feature-player {
-    /* Keep the close control clear of side cutouts when a phone rotates. */
-    --player-side: clamp(11px, 2.3vw, 22px);
-    padding-block: 6px;
-    padding-inline: max(var(--player-side), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
-    overflow: auto;
-  }
-  .feature-player-bar { margin-bottom: 4px; }
-  .player-actions { margin-top: 0; }
-  .feature-player-frame {
-    /* Reserve 24px outside, 14px padding and borders, 4px gap and two 44px controls. */
-    width: min(100%, (100vh - 130px) * 16 / 9);
-    width: min(100%, (100dvh - 130px) * 16 / 9);
-    min-width: min(160px, 100%);
-    margin-inline: auto;
-  }
-}
+
 .contact-actions {
   display: flex;
   align-items: center;
@@ -626,3 +561,14 @@ html:has(.feature-player[open]) { overflow: hidden; }
 @media (min-width: 981px) {
   .feature-album h3 { font-size: clamp(21px, 2.05vw, 32px); }
 }
+
+.feature-stage { min-width: 0; }
+.dr-home .feature-premiere {
+  display: flex; align-items: center; gap: clamp(10px,1.2vw,18px);
+  min-height: 48px; border-bottom: 1px solid var(--line);
+  color: var(--text); text-decoration: none;
+}
+.feature-premiere span { color: var(--gold-light); font: 700 10px/1.3 Manrope, sans-serif; letter-spacing: .15em; text-transform: uppercase; }
+.feature-premiere strong { font: 700 clamp(14px, 1.28vw, 19px)/1.35 var(--dr-display); }
+.feature-premiere .dr-icon { margin-left: auto; color: var(--gold-light); }
+.dr-home .feature-premiere:is(:hover, :focus-visible) { border-color: var(--gold); color: var(--gold-light); }

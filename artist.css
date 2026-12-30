@@ -441,3 +441,25 @@ body.dr-site { overflow-x: clip; }
     gap: clamp(16px, 3vw, 36px);
   }
 }
+
+/* Same route back to the world and the catalog throughout the artist site. */
+.dr-header .dr-nav a.world-link { color: var(--gold-light); gap: 6px; }
+.dr-nav .world-link svg { width: 16px; height: 16px; }
+.dr-nav .dr-find { gap: 7px; }
+.dr-nav .dr-find svg { width: 19px; height: 19px; }
+@media (min-width: 961px) {
+  .dr-nav .dr-find { width: 44px; justify-content: center; margin-inline: -7px; }
+  .dr-nav .dr-find span { display: none; }
+}
+@media (min-width: 961px) and (max-width: 1220px) {
+  .dr-header .dr-nav { gap: clamp(9px, 1.05vw, 13px); }
+  .dr-header .dr-nav .world-link svg { display: none; }
+  .dr-header { column-gap: 10px; }
+}
+@media (min-width: 961px) and (max-width: 1010px) {
+  .dr-header .dr-brand { font-size: 13px; gap: 8px; letter-spacing: .08em; }
+}
+@media (max-width: 350px) {
+  .dr-nav .dr-find { gap: 4px; }
+  .dr-nav .dr-find svg { width: 16px; }
+}
