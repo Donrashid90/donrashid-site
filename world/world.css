@@ -57,10 +57,10 @@ footer{bottom:var(--base);align-items:flex-end}
 #shortcuts{display:none}
 #drawer{background:#0e0f12f7;box-shadow:0 20px 100px #000d;border:1px solid #a585514d;border-radius:20px;width:min(388px,92vw);padding:22px 24px;overflow:auto;color:var(--warm);max-height:90dvh}
 #drawer::backdrop{background:#050508ba;backdrop-filter:blur(6px)}
-#drawer>div,#items button{display:flex;align-items:center}
+#drawer>div,#items button,#items a{display:flex;align-items:center}
 #drawer>div{justify-content:space-between;margin-bottom:16px}
 h2{font:600 1.55rem Space;margin:0}
-#items button{width:100%;padding:16px 0;gap:12px;border-top:1px solid #f0d09823;justify-content:start;font-weight:700}
+#items button,#items a{width:100%;padding:16px 0;gap:12px;border-top:1px solid #f0d09823;justify-content:start;font-weight:700}
 #items small{margin-left:auto;color:#c1bbb2;font-size:.8rem;font-weight:500}
 #items svg,#tour{color:var(--gold)}
 #tour{display:flex;width:100%;margin-top:12px;border:1px solid #af8d586b;border-radius:25px;gap:8px;height:46px;font:600 1rem Space}
@@ -70,7 +70,7 @@ h2{font:600 1.55rem Space;margin:0}
 #skip{position:absolute;top:var(--top);right:var(--pad);padding:0 21px;height:44px;color:white;background:#08090bc9;border-radius:35px;border:1px solid #e4c49a7a;font-size:.9rem;font-weight:650}
 #progress{position:absolute;left:0;bottom:0;width:100%;height:3px;transform:scaleX(0);transform-origin:0 0;background:var(--gold)}
 @media (hover:hover){
-header button:hover,#brand:hover,#items button:hover{color:var(--gold)}
+header button:hover,#brand:hover,#items button:hover,#items a:hover{color:var(--gold)}
 #tools button:enabled:hover,#tour:hover,#dismiss:hover{background:#35281b}
 #go:hover{filter:brightness(1.12);transform:translateY(-2px)}
 }
@@ -180,4 +180,20 @@ h1{font-size:clamp(1.35rem,3.7vw,2rem);top:15px}
 @media(max-width:330px) and (min-height:541px) {
  .overview #stage .pin {padding:0 8px}
  .overview #stage .pin svg{display:none}
+}
+#mapRadio{gap:7px;min-height:44px;padding:0 12px;border:1px solid #dbb67680;border-radius:24px;color:var(--gold);background:#101114e6;font:600 .875rem Space,sans-serif;white-space:nowrap}
+#mapRadio svg{width:20px;height:20px}
+#mapRadio:is(:hover,:focus-visible){background:#252018;border-color:var(--gold);color:var(--warm)}
+@media(max-width:1220px){
+ .right{gap:4px}
+ #replayBtn{width:44px}
+ #replayBtn span{display:none}
+}
+@media(max-width:410px){#brand span{display:none}}
+@media(max-height:540px) and (max-width:610px){
+ #mapRadio{width:44px;padding:0}
+ #mapRadio span{display:none}
+}
+@media(max-height:540px) and (max-width:510px){
+ h1{left:calc(50% - 40px);font-size:clamp(.95rem,4.4vw,1.35rem)}
 }
