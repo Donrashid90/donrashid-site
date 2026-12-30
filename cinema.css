@@ -94,7 +94,8 @@ figure.video-embed .video-frame iframe { min-height: 200px; }
 }
 .dr-recovery .dr-retry:is(:hover, :focus-visible) { border-color: var(--gold-light); }
 @media (max-height: 720px) {
+  .feature-player .dr-recovery { margin-top: 0; }
   .feature-player:has(.dr-recovery:not([hidden])) .feature-player-frame {
-    width: min(100%, (100dvh - 182px) * 16 / 9);
+    width: min(100%, (100dvh - 176px) * 16 / 9);
   }
 }
