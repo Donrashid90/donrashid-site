@@ -79,7 +79,7 @@ html:has(.feature-player[open]) { overflow: hidden; }
 }
 
 /* Keep the controls within YouTube's minimum viewport on narrow phones. */
-figure.video-embed .video-frame { min-height: 202px; }
+figure.video-embed .video-frame { width: 100%; max-width: 100%; min-height: 202px; }
 figure.video-embed .video-frame iframe { min-height: 200px; }
 .dr-recovery[hidden], .dr-recovery [hidden] { display: none; }
 .dr-recovery {
