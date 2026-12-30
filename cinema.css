@@ -77,3 +77,24 @@ html:has(.feature-player[open]) { overflow: hidden; }
     min-width: min(200px, 100%);
   }
 }
+
+/* Keep the controls within YouTube's minimum viewport on narrow phones. */
+figure.video-embed .video-frame { min-height: 202px; }
+figure.video-embed .video-frame iframe { min-height: 200px; }
+.dr-recovery[hidden], .dr-recovery [hidden] { display: none; }
+.dr-recovery {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 44px; margin-top: 6px;
+  font: 600 13px/1.45 Manrope, Arial, sans-serif; color: var(--muted);
+}
+.dr-recovery .dr-retry {
+  flex: none; width: auto; min-height: 44px; padding: 0 14px;
+  color: var(--gold-light); font: 700 13px/1 Manrope, Arial, sans-serif;
+  border: 1px solid var(--line); border-radius: 3px; background: transparent; cursor: pointer;
+}
+.dr-recovery .dr-retry:is(:hover, :focus-visible) { border-color: var(--gold-light); }
+@media (max-height: 720px) {
+  .feature-player:has(.dr-recovery:not([hidden])) .feature-player-frame {
+    width: min(100%, (100dvh - 182px) * 16 / 9);
+  }
+}

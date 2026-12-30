@@ -67,7 +67,7 @@
   const manualLink = find('input');
   const choices = [...songs, trailer];
   for (const [id, title] of choices) picker.add(new Option(title, id));
-  let source, playing, notice;
+  let source, playing, notice, detachPlayer;
 
   function clearMessage() {
     clearTimeout(notice);
@@ -94,14 +94,20 @@
     next.title = 'Next · ' + after[1];
     next.setAttribute('aria-label', next.title);
     find('.cinema-next-name').textContent = next.title;
+    detachPlayer?.();
+    detachPlayer = null;
     const video = document.createElement('iframe');
     video.title = title + ' — Don Rashid';
-    video.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    video.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen; web-share';
     video.allowFullscreen = true;
     video.referrerPolicy = 'strict-origin-when-cross-origin';
-    video.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0';
+    const params = new URLSearchParams({
+      autoplay: '1', playsinline: '1', rel: '0', enablejsapi: '1', origin: location.origin
+    });
+    video.src = 'https://www.youtube-nocookie.com/embed/' + id + '?' + params;
     if (!dialog.open) dialog.showModal();
     frame.replaceChildren(video);
+    detachPlayer = window.DRWatch?.attach(video, {auto: true});
     previous.onclick = () => play(before);
     next.onclick = () => play(after);
   }
@@ -162,6 +168,8 @@
   });
   function release() {
     if (dialog.open) return;
+    detachPlayer?.();
+    detachPlayer = null;
     frame.replaceChildren();
     clearMessage();
     if (source?.isConnected) source.focus({preventScroll: true});
